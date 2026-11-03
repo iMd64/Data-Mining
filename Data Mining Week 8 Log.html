@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/png" href="Golden Diamond Icon.png">
+<link rel="shortcut icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="Golden Diamond Icon.png">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>Data Mining Week 8 Log</title>
+<!-- Typography & Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&amp;family=JetBrains+Mono:wght@400;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Spline+Sans:wght@300..700&amp;family=Spline+Sans+Mono:wght@400..600&amp;display=swap" rel="stylesheet"/>
+<!-- KaTeX Mathematics Rendering Engine -->
+<link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" rel="stylesheet"/>
+<script crossorigin="anonymous" defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script crossorigin="anonymous" defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<!-- Unified Application Stylesheet -->
+<link href="assets/css/main.css?v=2.3" rel="stylesheet"/>
+<!-- Instant Theme Initializer (prevents FOUT) -->
+<script src="assets/js/theme-init.js"></script>
+<style>
+/* United Calm Cyan Notice Callout */
+.notice-callout {
+  background: var(--paper-2);
+  border-left: 3.5px solid #0284C7;
+  border-radius: 0 6px 6px 0;
+  padding: 0.95rem 1.15rem;
+  margin: 1.25rem 0;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.notice-callout .callout-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.4rem;
+  flex-wrap: wrap;
+}
+.notice-callout .notice-badge {
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0284C7;
+}
+.notice-callout .callout-time {
+  font-family: var(--f-mono);
+  font-size: 0.76rem;
+  color: var(--ink-2);
+}
+.notice-callout p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+:root[data-theme="dark"] .notice-callout {
+  border-left-color: #38BDF8;
+}
+:root[data-theme="dark"] .notice-callout .notice-badge {
+  color: #38BDF8;
+}
+
+/* Foot Credit */
+.foot-credit {
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  color: var(--ink-2);
+  margin-top: 0.6rem;
+  letter-spacing: 0.04em;
+  opacity: 0.85;
+}
+</style>
+  <script src="components/navbar.js" defer></script>
+</head>
+<body>
+<header class="deck"><div class="wrap">
+<button aria-label="Toggle Lecture Directory" class="deck-nav-btn" id="sidebar-toggle-btn" title="Toggle Navigation Menu (Shortcut: [ or \\)"><svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24" width="14"><line x1="3" x2="21" y1="12" y2="12"></line><line x1="3" x2="21" y1="6" y2="6"></line><line x1="3" x2="21" y1="18" y2="18"></line></svg><span>LECTURES</span></button>
+<span class="clock" id="clock">00:00:00</span><span class="dpt" id="dpt">0.0 m</span><div aria-hidden="true" class="tape"><a class="seg hx1" data-e="1585" data-s="0" href="#part-a" style="--d:1585;--st:#A9825A" title="Week 7 Retrospective: Evaluation, Costs &amp; ROC-AUC"></a>
+<a class="seg hx2" data-e="2910" data-s="1585" href="#part-b" style="--d:1325;--st:#D0814F" title="Regression Foundations: Continuous Targets &amp; kNN"></a>
+<a class="seg hx3" data-e="4995" data-s="2910" href="#part-c" style="--d:2085;--st:#E0B04A" title="Regression Performance Metrics: MAE, MSE, RMSE &amp; MAPE"></a>
+<a class="seg hx4" data-e="5880" data-s="4995" href="#part-d" style="--d:885;--st:#3FB5A5" title="Generalisation, Overfitting &amp; The 70/15/15 Split"></a>
+<a class="seg hx5" data-e="6782" data-s="5880" href="#part-e" style="--d:902;--st:#6F9ADB" title="Cross-Validation Mechanics &amp; 10-Fold Benchmark"></a>
+<a class="seg hx6" data-e="8108" data-s="6782" href="#part-f" style="--d:1326;--st:#A98BD6" title="Midterm &amp; Off-Topic: Exam Architecture &amp; Q&amp;A"></a>
+<span class="play" id="play"></span></div><span class="total">/ 02:15:08</span><div class="deck-pdf-wrap">
+<a aria-label="Open PDF Lecture Slides" class="deck-nav-btn deck-pdf-btn" href="Notes/W8%20-%20Lecture%208/Lecture_08_Regression_and_Cross_Validation.pdf" id="pdf-external-btn" rel="noopener noreferrer" target="_blank">
+<svg fill="none" height="13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24" width="13">
+<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+<polyline points="14 2 14 8 20 8"></polyline>
+<line x1="16" x2="8" y1="13" y2="13"></line>
+<line x1="16" x2="8" y1="17" y2="17"></line>
+<polyline points="10 9 9 9 8 9"></polyline>
+</svg>
+<span>SLIDES (W08)</span>
+<svg class="deck-pdf-ext" fill="none" height="10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" viewbox="0 0 24 24" width="10">
+<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+<polyline points="15 3 21 3 21 9"></polyline>
+<line x1="10" x2="21" y1="14" y2="3"></line>
+</svg>
+</a>
+<div class="deck-pdf-popover" role="tooltip">
+<div class="pop-head">
+<span class="pop-badge">LECTURE STUDY LOG</span>
+<span class="pop-wk">WEEK 08</span>
+</div>
+<p class="pop-body">
+      Synthesized from Dr. Faruk Bulut's official <strong>Week 8 Lecture (03.11.26, 02:15:08 duration)</strong>, slides 1 through 41 of <code>Lecture_08_Regression_and_Cross_Validation.pdf</code>, and the opening 26-minute review of Week 7 evaluation slides (s35, s26, s38, s40, s41&ndash;51). Covers continuous targets, kNN regression, MAE, MSE, RMSE, MAPE, the 6th outlier experiment, generalisation, 70/15/15 splits, 10-fold cross-validation, and the final Midterm &amp; Off-Topic Q&amp;A session.
+    </p>
+<div class="pop-disclaimer">
+<span class="pop-disc-icon">⚠️</span>
+<div class="pop-disc-text">
+<strong>Exam Scope Notice:</strong> Dr. Bulut officially confirmed in class that <strong>Week 8 is excluded from the Midterm Exam</strong>. The midterm covers Weeks 1 through 7 only.
+      </div>
+</div>
+</div>
+</div></div></header>
+<main><section class="hero"><div class="wrap">
+<div class="eyebrow">Data mining · Week 8 · Spoken Lecture Timeline · 02:15:08</div>
+<h1>the geometry of<br/><span class="c">regression</span><span aria-hidden="true" class="dia"></span></h1>
+<div class="lead"><p><span class="tm">00:26:25</span> &ldquo;Now we know how to measure a classifier... if you are assigning a number, this is called regression.&rdquo; Dr. Faruk Bulut delivers a comprehensive 135-minute session: the opening 26 minutes systematically recap Week 7 evaluation foundations (Confusion Matrices, Macro/Micro averaging, MCC, ROC-AUC); the next 86 minutes explore continuous numerical prediction, k-NN regression, error metrics (MAE, MSE, RMSE, MAPE), the live 6th outlier experiment, generalisation, 70/15/15 data splits, and 10-fold cross-validation up to Slide 41; and the final 22 minutes transition into an open dialogue on midterm exam scope, sample questions, ABET/MÜDEK accreditation, and real competence in global markets.<small>Timeline runs continuously from 00:00:00 to 02:15:08. 1 minute = 1 metre of core depth.</small></p>
+</div>
+<div class="survey"><div class="corewrap"><div aria-hidden="true" class="core"><a class="seg hx1" data-e="1585" data-s="0" href="#part-a" style="--d:1585;--st:#A9825A" title="Week 7 Retrospective: Evaluation, Costs &amp; ROC-AUC">A</a>
+<a class="seg hx2" data-e="2910" data-s="1585" href="#part-b" style="--d:1325;--st:#D0814F" title="Regression Foundations: Continuous Targets &amp; kNN">B</a>
+<a class="seg hx3" data-e="4995" data-s="2910" href="#part-c" style="--d:2085;--st:#E0B04A" title="Regression Performance Metrics: MAE, MSE, RMSE &amp; MAPE">C</a>
+<a class="seg hx4" data-e="5880" data-s="4995" href="#part-d" style="--d:885;--st:#3FB5A5" title="Generalisation, Overfitting &amp; The 70/15/15 Split">D</a>
+<a class="seg hx5" data-e="6782" data-s="5880" href="#part-e" style="--d:902;--st:#6F9ADB" title="Cross-Validation Mechanics &amp; 10-Fold Benchmark">E</a>
+<a class="seg hx6" data-e="8108" data-s="6782" href="#part-f" style="--d:1326;--st:#A98BD6" title="Midterm &amp; Off-Topic: Exam Architecture &amp; Q&amp;A">F</a>
+</div></div><ol class="legend"><li><a class="hx1" href="#part-a" style="--st:#A9825A"><span class="l">A</span><span><b>Week 7 Retrospective: Evaluation &amp; ROC-AUC</b><small>00:00:00 &ndash; 00:26:25 &middot; 26 min 25 s &middot; 0.0 m deep</small></span></a></li>
+<li><a class="hx2" href="#part-b" style="--st:#D0814F"><span class="l">B</span><span><b>Regression Foundations: Targets &amp; kNN</b><small>00:26:25 &ndash; 00:48:30 &middot; 22 min 05 s &middot; 26.4 m deep</small></span></a></li>
+<li><a class="hx3" href="#part-c" style="--st:#E0B04A"><span class="l">C</span><span><b>Metrics: MAE, MSE, RMSE &amp; MAPE</b><small>00:48:30 &ndash; 01:23:15 &middot; 34 min 45 s &middot; 48.5 m deep</small></span></a></li>
+<li><a class="hx4" href="#part-d" style="--st:#3FB5A5"><span class="l">D</span><span><b>Generalisation, Overfitting &amp; Splits</b><small>01:23:15 &ndash; 01:38:00 &middot; 14 min 45 s &middot; 83.3 m deep</small></span></a></li>
+<li><a class="hx5" href="#part-e" style="--st:#6F9ADB"><span class="l">E</span><span><b>Cross-Validation &amp; 10-Fold Benchmark</b><small>01:38:00 &ndash; 01:53:02 &middot; 15 min 02 s &middot; 98.0 m deep</small></span></a></li>
+<li><a class="hx6" href="#part-f" style="--st:#A98BD6"><span class="l">F</span><span><b>Midterm &amp; Off-Topic: Exam Q&amp;A &amp; Campus</b><small>01:53:02 &ndash; 02:15:08 &middot; 22 min 06 s &middot; 113.0 m deep</small></span></a></li>
+</ol>
+<dl class="glance"><dt>Recording</dt><dd>03.11.26 Classroom Lecture (02:15:08 total duration)</dd><dt>Course</dt><dd>SEN 431 Data Mining, Week 8</dd><dt>Slide coverage</dt><dd>Lecture 8 Slides 1&ndash;41 + Week 7 Recap Slides (s26, s35, s38, s40, s41&ndash;51)</dd><dt>Core algorithms</dt><dd>k-NN Regression, Linear Regression, 70/15/15 Data Split, 10-Fold Cross-Validation</dd><dt>Core Metrics</dt><dd>MAE, MSE, RMSE, MAPE, Matthews Correlation Coefficient (MCC), ROC-AUC</dd><dt>Exam Notice</dt><dd><strong>Week 8 is officially excluded from the Midterm.</strong> Midterm covers Weeks 1&ndash;7.</dd></dl>
+</div></div></section>
+
+<!-- CHAPTER A -->
+<section class="part hx1" id="part-a" style="--st:#A9825A"><div class="band"><div class="wrap band-in"><div aria-hidden="true" class="pl">A</div><div><div class="pr">Layer 1 of 6 &middot; 00:00:00 &ndash; 00:26:25 &middot; 26 min 25 s &middot; core depth 0.0 &ndash; 26.4 m</div><h2>Week 7 Retrospective: Evaluation, Costs &amp; ROC-AUC</h2><p>Dr. Bulut dedicates the first 26 minutes to reinforcing Week 7 concepts: Confusion Matrix geometry, Macro vs Micro averaging, Matthews Correlation Coefficient, and ROC-AUC curve dynamics.</p></div></div></div><div class="wrap entries">
+<article class="e" data-e="525" data-t="0"><div class="ts">00:00:00 <span>to 00:08:45</span><span class="ref-slide">Recap W7 &middot; S26, S35</span></div><div class="rail"></div><div class="b"><h3>Retrospective Orientation &amp; Contingency Table Anatomy</h3>
+<p>Dr. Faruk Bulut opens the classroom session by grounding the lecture in the core axioms established in Week 7. He reviews the 4 fundamental classification outcomes:</p>
+<div class="x tbl"><table>
+<thead><tr><th>Outcome</th><th>Formal Meaning</th><th>Actual State (\(y\))</th><th>Predicted State (\(\hat{y}\))</th></tr></thead>
+<tbody>
+<tr><td><strong>True Positive (\(TP\))</strong></td><td>Classifier correctly fires alarm for target event.</td><td>Positive (\(+1\))</td><td>Positive (\(+1\))</td></tr>
+<tr><td><strong>True Negative (\(TN\))</strong></td><td>Classifier correctly confirms non-event.</td><td>Negative (\(0\))</td><td>Negative (\(0\))</td></tr>
+<tr><td><strong>False Positive (\(FP\))</strong></td><td>Type I error: false alarm for a negative instance.</td><td>Negative (\(0\))</td><td>Positive (\(+1\))</td></tr>
+<tr><td><strong>False Negative (\(FN\))</strong></td><td>Type II error: target positive instance missed.</td><td>Positive (\(+1\))</td><td>Negative (\(0\))</td></tr>
+</tbody>
+</table></div>
+<p>He revisits Slide 26 and Slide 35, warning students against relying solely on raw accuracy when classes are severely skewed. A naïve model predicting the majority negative class easily hits high nominal accuracy while missing every single positive event.</p>
+</div></article>
+<article class="e" data-e="1180" data-t="525"><div class="ts">00:08:45 <span>to 00:19:40</span><span class="ref-slide">Recap W7 &middot; S38, S40&ndash;41</span></div><div class="rail"></div><div class="b"><h3>Macro vs. Micro Averaging &amp; Asymmetric Cost Matrices</h3>
+<p>Moving through Slides 38 and 40&ndash;41, Dr. Bulut addresses multiclass performance aggregation (transcribed as &ldquo;macro micro emerging&rdquo;):</p>
+<div class="x cmp">
+<div class="col">
+<h4>Macro-Averaging</h4>
+<ul class="rows">
+<li><span class="tm">Mechanism</span><span>Calculates metric independently for each class, then takes unweighted arithmetic mean.</span></li>
+<li><span class="tm">Impact</span><span>Treats every class equally, highlighting failures in tiny minority classes.</span></li>
+</ul>
+</div>
+<div class="col">
+<h4>Micro-Averaging</h4>
+<ul class="rows">
+<li><span class="tm">Mechanism</span><span>Aggregates total \(TP, FP, FN\) globally across all classes before calculating ratio.</span></li>
+<li><span class="tm">Impact</span><span>Heavily dominated by large majority classes; mirrors overall sample accuracy.</span></li>
+</ul>
+</div>
+</div>
+<p>He underlines the real-world role of <strong>Cost Matrices</strong>: In cancer diagnosis, a False Negative incurs a severe human cost, whereas a False Positive merely causes a follow-up test. Evaluators must balance metrics to match domain cost asymmetry.</p>
+</div></article>
+<article class="e" data-e="1585" data-t="1180"><div class="ts">00:19:40 <span>to 00:26:25</span><span class="ref-slide">Recap W7 &middot; S42&ndash;51</span></div><div class="rail"></div><div class="b"><h3>Matthews Correlation Coefficient (MCC) &amp; ROC-AUC Dynamics</h3>
+<p>Dr. Bulut explains two robust evaluation tools from Slides 42 to 51:</p>
+<div class="x-math">\[\text{MCC} = \frac{TP \cdot TN - FP \cdot FN}{\sqrt{(TP+FP)(TP+FN)(TN+FP)(TN+FN)}}\]</div>
+<p>He recalls the history of MCC (introduced by Brian W. Matthews in 1975): <mark>&ldquo;MCC is particularly used when positive and negative classes have very different sizes. In an unbalanced case, MCC is definitely better than accuracy to measure real performance.&rdquo;</mark> MCC produces a value in \([-1, +1]\), where \(+1\) represents perfect prediction, \(0\) is random guessing, and \(-1\) indicates total inverse disagreement.</p>
+<p>He then covers ROC curves (True Positive Rate vs. False Positive Rate across varying thresholds) and <strong>AUC (Area Under Curve)</strong>: &ldquo;Rather than the single point value, AUC measures the entire discrimination progress. If your curve arches toward the top-left corner, your classifier provides healthier, superior solutions.&rdquo;</p>
+</div></article>
+</div></section>
+
+<!-- CHAPTER B -->
+<section class="part hx2" id="part-b" style="--st:#D0814F"><div class="band"><div class="wrap band-in"><div aria-hidden="true" class="pl">B</div><div><div class="pr">Layer 2 of 6 &middot; 00:26:25 &ndash; 00:48:30 &middot; 22 min 05 s &middot; core depth 26.4 &ndash; 48.5 m</div><h2>Regression Foundations: Continuous Targets &amp; kNN</h2><p>Transitioning from classification to regression, defining continuous numerical spaces, formalizing the regression workflow, and deriving k-NN numerical predictions.</p></div></div></div><div class="wrap entries">
+<article class="e" data-e="2180" data-t="1585"><div class="ts">00:26:25 <span>to 00:36:20</span><span class="ref-slide">Slides 1&ndash;8</span></div><div class="rail"></div><div class="b"><h3>Classification vs. Regression &amp; Continuous Target Spaces</h3>
+<p>At 00:26:25, Dr. Bulut brings up the official Week 8 slide deck: <mark>&ldquo;Now we know how to measure a classifier. In classification, we assign categorical labels &mdash; this is cat, dog, 90% fox. But if you are assigning a continuous numerical value to a query, this is called regression.&rdquo;</mark></p>
+<div class="x cmp">
+<div class="col">
+<h4>Classification Task</h4>
+<ul class="rows">
+<li><span class="tm">Target Type</span><span>Discrete, categorical class labels (\(y \in \{C_1, C_2, \dots, C_K\}\)).</span></li>
+<li><span class="tm">Examples</span><span>Cat vs Dog; Fraud vs Legitimate; Cancer vs Benign.</span></li>
+<li><span class="tm">Evaluation</span><span>Confusion Matrix, Accuracy, Precision, Recall, F1, MCC.</span></li>
+</ul>
+</div>
+<div class="col">
+<h4>Regression Task</h4>
+<ul class="rows">
+<li><span class="tm">Target Type</span><span>Continuous numerical quantities (\(y \in \mathbb{R}\)).</span></li>
+<li><span class="tm">Examples</span><span>Blood pressure, hemoglobin levels, house price, weight, temperature.</span></li>
+<li><span class="tm">Evaluation</span><span>Residual error metrics: MAE, MSE, RMSE, MAPE.</span></li>
+</ul>
+</div>
+</div>
+<p>The <strong>Regression Workflow</strong> (Slide 8) mirrors classification: (1) Collect and preprocess continuous data; (2) Partition into splits; (3) Train the regression model; (4) Evaluate predictions against ground truth using residual distance metrics.</p>
+</div></article>
+<article class="e" data-e="2910" data-t="2180"><div class="ts">00:36:20 <span>to 00:48:30</span><span class="ref-slide">Slides 9&ndash;12</span></div><div class="rail"></div><div class="b"><h3>k-NN Regression &amp; Linear Regression Reminder</h3>
+<p>Dr. Bulut explains how an instance-based model like k-Nearest Neighbors adapts from classification to regression (Slides 9&ndash;10):</p>
+<div class="x-math">\[\hat{y}(x_q) = \frac{1}{k} \sum_{i \in N_k(x_q)} y_i\]</div>
+<p>Instead of taking a majority vote among the \(k\) nearest neighbors, <strong>k-NN Regression computes the average of the numerical targets</strong> of the \(k\) closest training points in feature space. For example, given a query point with \(k=5\) nearest neighbors whose measured target values are \(\{60, 65, 70, 75, 80\}\), the predicted value is simply \(\hat{y} = \frac{60+65+70+75+80}{5} = 70.0\).</p>
+<p>He also reviews Linear Regression (Slides 11&ndash;12): fitting a global parametric line \(\hat{y} = \beta_0 + \beta_1 x\) (or multivariable \(\hat{y} = \beta_0 + \sum \beta_j x_j\)) by minimizing the sum of squared differences.</p>
+</div></article>
+</div></section>
+
+<!-- CHAPTER C -->
+<section class="part hx3" id="part-c" style="--st:#E0B04A"><div class="band"><div class="wrap band-in"><div aria-hidden="true" class="pl">C</div><div><div class="pr">Layer 3 of 6 &middot; 00:48:30 &ndash; 01:23:15 &middot; 34 min 45 s &middot; core depth 48.5 &ndash; 83.3 m</div><h2>Regression Performance Metrics: MAE, MSE, RMSE &amp; MAPE</h2><p>Mathematical formulations of residual errors, the 5-reading scale worked calculation, percentage error traps, and the live 6th outlier experiment.</p></div></div></div><div class="wrap entries">
+<article class="e" data-e="3780" data-t="2910"><div class="ts">00:48:30 <span>to 01:03:00</span><span class="ref-slide">Slides 13&ndash;15</span></div><div class="rail"></div><div class="b"><h3>Residual Error &amp; Mean Absolute Error (MAE)</h3>
+<p>Dr. Bulut establishes the basic atomic element of regression evaluation: the <strong>residual error</strong> \(e_i = y_i - \hat{y}_i\) (the difference between actual ground truth \(y_i\) and model prediction \(\hat{y}_i\), also represented as \(D_i - P_i\)).</p>
+<div class="x-math">\[\text{MAE} = \frac{1}{n} \sum_{i=1}^{n} |y_i - \hat{y}_i| = \frac{1}{n} \sum_{i=1}^{n} |e_i|\]</div>
+<p>MAE measures the average magnitude of errors in the exact same physical units as the target variable without squaring. He introduces the <strong>5-reading weighing scale dataset</strong> (Slide 19):</p>
+<div class="x tbl"><table>
+<thead><tr><th>Sample (\(i\))</th><th>Actual Weight (\(y_i\))</th><th>Predicted Reading (\(\hat{y}_i\))</th><th>Residual (\(y_i - \hat{y}_i\))</th><th>Absolute Error (\(|e_i|\))</th></tr></thead>
+<tbody>
+<tr><td>Reading 1</td><td>60 kg</td><td>62 kg</td><td>\(-2\)</td><td>2 kg</td></tr>
+<tr><td>Reading 2</td><td>70 kg</td><td>68 kg</td><td>\(+2\)</td><td>2 kg</td></tr>
+<tr><td>Reading 3</td><td>80 kg</td><td>85 kg</td><td>\(-5\)</td><td>5 kg</td></tr>
+<tr><td>Reading 4</td><td>95 kg</td><td>90 kg</td><td>\(+5\)</td><td>5 kg</td></tr>
+<tr><td>Reading 5</td><td>75 kg</td><td>92 kg</td><td>\(-17\)</td><td>17 kg</td></tr>
+<tr><td><strong>Total / Mean</strong></td><td>&mdash;</td><td>&mdash;</td><td>\(\sum = -7\)</td><td><strong>MAE: \(\frac{31}{5} = 6.2\text{ kg}\)</strong></td></tr>
+</tbody>
+</table></div>
+<p>Without taking absolute values, positive and negative errors cancel each other out (\(\sum e_i = -7\)), deceptively suggesting an average error of only \(-1.4\text{ kg}\)! This proves why absolute value formulation is mandatory.</p>
+</div></article>
+<article class="e" data-e="4399" data-t="3780"><div class="ts">01:03:00 <span>to 01:13:19</span><span class="ref-slide">Slides 16&ndash;18</span></div><div class="rail"></div><div class="b"><h3>MSE, RMSE &amp; Mean Absolute Percentage Error (MAPE)</h3>
+<p>Dr. Bulut derives the remaining core regression metrics (Slides 16&ndash;18):</p>
+<div class="x-math">\[\text{MSE} = \frac{1}{n} \sum_{i=1}^{n} (y_i - \hat{y}_i)^2, \quad \text{RMSE} = \sqrt{\text{MSE}} = \sqrt{\frac{1}{n} \sum_{i=1}^{n} (y_i - \hat{y}_i)^2}\]</div>
+<div class="x-math">\[\text{MAPE} = \frac{100\%}{n} \sum_{i=1}^{n} \left| \frac{y_i - \hat{y}_i}{y_i} \right|\]</div>
+<p>Key properties highlighted by the professor:</p>
+<ul class="dense">
+<li><strong>MSE:</strong> Squares all errors, heavily penalizing large discrepancies. However, its unit is squared (e.g. \(\text{kg}^2\)), which lacks intuitive physical meaning.</li>
+<li><strong>RMSE:</strong> Takes the square root of MSE, returning the metric to the original target unit (\(\text{kg}\)). It penalizes large individual errors more heavily than MAE.</li>
+<li><strong>MAPE:</strong> Expresses error as a percentage, making it scale-independent across different datasets. However, it suffers from a fatal division-by-zero flaw whenever actual \(y_i = 0\).</li>
+</ul>
+</div></article>
+<article class="e" data-e="4995" data-t="4399"><div class="ts">01:13:19 <span>to 01:23:15</span><span class="ref-slide">Slides 19&ndash;22</span></div><div class="rail"></div><div class="b"><h3>The 6th Outlier Experiment: Outlier Sensitivity Breakdown</h3>
+<p>Dr. Bulut conducts a live experiment: <mark>&ldquo;Let's add a 6th item to our scale dataset &mdash; an extreme outlier where actual weight is 52 kg, but the model erroneously predicts 202 kg!&rdquo;</mark></p>
+<div class="x tbl"><table>
+<thead><tr><th>Dataset State</th><th>Formula Calculation</th><th>MAE Score</th><th>MSE Score</th><th>RMSE Score</th></tr></thead>
+<tbody>
+<tr><td><strong>Original 5 Readings</strong></td><td>Errors: \(2, 2, 5, 5, 17\)</td><td>\(\frac{31}{5} = 6.2\text{ kg}\)</td><td>\(\frac{371}{5} = 74.2\text{ kg}^2\)</td><td>\(\sqrt{74.2} \approx 8.61\text{ kg}\)</td></tr>
+<tr><td><strong>6th Reading Added</strong></td><td>Error: \(|52 - 202| = 150\)</td><td>\(\frac{31 + 150}{6} = 30.17\text{ kg}\)</td><td>\(\frac{371 + 22500}{6} = 3811.8\text{ kg}^2\)</td><td>\(\sqrt{3811.8} \approx 61.74\text{ kg}\)</td></tr>
+<tr><td><strong>Metric Expansion</strong></td><td>Impact of Outlier</td><td><strong>~5x increase</strong></td><td><strong>~51x explosion</strong></td><td><strong>~7x increase</strong></td></tr>
+</tbody>
+</table></div>
+<div class="notice-callout">
+<div class="callout-head">
+<span class="notice-badge">NOTICE &middot; OUTLIER SENSITIVITY: MAE VS. RMSE</span>
+<span class="callout-time">01:16:49 &middot; Slide 22 Trade-off</span>
+</div>
+<p>Because MSE squares each error, the single 150-kg outlier adds \(150^2 = 22,500\) to the numerator, causing RMSE to jump from 8.6 kg to 61.7 kg. MAE aggregates linearly, increasing from 6.2 kg to 30.2 kg. Use <strong>RMSE</strong> when large errors are dangerous and must be aggressively penalized; use <strong>MAE</strong> when data contains uncleaned noise and outliers that shouldn't distort typical error evaluation.</p>
+</div>
+</div></article>
+</div></section>
+
+<!-- CHAPTER D -->
+<section class="part hx4" id="part-d" style="--st:#3FB5A5"><div class="band"><div class="wrap band-in"><div aria-hidden="true" class="pl">D</div><div><div class="pr">Layer 4 of 6 &middot; 01:23:15 &ndash; 01:38:00 &middot; 14 min 45 s &middot; core depth 83.3 &ndash; 98.0 m</div><h2>Generalisation, Overfitting &amp; The 70/15/15 Split</h2><p>Defining generalisation on unseen observations, the overfitting vs underfitting dilemma, why validation sets exist, and the standard 70/15/15 data partition.</p></div></div></div><div class="wrap entries">
+<article class="e" data-e="5460" data-t="4995"><div class="ts">01:23:15 <span>to 01:31:00</span><span class="ref-slide">Slides 23&ndash;28</span></div><div class="rail"></div><div class="b"><h3>The Generalisation Axiom, Overfitting &amp; Underfitting</h3>
+<p>Dr. Bulut formalizes the fundamental goal of data mining (Slides 23&ndash;25): <mark>&ldquo;What is generalisation? It is the ability of a trained model to make useful, accurate predictions on previously unseen observations.&rdquo;</mark></p>
+<div class="x cmp">
+<div class="col">
+<h4>Overfitting (High Variance)</h4>
+<ul class="rows">
+<li><span class="tm">Symptom</span><span>Near-zero training error, but catastrophic error on test data.</span></li>
+<li><span class="tm">Cause</span><span>Model memorizes random noise and idiosyncrasies of training samples.</span></li>
+<li><span class="tm">Remedy</span><span>Pruning, regularization, smaller \(k\) in kNN, simpler architecture.</span></li>
+</ul>
+</div>
+<div class="col">
+<h4>Underfitting (High Bias)</h4>
+<ul class="rows">
+<li><span class="tm">Symptom</span><span>Poor performance on both training set and test set.</span></li>
+<li><span class="tm">Cause</span><span>Model is overly simplistic and fails to capture real underlying patterns.</span></li>
+<li><span class="tm">Remedy</span><span>Increase model capacity, engineer richer features, reduce regularization.</span></li>
+</ul>
+</div>
+</div>
+</div></article>
+<article class="e" data-e="5880" data-t="5460"><div class="ts">01:31:00 <span>to 01:38:00</span><span class="ref-slide">Slides 29&ndash;35</span></div><div class="rail"></div><div class="b"><h3>The 70 / 15 / 15 Data Partition &amp; Random Seed Reproducibility</h3>
+<p>Dr. Bulut explains why modern data science mandates three separate partitions (Slides 29&ndash;33):</p>
+<div class="x tbl"><table>
+<thead><tr><th>Partition Name</th><th>Standard Allocation</th><th>Dedicated Scientific Purpose</th></tr></thead>
+<tbody>
+<tr><td><strong>Training Set</strong></td><td>70% of dataset</td><td>Used directly by the algorithm to adjust weights and learn model parameters.</td></tr>
+<tr><td><strong>Validation Set</strong></td><td>15% of dataset</td><td>Used to tune hyperparameters and select model settings (e.g. comparing \(k=3, 5, 7\) in kNN).</td></tr>
+<tr><td><strong>Test Set</strong></td><td>15% of dataset</td><td>Strictly quarantined and touched only once to evaluate final, unbiased generalisation.</td></tr>
+</tbody>
+</table></div>
+<p><strong>Random Seed &amp; Reproducibility (Slide 35):</strong> Data partitioning relies on pseudorandom number generators. Setting a fixed random seed (e.g. <code>random_state=42</code>) guarantees that data splits are 100% reproducible across different team members and computational runs.</p>
+</div></article>
+</div></section>
+
+<!-- CHAPTER E -->
+<section class="part hx5" id="part-e" style="--st:#6F9ADB"><div class="band"><div class="wrap band-in"><div aria-hidden="true" class="pl">E</div><div><div class="pr">Layer 5 of 6 &middot; 01:38:00 &ndash; 01:53:02 &middot; 15 min 02 s &middot; core depth 98.0 &ndash; 113.0 m</div><h2>Cross-Validation Mechanics &amp; 10-Fold Benchmark</h2><p>Mitigating partition bias, 5-fold and 10-fold cross-validation rotations, ten runs and an average (Slide 41), and the standardization rule for fair algorithmic comparison.</p></div></div></div><div class="wrap entries">
+<article class="e" data-e="6360" data-t="5880"><div class="ts">01:38:00 <span>to 01:46:00</span><span class="ref-slide">Slides 36&ndash;39</span></div><div class="rail"></div><div class="b"><h3>Why Cross-Validation? The 5-Fold Partition Rotation</h3>
+<p>When working with modest datasets, a single static 70/15/15 split wastes valuable training data and risks partition bias (getting an unusually easy or difficult test set). Dr. Bulut introduces <strong>k-Fold Cross-Validation</strong> (Slides 36&ndash;39):</p>
+<ul class="dense">
+<li>Divide the entire dataset of \(N\) samples into \(k\) equal-sized mutually exclusive partitions (folds).</li>
+<li>Execute \(k\) sequential training-and-testing iterations (cycles/tours).</li>
+<li>In each iteration, exactly 1 fold is held out as the test set, while the remaining \(k-1\) folds are merged for training.</li>
+<li>Every single data point is evaluated as a test instance exactly once!</li>
+</ul>
+<p>In <strong>5-Fold Cross-Validation</strong> (\(k=5\)), each run trains on 80% of data and evaluates on 20%, repeating across all 5 folds.</p>
+</div></article>
+<article class="e" data-e="6782" data-t="6360"><div class="ts">01:46:00 <span>to 01:53:02</span><span class="ref-slide">Slides 40&ndash;41</span></div><div class="rail"></div><div class="b"><h3>10-Fold Cross-Validation &amp; The Fair Competition Axiom</h3>
+<p>Dr. Bulut explores the industry gold standard: <strong>10-Fold Cross-Validation</strong> (Slide 40&ndash;41):</p>
+<div class="x-math">\[\text{CV}_{(10)} = \frac{1}{10} \sum_{i=1}^{10} \text{Metric}_i\]</div>
+<p>With 100 samples divided into 10 folds of 10 samples each, every run trains on 90 samples and evaluates on 10. The 10 resulting performance scores are averaged to yield a stable, variance-reduced estimate of true generalisation error.</p>
+<div class="notice-callout">
+<div class="callout-head">
+<span class="notice-badge">NOTICE &middot; THE FAIR COMPETITION AXIOM</span>
+<span class="callout-time">01:51:50 &middot; Slide 41 Teaching Boundary</span>
+</div>
+<p><mark>&ldquo;When comparing multiple algorithms &mdash; Decision Tree, SVM, k-NN &mdash; over the same dataset to find the best model, you MUST use the exact same k-fold cross-validation scheme (e.g. standard 10-fold). You cannot use 5-fold for k-NN and 20-fold for SVM; competition platforms must be fair, equal, and standardized.&rdquo;</mark></p>
+</div>
+<p>At 01:53:02, right as Slide 41 finishes, student voices interject: <em>&ldquo;Sir, sir, enough please! Enough is enough...&rdquo;</em> Dr. Bulut smiles and closes the slides, concluding the technical portion at Slide 41.</p>
+</div></article>
+</div></section>
+
+<!-- CHAPTER F -->
+<section class="part hx6" id="part-f" style="--st:#A98BD6"><div class="band"><div class="wrap band-in"><div aria-hidden="true" class="pl">F</div><div><div class="pr">Layer 6 of 6 &middot; 01:53:02 &ndash; 02:15:08 &middot; 22 min 06 s &middot; core depth 113.0 &ndash; 135.1 m</div><h2>Midterm &amp; Off-Topic: Exam Architecture &amp; Q&amp;A</h2><p>Student intermission, official exclusion of Week 8 from the midterm, sample question guidance, MÜDEK/ABET accreditation, diploma vs real capability, and international tech market competition.</p></div></div></div><div class="wrap entries">
+<article class="e" data-e="7260" data-t="6782"><div class="ts">01:53:02 <span>to 02:01:00</span><span class="ref-slide">Q&amp;A &middot; Midterm</span></div><div class="rail"></div><div class="b"><h3>The Student Intermission &amp; Midterm Scope Ruling</h3>
+<p>Following the student interruption (&ldquo;Sir, enough is enough... overkill... it is too late!&rdquo;), Dr. Bulut transitions into an interactive conversational dialogue: <mark>&ldquo;Okay, that's fine! Now it's time to chat. I promise I will provide 10 to 20 sample guide questions.&rdquo;</mark></p>
+<div class="notice-callout">
+<div class="callout-head">
+<span class="notice-badge">NOTICE &middot; OFFICIAL MIDTERM EXAM BOUNDARY</span>
+<span class="callout-time">01:54:25 &middot; Classroom Announcement</span>
+</div>
+<p>When student Helia and classmates ask whether Week 8 will appear on the exam (*vize*), Dr. Bulut gives an unequivocal ruling: <mark>&ldquo;Arkadaşlar, we are NOT including this week into the exam. The first seven weeks will be in the exam &mdash; only Weeks 1 through 7!&rdquo;</mark></p>
+</div>
+<p><strong>Midterm Exam Advice &amp; Question Expectations:</strong></p>
+<ul class="dense">
+<li><strong>Definition Questions:</strong> Be concise, accurate, and use formal technical terminology.</li>
+<li><strong>Practical Examples:</strong> When asked to provide an example, always provide a concrete real-world case (e.g. clinical diagnosis or fraud detection) and explain <em>why</em> the chosen metric fits the scenario.</li>
+<li><strong>Manual Calculations:</strong> Show full intermediate steps and unreduced fractions before calculating decimals.</li>
+</ul>
+</div></article>
+<article class="e" data-e="8108" data-t="7260"><div class="ts">02:01:00 <span>to 02:15:08</span><span class="ref-slide">Campus &middot; Career</span></div><div class="rail"></div><div class="b"><h3>University Accreditation, Real Competence vs Diplomas &amp; Global Markets</h3>
+<p>Dr. Bulut fields broader questions regarding university life, accreditation, and career trajectories:</p>
+<div class="x cmp">
+<div class="col">
+<h4>Institutional Accreditation</h4>
+<ul class="rows">
+<li><span class="tm">Frameworks</span><span>MÜDEK (Turkey) and ABET (USA) engineering evaluation standards.</span></li>
+<li><span class="tm">Curriculum</span><span>Ensures laboratory hours, engineering design rigor, and international equivalency.</span></li>
+</ul>
+</div>
+<div class="col">
+<h4>The Reality of Employment</h4>
+<ul class="rows">
+<li><span class="tm">Competence</span><span>Problem-solving ability and applied coding skill outweigh paper credentials.</span></li>
+<li><span class="tm">Industry Story</span><span>Recounts meetings where job applicants presented fancy diplomas but failed simple tasks.</span></li>
+</ul>
+</div>
+</div>
+<p>He closes with an inspiring message on the global technology job market: <mark>&ldquo;You will have many international competitors. Positions are becoming borderless and international. The more you continuously improve your real skills, foreign language fluency, and hands-on portfolio, the better it will be for you.&rdquo;</mark> At 02:15:08, he bids farewell: &ldquo;See you, have a good evening, take care of yourself, goodbye!&rdquo;</p>
+</div></article>
+</div></section>
+
+<!-- CURATED LAB RESOURCES -->
+<section class="ref wrap" id="video-lab"><span id="recommended-lab"></span>
+<h2 class="plain">Curated Video &amp; Exploration Lab</h2>
+<p class="lede">Assigned study resources from the instructor’s curriculum guide connecting continuous regression models, error residual analysis, and cross-validation to visual walkthroughs.</p>
+<div class="lab-cards">
+<div class="lab-card featured">
+<div class="lab-badge">StatQuest · Cross-Validation</div>
+<h3>Cross-Validation, Clearly Explained</h3>
+<p>Josh Starmer’s definitive visual breakdown of avoiding sampling bias, partition rotation, and k-fold cross-validation.</p>
+<a class="lab-link" href="https://www.youtube.com/watch?v=fSytzGwwBVw" rel="noopener" target="_blank">Watch on YouTube (8 min) &rarr;</a>
+</div>
+<div class="lab-card featured">
+<div class="lab-badge">StatQuest · Linear Regression</div>
+<h3>Linear Regression &amp; Ordinary Least Squares</h3>
+<p>Intuitive geometric derivation of fitting a line, calculating residuals, and minimizing sum of squared errors.</p>
+<a class="lab-link" href="https://www.youtube.com/watch?v=nk2CQITm_eo" rel="noopener" target="_blank">Watch on YouTube (27 min) &rarr;</a>
+</div>
+<div class="lab-card">
+<div class="lab-badge">StatQuest · Error Metrics</div>
+<h3>R-squared, MAE and RMSE Intuition</h3>
+<p>Visual explanation of why RMSE penalizes large errors heavily and when MAE is more appropriate for noisy data.</p>
+<a class="lab-link" href="https://www.youtube.com/watch?v=2AQKmw14mHM" rel="noopener" target="_blank">Watch on YouTube (14 min) &rarr;</a>
+</div>
+<div class="lab-card">
+<div class="lab-badge">Machine Learning Mastery · CV Lab</div>
+<h3>k-Fold Cross-Validation Step-by-Step</h3>
+<p>Comprehensive guide on partitioning datasets, stratified cross-validation, and avoiding data leakage.</p>
+<a class="lab-link" href="https://machinelearningmastery.com/k-fold-cross-validation/" rel="noopener" target="_blank">Read Tutorial &rarr;</a>
+</div>
+<div class="lab-card">
+<div class="lab-badge">scikit-learn · Python Diagnostics</div>
+<h3>scikit-learn Cross-Validation Guide</h3>
+<p>Official guide on KFold, StratifiedKFold, cross_val_score, and validation curves in Python.</p>
+<a class="lab-link" href="https://scikit-learn.org/stable/modules/cross_validation.html" rel="noopener" target="_blank">Read Scikit-Learn Docs &rarr;</a>
+</div>
+<div class="lab-card">
+<div class="lab-badge">scikit-learn · Regression Metrics</div>
+<h3>Regression Metrics Reference API</h3>
+<p>Official documentation for mean_absolute_error, mean_squared_error, root_mean_squared_error, and MAPE.</p>
+<a class="lab-link" href="https://scikit-learn.org/stable/modules/model_evaluation.html#regression-metrics" rel="noopener" target="_blank">Read Scikit-Learn API &rarr;</a>
+</div>
+</div>
+</section>
+
+<!-- GLOSSARY SECTION -->
+<section class="ref wrap" id="terms">
+<h2 class="plain">Terms, in order of appearance</h2>
+<p class="lede">Key technical terms stamped with the exact minute and second Dr. Bulut first defined them.</p>
+<div class="terms">
+<div class="term"><b>Macro-Averaging</b><span class="tm">00:15:22</span><span>Unweighted arithmetic mean of metric scores computed independently across each individual class.</span></div>
+<div class="term"><b>Micro-Averaging</b><span class="tm">00:15:45</span><span>Global metric calculation aggregating all individual contingency counts (\(TP, FP, FN\)) across classes.</span></div>
+<div class="term"><b>Matthews Correlation Coefficient (MCC)</b><span class="tm">00:20:05</span><span>Contingency metric spanning \([-1, +1]\) designed specifically to evaluate performance under severe class imbalance.</span></div>
+<div class="term"><b>ROC-AUC</b><span class="tm">00:24:35</span><span>Area Under the Receiver Operating Characteristic curve measuring classifier discrimination across all decision thresholds.</span></div>
+<div class="term"><b>Regression</b><span class="tm">00:26:25</span><span>Supervised machine learning task of predicting a continuous numerical target quantity rather than a discrete label.</span></div>
+<div class="term"><b>k-NN Regression</b><span class="tm">00:35:00</span><span>Instance-based regression predicting continuous output as the average target value of the \(k\) nearest neighbors.</span></div>
+<div class="term"><b>Residual Error (\(e_i\))</b><span class="tm">00:48:30</span><span>The arithmetic deviation between actual ground truth target and algorithmic prediction: \(e_i = y_i - \hat{y}_i\).</span></div>
+<div class="term"><b>Mean Absolute Error (MAE)</b><span class="tm">00:50:00</span><span>Average absolute deviation: \(\frac{1}{n}\sum |y_i - \hat{y}_i|\), offering linear error penalty in original units.</span></div>
+<div class="term"><b>Mean Squared Error (MSE)</b><span class="tm">01:05:00</span><span>Average squared residual: \(\frac{1}{n}\sum (y_i - \hat{y}_i)^2\), heavily penalizing large individual deviations.</span></div>
+<div class="term"><b>Root Mean Squared Error (RMSE)</b><span class="tm">01:10:00</span><span>Square root of MSE, restoring error magnitude back to the original physical measurement units.</span></div>
+<div class="term"><b>Mean Absolute Percentage Error (MAPE)</b><span class="tm">01:12:31</span><span>Scale-independent error percentage: \(\frac{100\%}{n}\sum |\frac{y_i - \hat{y}_i}{y_i}|\); invalid when \(y_i = 0\).</span></div>
+<div class="term"><b>Statistical Outlier</b><span class="tm">01:15:04</span><span>Extreme atypical observation with disproportionate residual error that heavily distorts squared metrics like MSE/RMSE.</span></div>
+<div class="term"><b>Generalisation</b><span class="tm">01:25:00</span><span>The fundamental capacity of a trained model to make accurate predictions on previously unseen data distributions.</span></div>
+<div class="term"><b>Overfitting</b><span class="tm">01:26:00</span><span>Failure mode where an overly complex model memorizes sample-specific noise at the expense of test generalisation.</span></div>
+<div class="term"><b>70/15/15 Data Split</b><span class="tm">01:32:00</span><span>Canonical partitioning strategy reserving 70% for training, 15% for model validation, and 15% for final test evaluation.</span></div>
+<div class="term"><b>k-Fold Cross-Validation</b><span class="tm">01:38:00</span><span>Resampling technique rotating through \(k\) equal partitions, iteratively training on \(k-1\) and evaluating on \(1\).</span></div>
+<div class="term"><b>Midterm Boundary (Vize)</b><span class="tm">01:54:25</span><span>Official exam boundary confirmed by Dr. Bulut: covering Weeks 1 through 7 only; Week 8 is excluded.</span></div>
+<div class="term"><b>MÜDEK / ABET</b><span class="tm">02:01:52</span><span>National and international engineering program accreditation bodies governing curriculum design and quality.</span></div>
+</div>
+</section>
+
+<!-- TRANSCRIPT CLEAN-UP -->
+<section class="ref wrap" id="errata">
+<h2 class="plain">Transcript clean-up</h2>
+<p class="lede">Critical auditory transcription fixes for Dr. Faruk Bulut’s Week 8 lecture recordings.</p>
+<div class="x tbl"><table>
+<thead><tr><th>Lecture Timecode &amp; Source</th><th>Spoken Transcript Phrasing</th><th>Rigorous Academic Terminology</th><th>Contextual Significance</th></tr></thead>
+<tbody>
+<tr><td>00:15:22</td><td>&ldquo;It should be macro micro emerging&rdquo;</td><td><strong>Macro vs. Micro Averaging</strong></td><td>Multiclass metric aggregation methods across classes (Macro) vs instances (Micro).</td></tr>
+<tr><td>00:24:32</td><td>&ldquo;Now we can skip also rock curves... What's AUC?&rdquo;</td><td><strong>ROC Curves &amp; Area Under Curve (AUC)</strong></td><td>Phonetic transcription slip of Receiver Operating Characteristic as &ldquo;rock curves&rdquo;.</td></tr>
+<tr><td>00:35:00</td><td>&ldquo;what about k and n as you can see distance to yes&rdquo;</td><td><strong>k-NN (k-Nearest Neighbors Regression)</strong></td><td>Speech recognition splitting k-NN into &ldquo;k and n&rdquo;.</td></tr>
+<tr><td>01:12:31</td><td>&ldquo;in some cases, MAP-A can be better than the others&rdquo;</td><td><strong>MAPE (Mean Absolute Percentage Error)</strong></td><td>Phonetic pronunciation of acronym MAPE as &ldquo;MAP-A&rdquo;.</td></tr>
+<tr><td>01:32:39</td><td>&ldquo;51% can be used for validation, the other 51% for testing&rdquo;</td><td><strong>15% Validation and 15% Test Split (70/15/15 Rule)</strong></td><td>ASR phonetic corruption of &ldquo;fifteen percent&rdquo; as &ldquo;fifty-one percent&rdquo;; 70% + 15% + 15% = 100%.</td></tr>
+<tr><td>01:51:00</td><td>&ldquo;cycle, tour, tour... how many tours, cycles are there, ten&rdquo;</td><td><strong>Cross-Validation Folds / Iterations</strong></td><td>Translation of Turkish &ldquo;tur&rdquo; (round/fold) into &ldquo;tour&rdquo; for 10-fold CV iterations.</td></tr>
+<tr><td>01:54:05</td><td>&ldquo;should we include this week into the visa&rdquo;</td><td><strong>Midterm Examination (*Vize*)</strong></td><td>Turkish academic term for midterm examination (*vize*) transcribed as &ldquo;visa&rdquo;.</td></tr>
+<tr><td>02:01:52</td><td>&ldquo;we are applying for MUDEC and for ABET&rdquo;</td><td><strong>MÜDEK &amp; ABET Accreditation</strong></td><td>Engineering education accreditation boards (MÜDEK in Turkey, ABET internationally).</td></tr>
+</tbody>
+</table></div>
+</section>
+</main>
+
+<site-nav></site-nav>
+
+<footer class="deck-foot wrap">
+<p class="foot-credit">created by an IAU student</p>
+</footer>
+
+<!-- Application Scripts -->
+<script src="assets/js/main.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "\\(", right: "\\)", display: false},
+        {left: "$", right: "$", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+</body>
+</html>

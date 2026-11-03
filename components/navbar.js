@@ -145,7 +145,25 @@
         { href: '#errata', marker: '&para;', label: 'Speech Errata' }
       ]
     }
-  ];
+  ,
+    {
+      week: 8,
+      badge: 'W08',
+      title: 'Regression, Model Validation &amp; Cross-Validation',
+      meta: '135.1 m &middot; 02:15:08',
+      colors: ['#A9825A', '#D0814F', '#E0B04A', '#3FB5A5', '#6F9ADB', '#A98BD6'],
+      sublist: [
+        { href: '#part-a', marker: 'A', label: 'Week 7 Retrospective: Evaluation &amp; ROC-AUC' },
+        { href: '#part-b', marker: 'B', label: 'Regression Foundations: Targets &amp; kNN' },
+        { href: '#part-c', marker: 'C', label: 'Metrics: MAE, MSE, RMSE &amp; MAPE' },
+        { href: '#part-d', marker: 'D', label: 'Generalisation, Overfitting &amp; Splits' },
+        { href: '#part-e', marker: 'E', label: 'Cross-Validation &amp; 10-Fold Benchmark' },
+        { href: '#part-f', marker: 'F', label: 'Midterm &amp; Off-Topic: Exam Q&amp;A' },
+        { href: '#video-lab', marker: '&#9654;', label: 'Curated Video Lab' },
+        { href: '#terms', marker: '&sect;', label: 'Key Terms' },
+        { href: '#errata', marker: '&para;', label: 'Speech Errata' }
+      ]
+    }];
 
   class SiteNav extends HTMLElement {
     constructor() {
@@ -234,17 +252,17 @@
         '  <div class="sb-telemetry">\n' +
         '    <div class="sb-tele-col">\n' +
         '      <span class="sb-tele-lbl">CORE DRILLED</span>\n' +
-        '      <span class="sb-tele-val">768.9 m</span>\n' +
+        '      <span class="sb-tele-val">904.2 m</span>\n' +
         '    </div>\n' +
         '    <div class="sb-tele-col">\n' +
         '      <span class="sb-tele-lbl">STRATA INDEXED</span>\n' +
-        '      <span class="sb-tele-val">56 Layers</span>\n' +
+        '      <span class="sb-tele-val">62 Layers</span>\n' +
         '    </div>\n' +
         '  </div>\n\n' +
         '  <nav class="sb-scroll" aria-label="Course Lecture Archive">\n' +
         '    <div class="sb-nav-lbl">\n' +
         '      <span>LECTURE ARCHIVE</span>\n' +
-        '      <span>7 / 14 WKS</span>\n' +
+        '      <span>8 / 14 WKS</span>\n' +
         '    </div>\n' +
         '    <ul class="sb-list">\n' +
         itemsHtml + '\n' +

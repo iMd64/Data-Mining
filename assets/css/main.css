@@ -2522,3 +2522,34 @@ tr.added td { color: var(--ink-2); }
 :root[data-theme="dark"] .notice-callout.lime .notice-badge {
   color: #A3E635;
 }
+
+/* Table & Container Mobile Overflow Safety */
+.x.tbl, .tbl, .x.tw, .tw {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.x.tbl table, .tbl table {
+  min-width: 100%;
+}
+
+/* Responsive Grid & Math Horizontal Scrolling for Mobile */
+.e {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+.b {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+.x-math {
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+  padding-block: 0.25rem;
+}
+.x.tbl, .tbl {
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
