@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/png" href="Golden Diamond Icon.png">
+<link rel="shortcut icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="Golden Diamond Icon.png">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>Data Mining Week 9 Log</title>
+<!-- Typography & Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&amp;family=JetBrains+Mono:wght@400;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Spline+Sans:wght@300..700&amp;family=Spline+Sans+Mono:wght@400..600&amp;display=swap" rel="stylesheet"/>
+<!-- KaTeX Mathematics Rendering Engine -->
+<link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" rel="stylesheet"/>
+<script crossorigin="anonymous" defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script crossorigin="anonymous" defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<!-- Unified Application Stylesheet -->
+<link href="assets/css/main.css?v=2.3" rel="stylesheet"/>
+<!-- Instant Theme Initializer (prevents FOUT) -->
+<script src="assets/js/theme-init.js"></script>
+<style>
+/* United Calm Cyan Notice Callout */
+.notice-callout {
+  background: var(--paper-2);
+  border-left: 3.5px solid #0284C7;
+  border-radius: 0 6px 6px 0;
+  padding: 0.95rem 1.15rem;
+  margin: 1.25rem 0;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.notice-callout .callout-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.4rem;
+  flex-wrap: wrap;
+}
+.notice-callout .notice-badge {
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0284C7;
+}
+.notice-callout .callout-time {
+  font-family: var(--f-mono);
+  font-size: 0.76rem;
+  color: var(--ink-2);
+}
+.notice-callout p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+:root[data-theme="dark"] .notice-callout {
+  border-left-color: #38BDF8;
+}
+:root[data-theme="dark"] .notice-callout .notice-badge {
+  color: #38BDF8;
+}
+
+/* Disabled AI PDF Placeholder Button */
+.deck-pdf-btn.is-disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: auto;
+}
+.deck-pdf-btn.is-disabled:hover {
+  background: #0f172a;
+  color: #f8fafc;
+  border-color: #334155;
+  box-shadow: none;
+}
+:root[data-theme="light"] .deck-pdf-btn.is-disabled:hover {
+  background: #E6EBE4 !important;
+  color: #0E1A17 !important;
+  border-color: #B2C0B8 !important;
+  box-shadow: none !important;
+}
+
+/* Foot Credit */
+.foot-credit {
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  color: var(--ink-2);
+  margin-top: 0.6rem;
+  letter-spacing: 0.04em;
+  opacity: 0.85;
+}
+</style>
+  <script src="components/navbar.js" defer></script>
+</head>
+<body>
+<header class="deck"><div class="wrap">
+<button aria-label="Toggle Lecture Directory" class="deck-nav-btn" id="sidebar-toggle-btn" title="Toggle Navigation Menu (Shortcut: [ or \)"><svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24" width="14"><line x1="3" x2="21" y1="12" y2="12"></line><line x1="3" x2="21" y1="6" y2="6"></line><line x1="3" x2="21" y1="18" y2="18"></line></svg><span>LECTURES</span></button>
+<span class="clock" id="clock">00:00:00</span><span class="dpt" id="dpt">0.0 m</span><div aria-hidden="true" class="tape"><a class="seg hx1" data-e="902" data-s="0" href="#part-a" style="--d:902;--st:#A9825A" title="Post-Midterm Updates, Recap &amp; Unsupervised Foundations"></a>
+<a class="seg hx2" data-e="2636" data-s="902" href="#part-b" style="--d:1734;--st:#D0814F" title="K-Means Clustering: Centroids, Iterations &amp; Live Paint Walkthrough"></a>
+<a class="seg hx3" data-e="3420" data-s="2636" href="#part-c" style="--d:784;--st:#E0B04A" title="Hierarchical Clustering, Dendrograms &amp; Density-Based Methods"></a>
+<a class="seg hx4" data-e="4327" data-s="3420" href="#part-d" style="--d:907;--st:#3FB5A5" title="Research Case Study (UAV Swarms) &amp; Soft Clustering Deep Dive"></a>
+<a class="seg hx5" data-e="5762" data-s="4327" href="#part-e" style="--d:1435;--st:#6F9ADB" title="Association Rule Mining: Market Basket, Metrics &amp; Apriori"></a>
+<a class="seg hx6" data-e="6350" data-s="5762" href="#part-f" style="--d:588;--st:#A98BD6" title="WEKA Workbench: Origin, Explorer Tabs &amp; Desktop Installation"></a>
+<a class="seg hx7" data-e="6664" data-s="6350" href="#part-g" style="--d:314;--st:#8FBF7A" title="Audio Drop Rescue, Extra Credit &amp; Next Week's Practical Lab"></a>
+<span class="play" id="play"></span></div><span class="total">/ 01:51:04</span><div class="deck-pdf-wrap">
+<span aria-disabled="true" aria-label="AI PDF Notes coming soon" class="deck-nav-btn deck-pdf-btn is-disabled" id="pdf-external-btn" role="button" tabindex="0">
+<svg fill="none" height="13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24" width="13">
+<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+<polyline points="14 2 14 8 20 8"></polyline>
+<line x1="16" x2="8" y1="13" y2="13"></line>
+<line x1="16" x2="8" y1="17" y2="17"></line>
+<polyline points="10 9 9 9 8 9"></polyline>
+</svg>
+<span>AI PDF &middot; SOON</span>
+</span>
+<div class="deck-pdf-popover" role="tooltip">
+<div class="pop-head">
+<span class="pop-badge">AI STUDY SYNTHESIS</span>
+<span class="pop-wk">WEEK 09 &middot; COMING SOON</span>
+</div>
+<p class="pop-body">
+      The downloadable AI Study Notes PDF covering all <strong>82 slides</strong> of <code>Week09_.pdf</code> (Unsupervised Learning, K-Means, Hierarchical Dendrograms, DBSCAN/OPTICS/EM, Association Rules, Apriori/Eclat &amp; WEKA) is pending generation and upload.
+    </p>
+<div class="pop-disclaimer">
+<span class="pop-disc-icon">⚠️</span>
+<div class="pop-disc-text">
+<strong>Disclaimer:</strong> Study logs are synthesized for accelerated revision. Always cross-reference with official course slides and university announcements.
+      </div>
+</div>
+</div>
+</div></div></header>
+<main><section class="hero"><div class="wrap">
+<div class="eyebrow">Data mining &middot; Week 9 (Calendar W10 &middot; 17.11.26) &middot; Spoken Lecture Timeline &middot; 01:51:04</div>
+<h1>the geometry of<br/><span class="c">clusters &amp; rules</span><span aria-hidden="true" class="dia"></span></h1>
+<div class="lead"><p><span class="tm">00:08:22</span> &ldquo;This is unsupervised. That means there is no labelled dataset &mdash; there is no cat, dog, or rabbit in the final column, no supervisor giving us the right pathway.&rdquo; Returning after the midterm break in this 111-minute session, Dr. Faruk Bulut first cancels the disputed 10-point midterm RMSE/MAE question before sketching live MS Paint walkthroughs of K-Means (\(K=2\)) and a 5-point agglomerative dendrogram, demonstrating non-spherical failure cases from his own UAV drone-swarm clustering paper, unpacking hard vs. soft probabilistic memberships, introducing market-basket Association Rule Mining (Diapers &rarr; Milk, Ashura bundles, Support/Confidence/Lift, Apriori vs. Eclat), and touring WEKA Explorer while student Bilge G&uuml;ler rescues two live screen and audio drops.<small>Timeline runs continuously from 00:00:00 to 01:51:04 (Calendar Week 10 &middot; Lecture 9). 1 minute = 1 metre of core depth.</small></p>
+</div>
+<div class="survey"><div class="corewrap"><div aria-hidden="true" class="core"><a class="seg hx1" data-e="902" data-s="0" href="#part-a" style="--d:902;--st:#A9825A" title="Post-Midterm Updates, Recap &amp; Unsupervised Foundations">A</a>
+<a class="seg hx2" data-e="2636" data-s="902" href="#part-b" style="--d:1734;--st:#D0814F" title="K-Means Clustering: Centroids, Iterations &amp; Live Paint Walkthrough">B</a>
+<a class="seg hx3" data-e="3420" data-s="2636" href="#part-c" style="--d:784;--st:#E0B04A" title="Hierarchical Clustering, Dendrograms &amp; Density-Based Methods">C</a>
+<a class="seg hx4" data-e="4327" data-s="3420" href="#part-d" style="--d:907;--st:#3FB5A5" title="Research Case Study (UAV Swarms) &amp; Soft Clustering Deep Dive">D</a>
+<a class="seg hx5" data-e="5762" data-s="4327" href="#part-e" style="--d:1435;--st:#6F9ADB" title="Association Rule Mining: Market Basket, Metrics &amp; Apriori">E</a>
+<a class="seg hx6" data-e="6350" data-s="5762" href="#part-f" style="--d:588;--st:#A98BD6" title="WEKA Workbench: Origin, Explorer Tabs &amp; Desktop Installation">F</a>
+<a class="seg hx7" data-e="6664" data-s="6350" href="#part-g" style="--d:314;--st:#8FBF7A" title="Audio Drop Rescue, Extra Credit &amp; Next Week's Practical Lab">G</a>
+</div></div><ol class="legend"><li><a class="hx1" href="#part-a" style="--st:#A9825A"><span class="l">A</span><span><b>Post-Midterm Updates &amp; Unsupervised Foundations</b><small>00:00:00 &ndash; 00:15:02 &middot; 15 min 02 s &middot; 0.0 m deep</small></span></a></li>
+<li><a class="hx2" href="#part-b" style="--st:#D0814F"><span class="l">B</span><span><b>K-Means: Centroids, Iterations &amp; Distance Metrics</b><small>00:15:02 &ndash; 00:43:56 &middot; 28 min 54 s &middot; 15.0 m deep</small></span></a></li>
+<li><a class="hx3" href="#part-c" style="--st:#E0B04A"><span class="l">C</span><span><b>Hierarchical Dendrograms &amp; Density Clustering</b><small>00:43:56 &ndash; 00:57:00 &middot; 13 min 04 s &middot; 43.9 m deep</small></span></a></li>
+<li><a class="hx4" href="#part-d" style="--st:#3FB5A5"><span class="l">D</span><span><b>UAV Swarm Paper &amp; Soft Clustering Replay</b><small>00:57:00 &ndash; 01:12:07 &middot; 15 min 07 s &middot; 57.0 m deep</small></span></a></li>
+<li><a class="hx5" href="#part-e" style="--st:#6F9ADB"><span class="l">E</span><span><b>Association Rule Mining, Metrics &amp; Apriori</b><small>01:12:07 &ndash; 01:36:02 &middot; 23 min 55 s &middot; 72.1 m deep</small></span></a></li>
+<li><a class="hx6" href="#part-f" style="--st:#A98BD6"><span class="l">F</span><span><b>WEKA Workbench, Explorer Tabs &amp; Installer Block</b><small>01:36:02 &ndash; 01:45:50 &middot; 9 min 48 s &middot; 96.0 m deep</small></span></a></li>
+<li><a class="hx7" href="#part-g" style="--st:#8FBF7A"><span class="l">G</span><span><b>Audio Rescue, Extra Credit &amp; Next Lab Preview</b><small>01:45:50 &ndash; 01:51:04 &middot; 5 min 14 s &middot; 105.8 m deep</small></span></a></li>
+</ol>
+<dl class="glance"><dt>Recording</dt><dd>17.11.26 Online Lecture (01:51:04 &middot; Calendar Week 10 / Lecture 9)</dd><dt>Course</dt><dd>SEN 431 Data Mining, Week 9</dd><dt>Slide deck</dt><dd><code>Week09_.pdf</code> (82 slides; conceptual walkthrough + live MS Paint &amp; paper demos)</dd><dt>Core algorithms</dt><dd>K-Means, Hierarchical (Agglomerative), DBSCAN, OPTICS, EM, Apriori, Eclat</dd><dt>Core concepts</dt><dd>Centroid vs. Medoid, Dendrogram, Hard vs. Soft Clustering, Support, Confidence, Lift, WEKA</dd><dt>Exam Update</dt><dd>Midterm 10-pt RMSE/MAE question cancelled (redistributed 5+5 pts); Week 9 covers Final scope.</dd></dl>
+</div></div></section>
+
+<!-- CHAPTER A -->
+<section class="part hx1" id="part-a" style="--st:#A9825A"><div class="band"><div class="wrap band-in"><div aria-hidden="true" class="pl">A</div><div><div class="pr">Layer 1 of 7 &middot; 00:00:00 &ndash; 00:15:02 &middot; 15 min 02 s &middot; core depth 0.0 &ndash; 15.0 m</div><h2>Post-Midterm Updates, Recap &amp; Unsupervised Foundations</h2><p>Cancelling the disputed midterm RMSE/MAE question, recapping Week 8 cross-validation, uploading Week 9 slides live, and contrasting supervised targets with unlabelled clustering.</p></div></div></div><div class="wrap entries">
+<article class="e" data-e="432" data-t="0"><div class="ts">00:00:00 <span>to 00:07:12</span><span class="ref-slide">Ref: Admin &middot; W8 Recap</span></div><div class="rail"></div><div class="b"><h3>Midterm Grading Ruling, Week 8 Recap &amp; Slide Upload</h3>
+<p>Dr. Faruk Bulut opens the first post-midterm lecture by addressing exam grading logistics: he has just received the <em>vize</em> (midterm) papers and expects to complete grading by the end of the following weekend. Responding directly to student emails about an unexpected regression metric question, he delivers an immediate fairness adjustment:</p>
+<div class="notice-callout">
+<div class="callout-head">
+<span class="notice-badge">NOTICE &middot; MIDTERM EXAM ADJUSTMENT</span>
+<span class="callout-time">00:00:45 &middot; Classroom Announcement</span>
+</div>
+<p>Dr. Bulut confirms he is <strong>cancelling the 10-point RMSE / MAE question</strong> that appeared on the midterm exam (despite Week 8's exclusion) and redistributing <strong>5 + 5 points</strong> to other questions on the exam. With the university's automatic statistical grading curve, students are not disadvantaged.</p>
+</div>
+<p>At <span class="tm">00:02:40</span>, he briefly projects Week 8 slides covering MAE, RMSE, MAPE, and 5-fold / 10-fold cross-validation to reinforce why empirical validation cannot be skipped: <mark>&ldquo;You can't say this is perfect without any testing procedures. After an experimental evaluation process, you will understand whether the system you developed is worthy of real-world deployment.&rdquo;</mark> Following a student request at <span class="tm">00:02:02</span>, he uploads the Week 9 slide deck live (<span class="tm">00:05:50</span>&ndash;<span class="tm">00:06:32</span>) and equips his graphics tablet to begin.</p>
+</div></article>
+<article class="e" data-e="902" data-t="432"><div class="ts">00:07:12 <span>to 00:15:02</span><span class="ref-slide">Ref: Slides 1&ndash;9</span></div><div class="rail"></div><div class="b"><h3>What Is Unsupervised Learning? Clusters, &Ouml;bek &amp; Hard vs. Soft</h3>
+<p>Introducing <strong>Clustering, Association Rule Mining, and WEKA</strong> (Slides 1&ndash;9), Dr. Bulut contrasts Weeks 4&ndash;7 against the new paradigm. Previously, datasets ended with a supervised target column telling the model whether a patient had a heart attack, whether to play tennis, or whether an image depicted a cat, dog, or rabbit. Now, the training matrix has features only and zero ground-truth labels:</p>
+<div class="x cmp">
+<div class="col">
+<h4>Supervised Classification</h4>
+<ul class="rows">
+<li><span class="tm">Dataset</span><span>Features plus a mandatory final class-label column acting as the &ldquo;supervisor&rdquo;.</span></li>
+<li><span class="tm">Algorithms</span><span>Decision Trees, k-NN, Naive Bayes, Support Vector Machines, Neural Networks.</span></li>
+<li><span class="tm">Objective</span><span>Learn a decision boundary from labelled history to classify unseen instances.</span></li>
+</ul>
+</div>
+<div class="col">
+<h4>Unsupervised Clustering</h4>
+<ul class="rows">
+<li><span class="tm">Dataset</span><span>Raw two-dimensional or multi-dimensional feature table with no target labels.</span></li>
+<li><span class="tm">Algorithms</span><span>K-Means, Hierarchical Clustering, Fuzzy C-Means, DBSCAN, OPTICS, EM.</span></li>
+<li><span class="tm">Objective</span><span>Discover natural groupings (<em>k&uuml;me</em> / <em>&ouml;bek</em>) solely from geometric similarity or density.</span></li>
+</ul>
+</div>
+</div>
+<p>At <span class="tm">00:11:42</span>, he translates <em>cluster</em> into Turkish not just as <em>k&uuml;me</em> (mathematical set) but more vividly as <strong>&ouml;bek</strong> (a huddled group or flock), illustrated by supporters of the same football club sitting together in a caf&eacute;. Moving to Slide 9 at <span class="tm">00:13:12</span>, suppose we group 100 to 1,000 individuals by height, weight, age, gender, marital status, or job: assigning someone strictly to Cluster A or Cluster B is <strong>Hard Clustering</strong>, whereas assigning fractional degrees (such as 70% Cluster A, 10% Cluster B, 5% Cluster C in an illustrative example) is <strong>Soft Clustering</strong>.</p>
+</div></article>
+</div></section>
+
+<!-- CHAPTER B -->
+<section class="part hx2" id="part-b" style="--st:#D0814F"><div class="band"><div class="wrap band-in"><div aria-hidden="true" class="pl">B</div><div><div class="pr">Layer 2 of 7 &middot; 00:15:02 &ndash; 00:43:56 &middot; 28 min 54 s &middot; core depth 15.0 &ndash; 43.9 m</div><h2>K-Means Clustering: Centroids, Iterations &amp; Distance Metrics</h2><p>Defining parameter K without odd/even restrictions, hospital diet and team-role analogies, Centroid vs. Medoid, the live MS Paint 2-iteration convergence demo, and the class distance-metric quiz.</p></div></div></div><div class="wrap entries">
+<article class="e" data-e="1615" data-t="902"><div class="ts">00:15:02 <span>to 00:26:55</span><span class="ref-slide">Ref: Slides 10&ndash;13, 19, 24</span></div><div class="rail"></div><div class="b"><h3>Parameter K, Medical Diet Analogies &amp; Centroid vs. Medoid</h3>
+<p>Launching into <strong>K-Means</strong> (<span class="tm">00:15:30</span>), Dr. Bulut compares its parameter \(K\) with \(k\) in k-NN. Whereas k-NN counts the \(k\) closest neighbours to break a vote, K-Means fixes \(K \ge 2\) as the target number of clusters. Crucially, unlike binary k-NN tie-breaking, <mark>&ldquo;K can be an even number or an odd number &mdash; there are no restrictions, because K is a user-defined value.&rdquo;</mark> Nor do clusters need equal populations: sketching \(N = 100\) items partitioned at \(K = 5\) across \((X_1, X_2)\), one cluster can hold 5 items while others hold 20, 30, 1, or ~44 items based purely on feature <strong>proximity</strong> (similarity).</p>
+<p>At <span class="tm">00:19:29</span>, he connects clustering to real decisions: a hospital physician clusters patients by height, weight, blood pressure, and urine test outputs to issue tailored nutritional rules per group (for instance, forbidding certain foods or prescribing vegetable-based diets for Cluster E), or an organization uncovers latent profiles such as engineers, inventors, and artists. Clarifying terminology at <span class="tm">00:23:35</span> (&ldquo;<em>Means means average</em>&rdquo;), he draws two small clusters of 5 and 4 samples on his tablet (<span class="tm">00:24:34</span>) to contrast center definitions (Slides 19 &amp; 24):</p>
+<div class="x cmp">
+<div class="col">
+<h4>Centroid (Mean Center)</h4>
+<ul class="rows">
+<li><span class="tm">Nature</span><span>An artificial calculated point equal to the coordinate-wise arithmetic mean of cluster members.</span></li>
+<li><span class="tm">Membership</span><span>Need not coincide with any real observed sample in the dataset; moves smoothly as averages update.</span></li>
+</ul>
+</div>
+<div class="col">
+<h4>Medoid (Middle Sample)</h4>
+<ul class="rows">
+<li><span class="tm">Nature</span><span>An actual observed data record chosen as the most centrally representative member (<em>medoid = middle</em>).</span></li>
+<li><span class="tm">Membership</span><span>Always corresponds to a genuine point inside the cluster; more resistant to extreme outliers.</span></li>
+</ul>
+</div>
+</div>
+</div></article>
+<article class="e" data-e="2176" data-t="1615"><div class="ts">00:26:55 <span>to 00:36:16</span><span class="ref-slide">Ref: MS Paint &middot; Slides 14&ndash;16</span></div><div class="rail"></div><div class="b"><h3>Live MS Paint K-Means Walkthrough &amp; Convergence in Two Epochs</h3>
+<p>Switching his screen to MS Paint at <span class="tm">00:26:58</span>, Dr. Bulut plots unlabelled black dots across an \((X_1, X_2)\) feature plane (roughly two natural clouds) and executes the <strong>K-Means algorithm at \(K=2\)</strong> manually step by step:</p>
+<ol class="x kdd">
+<li style="--c:#2E9E5B"><span class="tm">00:29:21</span><b>1. Init Centroids</b><span>Drop \(K=2\) initial centroids at random coordinates in feature space (need not start inside either cloud).</span></li>
+<li style="--c:#7FA63A"><span class="tm">00:30:18</span><b>2. Measure All</b><span>Compute pairwise distances from every data point to Centroid 1 and Centroid 2 into a distance table.</span></li>
+<li style="--c:#C9A21B"><span class="tm">00:30:57</span><b>3. Assign Nearest</b><span>Compare distances per point and assign each point to its closest centroid (forming Blue &amp; Orange clusters).</span></li>
+<li style="--c:#D9552F"><span class="tm">00:31:53</span><b>4. Update &amp; Loop</b><span>Average the coordinates of assigned points (e.g. summing 10 samples), relocate centroids, and iterate until convergence.</span></li>
+</ol>
+<p>After clearing the first-round assignment lines (<span class="tm">00:33:02</span>) and re-measuring from the relocated centers, every sample stabilizes neatly into two clean groups in just <strong>two iterations</strong> (<span class="tm">00:34:21</span>). He notes that iteration count (technically also called <strong>epochs</strong> in iterative ML workflows) has no universal default &mdash; practitioners may cap it at 10, 20, 100, or 10,000, though early convergence around iteration 20 terminates unnecessary further computation (<span class="tm">00:35:35</span>).</p>
+</div></article>
+<article class="e" data-e="2636" data-t="2176"><div class="ts">00:36:16 <span>to 00:43:56</span><span class="ref-slide">Ref: Slides 17&ndash;22</span></div><div class="rail"></div><div class="b"><h3>Live Distance-Metric Quiz, Scalability Limits &amp; Elbow Overview</h3>
+<p>After switching briefly to his Logitech USB headset microphone (<span class="tm">00:37:10</span>), Dr. Bulut quizzes the chat: which distance metrics can power K-Means? Students Astha, IH, Engin &Ccedil;elik, and Emir respond promptly &mdash; alongside one student joking &ldquo;Tokyo distance!&rdquo; (<span class="tm">00:38:25</span>):</p>
+<div class="x tw"><table>
+<thead><tr><th>Distance Metric</th><th>Classroom Contributor</th><th>Geometric Behavior Highlighted in Lecture</th></tr></thead>
+<tbody>
+<tr><td><strong>Euclidean (\(L_2\))</strong></td><td>Astha &amp; IH (<span class="tm">00:37:54</span>)</td><td>Default straight-line distance producing compact, circular/spherical clusters.</td></tr>
+<tr><td><strong>Manhattan / City-Block (\(L_1\))</strong></td><td>Engin &Ccedil;elik &amp; Astha (<span class="tm">00:38:04</span>)</td><td>Axis-aligned grid navigation along right-angle blocks.</td></tr>
+<tr><td><strong>Chebyshev (\(L_\infty\))</strong></td><td>Emir (<span class="tm">00:38:10</span>)</td><td>Maximum single-coordinate difference across feature dimensions.</td></tr>
+<tr><td><strong>Minkowski (\(L_p\))</strong></td><td>Dr. Bulut (<span class="tm">00:38:22</span>)</td><td>Generalized parametric \(p\)-norm unifying Manhattan (\(p=1\)) and Euclidean (\(p=2\)).</td></tr>
+<tr><td><strong>Mahalanobis</strong></td><td>Dr. Bulut (<span class="tm">00:38:43</span>)</td><td>Covariance-aware metric suited to stretched, elliptical distributions (planets orbiting the Sun rather than pure circles).</td></tr>
+</tbody>
+</table></div>
+<p>Before advancing through Slides 14&ndash;22 (convergence guarantees, random-initialization sensitivity, numerical scale sensitivity requiring normalization, and the Elbow curve for choosing \(K\)), he warns at <span class="tm">00:41:20</span> that running naive K-Means on datasets exceeding <strong>10 dimensions</strong> or <strong>1,000,000 samples</strong> incurs heavy CPU cycles and matrix-memory overhead, though optimized implementations exist across <strong>TensorFlow, OpenCV, Amazon Rekognition, and YOLO</strong>.</p>
+</div></article>
+</div></section>
+
+<!-- CHAPTER C -->
+<section class="part hx3" id="part-c" style="--st:#E0B04A"><div class="band"><div class="wrap band-in"><div aria-hidden="true" class="pl">C</div><div><div class="pr">Layer 3 of 7 &middot; 00:43:56 &ndash; 00:57:00 &middot; 13 min 04 s &middot; core depth 43.9 &ndash; 57.0 m</div><h2>Hierarchical Clustering, Dendrograms &amp; Density-Based Methods</h2><p>Bottom-up agglomerative merging over a 5&times;5 distance matrix in MS Paint, reading tree cuts, and pivoting to DBSCAN, OPTICS, and EM via interlocking crescents.</p></div></div></div><div class="wrap entries">
+<article class="e" data-e="3185" data-t="2636"><div class="ts">00:43:56 <span>to 00:53:05</span><span class="ref-slide">Ref: MS Paint &middot; Slides 23&ndash;28</span></div><div class="rail"></div><div class="b"><h3>Bottom-Up Hierarchical Clustering &amp; 5-Point Dendrogram Demo</h3>
+<p>Turning to <strong>Hierarchical Clustering</strong> (<span class="tm">00:44:04</span>, clarifying English <em>hi-er-ar-chi-cal</em> vs. Turkish <em>hiyerar&#351;ik</em>), Dr. Bulut unpacks the word root <em>-gram</em>: just as a <em>histogram</em> displays frequency bars and a <em>scattergram</em> plots 2D points, a <strong>dendrogram</strong> charts nested hierarchical merges as a tree. Switching back to MS Paint at <span class="tm">00:45:57</span>, he places <strong>five unlabelled points (\(A, B, C, D, E\))</strong> beside an aligned dendrogram axis.</p>
+<p>At <span class="tm">00:48:45</span>, he constructs a symmetric <strong>\(5 \times 5\) pairwise distance matrix</strong> (with zero self-distances along the main diagonal) using any chosen distance metric, then demonstrates <strong>bottom-up (agglomerative) clustering</strong> step by step:</p>
+<div class="x chains">
+<div class="chain">
+<h4>Live Paint Agglomerative Merge Sequence <span class="tm">00:49:43 &ndash; 00:52:46</span></h4>
+<p>Starting from 5 singleton clusters, each step merges the pair with the smallest distance in the matrix until all points unite into 1 root cluster; cutting horizontally downward recovers nested sub-clusters such as \(\{D, E\}\) vs. \(\{A, B, C\}\).</p>
+<div class="nodes"><span>5 Singletons: {A},{B},{C},{D},{E}</span><span>Step 1: Merge {D, E}</span><span>Step 2: Merge {A, B}</span><span>Step 3: Join C &rarr; {A, B, C}</span><span>Step 4: Root {A, B, C, D, E}</span></div>
+</div>
+</div>
+<p>Both K-Means and standard Hierarchical Clustering share a critical geometric weakness: both remain <strong>distance-based</strong>, setting up his pivot to density-based paradigms.</p>
+</div></article>
+<article class="e" data-e="3420" data-t="3185"><div class="ts">00:53:05 <span>to 00:57:00</span><span class="ref-slide">Ref: MS Paint &middot; Slides 29&ndash;33</span></div><div class="rail"></div><div class="b"><h3>DBSCAN, OPTICS, Expectation-Maximization &amp; Interlocking Crescents</h3>
+<p>Asking whether non-distance alternatives exist (<span class="tm">00:53:05</span>), Dr. Bulut introduces density and statistical distribution models: <strong>DBSCAN</strong> (explaining <em>scan</em> as <em>tarama</em> in Turkish: dense-based spatial scanning), <strong>OPTICS</strong>, and <strong>EM (Expectation-Maximization</strong>, translated in Turkish as <em>umulum / beklenti art&#305;r&#305;m&#305;</em> at <span class="tm">00:54:49</span>). On MS Paint at <span class="tm">00:55:20</span>, he sketches <strong>two nested crescent-shaped point clouds</strong>: straight centroid-distance K-Means slices blindly across the moons, whereas density-based DBSCAN traces the dense curvature of Crescent 1 and Crescent 2 while separating sparse points.</p>
+<div class="x tw"><table>
+<thead><tr><th>Method</th><th>Core Mechanism</th><th>Strength Highlighted in Lecture</th><th>Primary Limitation / Trade-off</th></tr></thead>
+<tbody>
+<tr><td><strong>K-Means</strong></td><td>Centroid distance minimization</td><td>Simple, fast, easy to code &amp; inspect (<span class="tm">00:40:07</span>).</td><td>Requires pre-specifying \(K\); fails on crescents &amp; non-spherical shapes.</td></tr>
+<tr><td><strong>Hierarchical</strong></td><td>Pairwise merge matrix &amp; dendrogram</td><td>Reveals nested cluster hierarchy without fixing \(K\) upfront.</td><td>Still distance-driven; scales poorly on huge sample matrices.</td></tr>
+<tr><td><strong>DBSCAN / OPTICS</strong></td><td>Local neighborhood density scanning</td><td>Follows arbitrary curved manifolds; separates sparse noise points.</td><td>Sensitive to \(\varepsilon\) radius and scaling choices (Slides 29&ndash;31).</td></tr>
+<tr><td><strong>EM (GMM)</strong></td><td>Iterative E-step / M-step likelihoods</td><td>Produces soft probabilistic memberships over elliptical components.</td><td>Assumes underlying parametric distributions (Slides 32&ndash;33).</td></tr>
+</tbody>
+</table></div>
+</div></article>
+</div></section>
+
+<!-- CHAPTER D -->
+<section class="part hx4" id="part-d" style="--st:#3FB5A5"><div class="band"><div class="wrap band-in"><div aria-hidden="true" class="pl">D</div><div><div class="pr">Layer 4 of 7 &middot; 00:57:00 &ndash; 01:12:07 &middot; 15 min 07 s &middot; core depth 57.0 &ndash; 72.1 m</div><h2>Research Case Study (UAV Swarms) &amp; Soft Clustering Deep Dive</h2><p>Showcasing his Google Scholar drone-swarm publication, handling Bilge G&uuml;ler's screen-freeze alert, and replaying soft probabilistic boundary scores before the break.</p></div></div></div><div class="wrap entries">
+<article class="e" data-e="3945" data-t="3420"><div class="ts">00:57:00 <span>to 01:05:45</span><span class="ref-slide">Ref: UAV Paper &middot; Slide 33</span></div><div class="rail"></div><div class="b"><h3>Drone Swarm Crowd Clustering Paper &amp; Hard vs. Soft Logic</h3>
+<p>Opening Google Scholar at <span class="tm">00:57:15</span>, Dr. Bulut locates his research paper, <em>&ldquo;Efficient Path Planning of Drone Swarms over Clustered Human Crowds in Social Events&rdquo;</em> (<span class="tm">00:58:02</span>), and opens the published PDF figures (<span class="tm">00:59:22</span>) to demonstrate K-Means vs. density-based algorithms on benchmark shapes:</p>
+<ul class="dense">
+<li><strong>Overlapped Circles &amp; Interlocking Crescents (<span class="tm">01:00:33</span>):</strong> K-Means cleanly splits only linearly separable \(K=2\) blobs; on nested rings or opposing crescents, K-Means forces an erroneous diagonal partition (&ldquo;not acceptable&rdquo;), whereas density algorithms detect cluster count automatically and isolate each crescent.</li>
+<li><strong>Linear Bands &amp; Social Crowd Clusters (<span class="tm">01:01:46</span>):</strong> Real crowd geometry exhibits irregular lobes and elongated bands where automatic density clustering produces logical UAV patrol zones rather than rigid Voronoi cuts.</li>
+</ul>
+<p>Reconnecting to <strong>Hard vs. Soft Clustering</strong> at <span class="tm">01:02:53</span>, he jokes with a football analogy &mdash; supporting Galatasaray is <em>hard clustering</em> &mdash; before illustrating boundary points caught between decision borders.</p>
+</div></article>
+<article class="e" data-e="4327" data-t="3945"><div class="ts">01:05:45 <span>to 01:12:07</span><span class="ref-slide">Ref: Live Replay &middot; Slides 9, 32&ndash;33</span></div><div class="rail"></div><div class="b"><h3>Screen-Freeze Rescue by Bilge G&uuml;ler &amp; Soft Membership Board</h3>
+<p>At <span class="tm">01:05:46</span>, student <strong>Bilge G&uuml;ler</strong> breaks in via audio: the class had only been seeing the static Google Scholar webpage while Dr. Bulut walked through his PDF figures and Paint sketches! Appreciating her initiative (<mark>&ldquo;Thank you for your brave act &mdash; others wrote in chat, you spoke up!&rdquo;</mark>), he shares his live canvas and delivers a crisp 3-minute replay (<span class="tm">01:07:00</span>&ndash;<span class="tm">01:12:02</span>).</p>
+<p>In the replay of the 3-cluster Soft Clustering board (Red, Green, and Pink/Blue clusters marked with centroid crosses <code>+</code> at <span class="tm">01:09:36</span>), Dr. Bulut contrasts certainty at a cluster core against probabilistic ambiguity along boundaries:</p>
+<div class="x stats">
+<div class="stat energy"><span class="tm">01:09:58</span><b>100%</b><span>Core Red Point &mdash; sits right beside the Red centroid cross.</span><em>Certain Assignment</em></div>
+<div class="stat information"><span class="tm">01:10:20</span><b>60% / 40%</b><span>Red / Green &mdash; borderline dot closer to Red than Green.</span><em>2-Cluster Soft Split</em></div>
+<div class="stat scale"><span class="tm">01:11:19</span><b>40 / 25 / 35%</b><span>Green / Pink / Blue &mdash; tri-boundary point equidistant among three centroids.</span><em>3-Cluster Posterior</em></div>
+</div>
+<p>Rather than forcing a hard colour label (&ldquo;you are Blue&rdquo; or &ldquo;you are Red&rdquo;), soft clustering models posterior likelihoods across neighboring clusters (as in Gaussian Mixture Models via EM, Slides 32&ndash;33). At <span class="tm">01:12:02</span>, Dr. Bulut calls a 10-minute mid-lecture break.</p>
+</div></article>
+</div></section>
+
+<!-- CHAPTER E -->
+<section class="part hx5" id="part-e" style="--st:#6F9ADB"><div class="band"><div class="wrap band-in"><div aria-hidden="true" class="pl">E</div><div><div class="pr">Layer 5 of 7 &middot; 01:12:07 &ndash; 01:36:02 &middot; 23 min 55 s &middot; core depth 72.1 &ndash; 96.0 m</div><h2>Association Rule Mining: Market Basket, Metrics &amp; Apriori</h2><p>Three pillars of data mining, asymmetric Diapers &rarr; Milk &amp; Ashura market baskets, Support/Confidence/Lift, Apriori vs. Eclat, and Python library trade-offs.</p></div></div></div><div class="wrap entries">
+<article class="e" data-e="5160" data-t="4327"><div class="ts">01:12:07 <span>to 01:26:00</span><span class="ref-slide">Ref: Slides 34&ndash;38</span></div><div class="rail"></div><div class="b"><h3>Attendance Check, Meaning of Association &amp; The Three DM Pillars</h3>
+<p>Resuming from the break at <span class="tm">01:19:32</span>, Dr. Bulut notes <strong>92 students</strong> attending live &mdash; a dramatic jump over the previous year (&lt;10 live attendees) thanks to mandatory attendance. Starting <strong>Association Rule Mining</strong> (Slide 34), he anchors the English word <em>association</em> in everyday affiliation: &ldquo;I am associated with Istanbul Ayd&#305;n University; I have a connection with Galatasaray.&rdquo; In Data Mining, <em>mining</em> means digging through records to unearth a &ldquo;diamond or golden piece of knowledge&rdquo; &mdash; completing the <mark>three foundational pillars of data mining: Supervised Classification, Unsupervised Clustering, and Association Rule Mining</mark> (<span class="tm">01:25:02</span>).</p>
+<div class="x dir">
+<div class="lane">
+<div class="who"><b>Buys Diapers</b><i class="ar thick"></i><b>Buys Milk?</b></div>
+<p><span class="tm">01:22:23</span> <strong>Strong Asymmetric Rule.</strong> Buying baby diapers implies a baby at home, strongly increasing the likelihood of buying milk.</p>
+</div>
+<div class="lane">
+<div class="who"><b>Buys Milk</b><i class="ar thin"></i><b>Buys Diapers?</b></div>
+<p><span class="tm">01:22:29</span> <strong>Weak Reverse Rule.</strong> Almost every household buys milk for tea, coffee, or cooking &mdash; it rarely implies buying diapers.</p>
+</div>
+</div>
+<div class="x pairs">
+<div class="pair"><span class="tm">01:22:50</span><b>Chips (Crisps) + Coke</b><span>Classic retail supermarket pairing (&ldquo;harmful, believe me!&rdquo;), stocked side by side.</span></div>
+<div class="pair"><span class="tm">01:23:15</span><b>Flu &rarr; Lip Sores</b><span>Clinical co-occurrence: catching a viral fever often triggers cold sores around the lips.</span></div>
+<div class="pair"><span class="tm">01:23:45</span><b>Ashura (<em>A&#351;ure</em>) Bundle</b><span>Seasonal shopping rule driven by cultural/religious dates tying multiple dessert ingredients in one basket.</span></div>
+</div>
+</div></article>
+<article class="e" data-e="5762" data-t="5160"><div class="ts">01:26:00 <span>to 01:36:02</span><span class="ref-slide">Ref: Slides 36&ndash;50, 79</span></div><div class="rail"></div><div class="b"><h3>Transactions, Support / Confidence / Lift, Apriori &amp; Python Ecosystem</h3>
+<p>Reinterpreting retail receipts (Turkish <em>fi&#351;</em> &mdash; explicitly correcting himself from &ldquo;payslips&rdquo; to &ldquo;receipts&rdquo; at <span class="tm">01:26:17</span>), each customer checkout is a <strong>transaction</strong>. Scanning thousands of receipts over a week or month reveals directional \(X \to Y\) rules, just as one healthcare condition can topple the next like <strong>domino stones</strong> (<span class="tm">01:28:11</span>). At <span class="tm">01:29:43</span>, Dr. Bulut identifies the three scoring metrics &mdash; <strong>Support</strong> (Turkish <em>destek</em>), <strong>Confidence</strong> (<em>g&uuml;ven</em>), and <strong>Lift</strong> (<em>kald&#305;ra&ccedil;</em>):</p>
+<div class="x tw"><table>
+<thead><tr><th>Metric (Turkish)</th><th>Formula (Slides 39&ndash;41)</th><th>Slide 35 / 79 Check (<code>Milk &rarr; Bread</code>, 10 Baskets)</th></tr></thead>
+<tbody>
+<tr><td><strong>Support</strong> (<em>destek</em>)</td><td>\(\text{support}(X \to Y) = \frac{\text{count}(X \cap Y)}{N}\)</td><td>4 of 10 baskets contain both = <strong>\(40\%\)</strong> (\(0.40\))</td></tr>
+<tr><td><strong>Confidence</strong> (<em>g&uuml;ven</em>)</td><td>\(\text{confidence}(X \to Y) = \frac{\text{count}(X \cap Y)}{\text{count}(X)}\)</td><td>4 of 5 Milk baskets also have Bread = <strong>\(80\%\)</strong> (\(0.80\))</td></tr>
+<tr><td><strong>Lift</strong> (<em>kald&#305;ra&ccedil;</em>)</td><td>\(\text{lift}(X \to Y) = \frac{\text{confidence}(X \to Y)}{\text{support}(Y)}\)</td><td>\(\frac{0.80}{5/10} = \mathbf{1.60}\) (&gt; 1 indicates positive association)</td></tr>
+</tbody>
+</table></div>
+<div class="notice-callout">
+<div class="callout-head">
+<span class="notice-badge">NOTICE &middot; CONCEPTUAL FOCUS &amp; EXAM CHECK</span>
+<span class="callout-time">01:30:54 &middot; Slides 39&ndash;45 &amp; 79</span>
+</div>
+<p>Dr. Bulut skips low-level algebraic steps in the live recording &mdash; advising students that <mark>&ldquo;the most important thing is to check the output and understand the main concept rather than digging into raw algorithm internals&rdquo;</mark> &mdash; while Slide 35 and the Slide 79 exam exercise retain the compact 10-basket <code>Milk &rarr; Bread</code> calculation (\(40\%\) Support, \(80\%\) Confidence, \(1.60\) Lift) as an easy conceptual check.</p>
+</div>
+<p>For mining frequent itemsets, <strong>Apriori</strong> is the flagship algorithm (pruning infrequent supersets via downward closure, Slides 47&ndash;48) alongside <strong>Eclat</strong> (vertical transaction-ID intersection, Slides 49&ndash;50; Dr. Bulut favors Apriori in practice). From <span class="tm">01:31:44</span> to <span class="tm">01:35:01</span>, he pivots to software implementation: rather than coding Apriori from scratch in strict Java/C++, modern developers prefer <strong>Python</strong> for its unified library ecosystem &mdash; citing <strong>TensorFlow, Keras, scikit-learn, OpenCV, YOLO, and Amazon Rekognition</strong> (carefully stressing that Amazon spells it with a <code>K</code>, not a <code>C</code>!) &mdash; emphasizing clean data import and parameter fine-tuning.</p>
+</div></article>
+</div></section>
+
+<!-- CHAPTER F -->
+<section class="part hx6" id="part-f" style="--st:#A98BD6"><div class="band"><div class="wrap band-in"><div aria-hidden="true" class="pl">F</div><div><div class="pr">Layer 6 of 7 &middot; 01:36:02 &ndash; 01:45:50 &middot; 9 min 48 s &middot; core depth 96.0 &ndash; 105.8 m</div><h2>WEKA Workbench: Origin, Explorer Tabs &amp; Desktop Installation</h2><p>Waikato's Java GNU open-source suite (1993), the Waikato flightless bird joke, touring Explorer's tabs, and hitting an admin password prompt on SourceForge install.</p></div></div></div><div class="wrap entries">
+<article class="e" data-e="6120" data-t="5762"><div class="ts">01:36:02 <span>to 01:42:00</span><span class="ref-slide">Ref: Slides 51&ndash;60</span></div><div class="rail"></div><div class="b"><h3>WEKA Origins (Waikato, 1993), Java Bytecode &amp; GNU License</h3>
+<p>At <span class="tm">01:36:02</span>, Dr. Bulut introduces <strong>WEKA</strong> (<em>Waikato Environment for Knowledge Analysis</em>), a free desktop workbench containing all core algorithms covered so far &mdash; Decision Trees, k-NN, Hierarchical Clustering, K-Means, and Apriori. Built in <strong>Java</strong> (first started in <strong>1993</strong> at the <strong>University of Waikato</strong>, New Zealand, Slide 59&ndash;60), WEKA bytecode runs across Windows, Linux, and macOS (both 32-bit x86 and 64-bit) whenever a Java Runtime Environment (JRE) is installed. He also defines its <strong>GNU General Public License</strong> (&ldquo;GNU is Not Unix&rdquo;, meaning source Java code can be inspected, modified, and recompiled), while noting modern teams increasingly prefer server-side web apps over local desktop installs.</p>
+<p>Searching Google Images for &ldquo;Weka&rdquo; at <span class="tm">01:39:13</span>, he chuckles at the mascot (&ldquo;What is Weka? It's an animal &mdash; it's like a chicken!&rdquo;) &mdash; prompting the explicit note on Slide 59: the <em>weka</em> is an endemic New Zealand flightless rail, <strong>not a chicken</strong>.</p>
+</div></article>
+<article class="e" data-e="6350" data-t="6120"><div class="ts">01:42:00 <span>to 01:45:50</span><span class="ref-slide">Ref: Slides 52&ndash;74</span></div><div class="rail"></div><div class="b"><h3>Explorer Workflow Tabs &amp; The SourceForge Installer Block</h3>
+<p>Walking through the <strong>WEKA Explorer</strong> interface (<span class="tm">01:42:04</span>&ndash;<span class="tm">01:44:05</span>, Slides 52&ndash;74), Dr. Bulut maps each top-level tab onto the course's three data mining pillars:</p>
+<ol class="x kdd">
+<li style="--c:#2E9E5B"><span class="tm">01:42:04</span><b>Preprocess</b><span>Load ARFF/CSV data (Play Tennis, Picnic, Heart Disease, Bankruptcy, Credit).</span></li>
+<li style="--c:#7FA63A"><span class="tm">01:42:53</span><b>Classify</b><span>Supervised learning (ZeroR, J48 decision trees, IBk k-NN, NaiveBayes, LinearRegression).</span></li>
+<li style="--c:#C9A21B"><span class="tm">01:43:15</span><b>Cluster</b><span>Unsupervised grouping (SimpleKMeans, EM, HierarchicalClusterer).</span></li>
+<li style="--c:#DB8429"><span class="tm">01:43:26</span><b>Associate</b><span>Rule mining without a target class (Apriori support &amp; confidence rules).</span></li>
+<li style="--c:#6F9ADB"><span class="tm">01:43:43</span><b>Visualize</b><span>Inspect attribute distributions, scatter plots, and evaluation graphs at a glance.</span></li>
+</ol>
+<p>Sharing his full monitor at <span class="tm">01:44:15</span>, he visits <strong>SourceForge</strong>, skips past ads to download <strong>WEKA 3.8.7</strong>, and double-clicks the executable &mdash; only to be blocked by his university PC's administrator (&ldquo;master's password&rdquo;) security restriction (<span class="tm">01:45:19</span>), postponing live hands-on execution to next week.</p>
+</div></article>
+</div></section>
+
+<!-- CHAPTER G -->
+<section class="part hx7" id="part-g" style="--st:#8FBF7A"><div class="band"><div class="wrap band-in"><div aria-hidden="true" class="pl">G</div><div><div class="pr">Layer 7 of 7 &middot; 01:45:50 &ndash; 01:51:04 &middot; 5 min 14 s &middot; core depth 105.8 &ndash; 111.1 m</div><h2>Audio Drop Rescue, Extra Credit &amp; Next Week's Practical Lab</h2><p>Silent 80-second microphone drop rescued again by Bilge G&uuml;ler, extra points awarded, and preview of next week's hands-on WEKA preprocessing and scoring lab.</p></div></div></div><div class="wrap entries">
+<article class="e" data-e="6664" data-t="6350"><div class="ts">01:45:50 <span>to 01:51:04</span><span class="ref-slide">Ref: Wrap-Up &middot; Next Week</span></div><div class="rail"></div><div class="b"><h3>Second Live Rescue, Extra Credit &amp; Hands-On WEKA Preview</h3>
+<p>Right after inspecting the installer prompt, Dr. Bulut's audio drops silently for roughly 80 seconds (<span class="tm">01:45:50</span>&ndash;<span class="tm">01:47:10</span>) while he keeps speaking on camera. Once again, student <strong>Bilge G&uuml;ler</strong> unmutes to alert him (<span class="tm">01:47:10</span>&ndash;<span class="tm">01:48:38</span>). After confirming his mic returned at <span class="tm">01:47:55</span>, Dr. Bulut praises her twice: <mark>&ldquo;Thank you, Bilge &mdash; Bilge is the great assistant in this lecture! I am going to give some extra points to Bilge for being brave.&rdquo;</mark> (<span class="tm">01:49:01</span>)</p>
+<p>Before signing off at <span class="tm">01:51:03</span>, he previews next week's practical session in WEKA Explorer: students will load real datasets in <strong>Preprocess</strong>, remove or impute missing attributes, apply normalization, run supervised classifiers via point-and-click, and interpret <strong>Precision, Recall, and F-Measure</strong> metrics &mdash; turning nine weeks of theoretical foundations into live interactive experimentation.</p>
+</div></article>
+</div></section>
+
+<!-- CURATED LAB RESOURCES -->
+<section class="ref wrap" id="video-lab"><span id="recommended-lab"></span>
+<h2 class="plain">Curated Video &amp; Exploration Lab</h2>
+<p class="lede">Assigned study resources from Dr. Faruk Bulut&rsquo;s Week 9 curriculum guide and slide attributions connecting K-Means, hierarchical dendrograms, density clustering, association metrics, and WEKA to interactive references.</p>
+<div class="lab-cards">
+<div class="lab-card featured">
+<div class="lab-badge">StatQuest &middot; K-Means</div>
+<h3>K-means Clustering, Clearly Explained</h3>
+<p>Josh Starmer&rsquo;s step-by-step visual walkthrough of random initialization, Euclidean distance assignment, centroid mean updates, and choosing K.</p>
+<a class="lab-link" href="https://www.youtube.com/watch?v=4b5d3muPQmA" rel="noopener" target="_blank">Watch on YouTube &rarr;</a>
+</div>
+<div class="lab-card featured">
+<div class="lab-badge">StatQuest &middot; Hierarchical</div>
+<h3>Hierarchical Clustering &amp; Dendrograms</h3>
+<p>Visual explanation of agglomerative bottom-up merging, pairwise distance matrices, linkage criteria, and horizontal dendrogram cuts.</p>
+<a class="lab-link" href="https://www.youtube.com/watch?v=7xHsRkOdVwo" rel="noopener" target="_blank">Watch on YouTube &rarr;</a>
+</div>
+<div class="lab-card">
+<div class="lab-badge">scikit-learn &middot; Clustering Docs</div>
+<h3>Clustering Methods &amp; Shape Benchmarks</h3>
+<p>Official scikit-learn reference comparing K-Means, Agglomerative Clustering, DBSCAN, OPTICS, and Gaussian Mixture (EM) behavior across crescent and ring geometries.</p>
+<a class="lab-link" href="https://scikit-learn.org/stable/modules/clustering.html" rel="noopener" target="_blank">Read Scikit-Learn Docs &rarr;</a>
+</div>
+<div class="lab-card">
+<div class="lab-badge">University of Waikato &middot; Wiki</div>
+<h3>WEKA Documentation &amp; Association Rules</h3>
+<p>Official Waikato WEKA Wiki covering Explorer workflows, Preprocess filters, SimpleKMeans clustering, and Apriori association rule mining.</p>
+<a class="lab-link" href="https://waikato.github.io/weka-wiki/" rel="noopener" target="_blank">Read WEKA Wiki &rarr;</a>
+</div>
+<div class="lab-card">
+<div class="lab-badge">University of Waikato &middot; Software</div>
+<h3>Official WEKA Project Portal</h3>
+<p>University of Waikato Machine Learning Group portal for downloading official WEKA releases, JRE requirements, and ARFF format guides.</p>
+<a class="lab-link" href="https://www.cs.waikato.ac.nz/ml/weka/" rel="noopener" target="_blank">Visit Official Site &rarr;</a>
+</div>
+<div class="lab-card">
+<div class="lab-badge">IBM Docs &middot; Association Metrics</div>
+<h3>Support, Confidence &amp; Lift Reference</h3>
+<p>Formal scoring definitions from IBM documentation cited in Slide 82 for evaluating itemset co-occurrence rules \(X \to Y\).</p>
+<a class="lab-link" href="https://www.ibm.com/docs/en/sdm/18.0.0?topic=oms-association-rule-scoring-options" rel="noopener" target="_blank">Read IBM Reference &rarr;</a>
+</div>
+</div>
+</section>
+
+<!-- GLOSSARY SECTION -->
+<section class="ref wrap" id="terms">
+<h2 class="plain">Terms, in order of appearance</h2>
+<p class="lede">Key technical terms stamped with the exact minute and second Dr. Bulut first introduced them in the Lecture 9 recording.</p>
+<div class="terms">
+<div class="term"><b>Unsupervised Learning</b><span class="tm">00:08:01</span><span>Pattern discovery on unlabelled feature datasets without a final target class column or supervisor.</span></div>
+<div class="term"><b>Cluster (<em>K&uuml;me / &Ouml;bek</em>)</b><span class="tm">00:11:42</span><span>A coherent group of observations whose members resemble each other under feature similarity or local density.</span></div>
+<div class="term"><b>Hard Clustering</b><span class="tm">00:13:54</span><span>Partitioning assigning each observation definitively to a single discrete cluster (e.g. A or B).</span></div>
+<div class="term"><b>Soft Clustering</b><span class="tm">00:14:21</span><span>Probabilistic grouping assigning partial membership percentages across multiple clusters simultaneously.</span></div>
+<div class="term"><b>K-Means</b><span class="tm">00:15:12</span><span>Centroid-based clustering algorithm partitioning numeric data into \(K\) user-defined clusters by nearest mean distance.</span></div>
+<div class="term"><b>Proximity</b><span class="tm">00:18:46</span><span>Geometric closeness in multi-dimensional feature space interpreted as sample similarity.</span></div>
+<div class="term"><b>Centroid</b><span class="tm">00:25:25</span><span>Artificial geometric center computed as the coordinate-wise arithmetic mean of cluster members.</span></div>
+<div class="term"><b>Medoid</b><span class="tm">00:25:49</span><span>Genuine observed data sample acting as the most centrally representative object inside a cluster.</span></div>
+<div class="term"><b>Iteration / Epoch</b><span class="tm">00:34:21</span><span>Repeated assignment-and-update cycle executed until cluster memberships stabilize or hit a stopping limit.</span></div>
+<div class="term"><b>Mahalanobis Distance</b><span class="tm">00:38:43</span><span>Covariance-adjusted distance metric well suited to stretched, elliptical distributions rather than pure circles.</span></div>
+<div class="term"><b>Hierarchical Clustering</b><span class="tm">00:44:04</span><span>Nested grouping building a merge tree without fixing \(K\) beforehand, using a \(N \times N\) pairwise matrix.</span></div>
+<div class="term"><b>Dendrogram</b><span class="tm">00:44:44</span><span>Tree-shaped diagram tracing the hierarchical sequence and heights at which clusters merge or split.</span></div>
+<div class="term"><b>Agglomerative (Bottom-Up)</b><span class="tm">00:52:01</span><span>Hierarchical strategy starting with each sample as its own cluster and iteratively merging closest pairs.</span></div>
+<div class="term"><b>DBSCAN</b><span class="tm">00:53:35</span><span>Density-based spatial clustering (<em>yo&#287;unluk tabanl&#305; tarama</em>) capable of isolating arbitrary curved shapes and noise.</span></div>
+<div class="term"><b>Expectation-Maximization (EM)</b><span class="tm">00:54:36</span><span>Iterative statistical algorithm alternating membership estimation (E-step) and parameter updates (M-step).</span></div>
+<div class="term"><b>Association Rule Mining</b><span class="tm">01:24:20</span><span>Discovering directional co-occurrence patterns \(X \to Y\) across unlabelled transactional records.</span></div>
+<div class="term"><b>Transaction</b><span class="tm">01:26:46</span><span>A single grouped record of items occurring together (such as one supermarket checkout receipt / <em>fi&#351;</em>).</span></div>
+<div class="term"><b>Support (<em>Destek</em>)</b><span class="tm">01:29:52</span><span>Fraction of all \(N\) transactions containing both \(X\) and \(Y\): \(\text{count}(X \cap Y) / N\).</span></div>
+<div class="term"><b>Confidence (<em>G&uuml;ven</em>)</b><span class="tm">01:29:52</span><span>Conditional share of antecedent \(X\) transactions that also contain consequent \(Y\): \(\text{count}(X \cap Y) / \text{count}(X)\).</span></div>
+<div class="term"><b>Lift (<em>Kald&#305;ra&ccedil;</em>)</b><span class="tm">01:29:52</span><span>Ratio comparing rule confidence against consequent \(Y\)&rsquo;s overall support; values \(&gt;1\) show positive association.</span></div>
+<div class="term"><b>Apriori &amp; Eclat</b><span class="tm">01:31:17</span><span>Classic frequent-itemset mining algorithms using downward-closure pruning (Apriori) or vertical TID intersection (Eclat).</span></div>
+<div class="term"><b>WEKA</b><span class="tm">01:36:02</span><span><em>Waikato Environment for Knowledge Analysis</em>: open-source GNU/Java GUI workbench from New Zealand (1993).</span></div>
+</div>
+</section>
+
+<!-- TRANSCRIPT CLEAN-UP -->
+<section class="ref wrap" id="errata">
+<h2 class="plain">Transcript clean-up</h2>
+<p class="lede">Critical auditory, phonetic, and bilingual Turkish&ndash;English transcription corrections from Dr. Faruk Bulut&rsquo;s <code>17.11.26.srt</code> Lecture 9 recording.</p>
+<div class="x tw"><table>
+<thead><tr><th>Timecode</th><th>Raw Transcript Phrasing</th><th>Rigorous Academic / Intended Form</th><th>Contextual Significance</th></tr></thead>
+<tbody>
+<tr><td>00:00:12</td><td>&ldquo;last week you had the exam, visa exam&rdquo;</td><td><strong>Midterm Examination (<em>Vize</em>)</strong></td><td>Turkish term for midterm exam (<em>vize</em>) phonetically transcribed as &ldquo;visa&rdquo;.</td></tr>
+<tr><td>00:00:45</td><td>&ldquo;including the RMSENMAE question&rdquo;</td><td><strong>RMSE &amp; MAE Question</strong></td><td>Root Mean Squared Error (RMSE) and Mean Absolute Error (MAE) merged into one token.</td></tr>
+<tr><td>00:12:03</td><td>&ldquo;in Turkish we say kime. Actually rather than saying kime, we can say &ouml;bek&rdquo;</td><td><strong><em>K&uuml;me</em> vs. <em>&Ouml;bek</em> (Cluster)</strong></td><td>Turkish word for mathematical set (<em>k&uuml;me</em>) misheard as &ldquo;kime&rdquo;; contrasted with &ldquo;&ouml;bek&rdquo; (cluster).</td></tr>
+<tr><td>00:15:47</td><td>&ldquo;k and n... if k is tree... closest tree elements&rdquo;</td><td><strong>k-NN &middot; \(k = 3\) (Three Closest Neighbors)</strong></td><td>Speech-to-text misheard &ldquo;three&rdquo; as &ldquo;tree&rdquo; and split &ldquo;k-NN&rdquo; into &ldquo;k and n&rdquo;.</td></tr>
+<tr><td>00:20:37</td><td>&ldquo;I&rsquo;m giving a receipt for them, so maybe X will be forbidden&rdquo;</td><td><strong>Dietary Prescription / Regime (Turkish: <em>re&ccedil;ete</em>)</strong></td><td>False cognate from Turkish <em>re&ccedil;ete</em> (medical prescription / diet sheet) translated literally as &ldquo;receipt&rdquo;.</td></tr>
+<tr><td>00:38:22</td><td>&ldquo;&Ccedil;erbi&#351;ev, Mahallonobis, separelle distribution&rdquo;</td><td><strong>Chebyshev, Mahalanobis &amp; Elliptical / Spiral Distributions</strong></td><td>Phonetic spelling variants of metric names alongside skewed orbital distributions.</td></tr>
+<tr><td>00:47:54</td><td>&ldquo;KNN, some other naive biases&rdquo;</td><td><strong>Na&iuml;ve Bayes Classifier</strong></td><td>Classic phonetic homophone error turning Bayes into &ldquo;biases&rdquo;.</td></tr>
+<tr><td>00:53:35 &amp; 01:08:45</td><td>&ldquo;DB scan / DV scan&rdquo; &amp; &ldquo;dendogram&rdquo;</td><td><strong>DBSCAN &amp; Dendrogram</strong></td><td>Density-Based Spatial Clustering of Applications with Noise; note missing second &ldquo;r&rdquo; in &ldquo;dendogram&rdquo;.</td></tr>
+<tr><td>01:22:23 &amp; 01:27:08</td><td>&ldquo;buying the uppers / the appers... buying milk&rdquo;</td><td><strong>Diapers &rarr; Milk Market Basket</strong></td><td>ASR phonetically clipped &ldquo;diapers&rdquo; into &ldquo;the uppers / appers&rdquo; throughout the basket segment.</td></tr>
+<tr><td>01:26:17</td><td>&ldquo;according to the payslips rather than receipts... the seed fish in Turkish&rdquo;</td><td><strong>Store Receipts (Turkish: <em>fi&#351;</em>)</strong></td><td>Lecturer self-corrected &ldquo;payslips&rdquo; to &ldquo;receipts&rdquo;; ASR heard <em>fi&#351;</em> as &ldquo;fish&rdquo;.</td></tr>
+<tr><td>01:31:17</td><td>&ldquo;a priori... also there are Eklat&rdquo;</td><td><strong>Apriori &amp; Eclat Algorithms</strong></td><td>Frequent itemset mining algorithms transcribed phonetically as separate words.</td></tr>
+<tr><td>01:32:21</td><td>&ldquo;Amazon&rsquo;s recognition... there is no C, there is K&rdquo;</td><td><strong>Amazon Rekognition</strong></td><td>Dr. Bulut explicitly highlighted the brand spelling with <code>K</code>, though ASR wrote standard English &ldquo;recognition&rdquo;.</td></tr>
+<tr><td>01:42:04 &amp; 01:42:53</td><td>&ldquo;play process... classified tab&rdquo;</td><td><strong><code>Preprocess</code> &amp; <code>Classify</code> Tabs (WEKA Explorer)</strong></td><td>GUI tab labels in WEKA Explorer altered by speech recognition.</td></tr>
+<tr><td>01:44:15</td><td>&ldquo;Salesforce website... VECA 387&rdquo;</td><td><strong>SourceForge &middot; WEKA 3.8.7</strong></td><td>Repository name SourceForge misheard as &ldquo;Salesforce&rdquo;; WEKA transcribed as &ldquo;VECA&rdquo;.</td></tr>
+<tr><td>01:50:24</td><td>&ldquo;this is the platform for us, Decaf&rdquo;</td><td><strong>WEKA Platform</strong></td><td>Phonetic corruption of &ldquo;WEKA&rdquo; into &ldquo;Decaf&rdquo; near session close.</td></tr>
+</tbody>
+</table></div>
+</section>
+</main>
+
+<site-nav></site-nav>
+
+<footer class="deck-foot wrap">
+<p class="foot-credit">created by an IAU student</p>
+</footer>
+
+<!-- Application Scripts -->
+<script src="assets/js/main.js" defer></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "\\(", right: "\\)", display: false},
+        {left: "$", right: "$", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+</body>
+</html>

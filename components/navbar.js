@@ -163,6 +163,25 @@
         { href: '#terms', marker: '&sect;', label: 'Key Terms' },
         { href: '#errata', marker: '&para;', label: 'Speech Errata' }
       ]
+    },
+    {
+      week: 9,
+      badge: 'W09',
+      title: 'Clustering, Association Rules &amp; WEKA',
+      meta: '111.1 m &middot; 01:51:04',
+      colors: ['#A9825A', '#D0814F', '#E0B04A', '#3FB5A5', '#6F9ADB', '#A98BD6', '#8FBF7A'],
+      sublist: [
+        { href: '#part-a', marker: 'A', label: 'Post-Midterm Updates &amp; Unsupervised Foundations' },
+        { href: '#part-b', marker: 'B', label: 'K-Means: Centroids, Iterations &amp; Distance Metrics' },
+        { href: '#part-c', marker: 'C', label: 'Hierarchical Dendrograms &amp; Density Clustering' },
+        { href: '#part-d', marker: 'D', label: 'UAV Swarm Paper &amp; Soft Clustering Replay' },
+        { href: '#part-e', marker: 'E', label: 'Association Rule Mining, Metrics &amp; Apriori' },
+        { href: '#part-f', marker: 'F', label: 'WEKA Workbench, Explorer Tabs &amp; Installer Block' },
+        { href: '#part-g', marker: 'G', label: 'Audio Rescue, Extra Credit &amp; Next Lab Preview' },
+        { href: '#video-lab', marker: '&#9654;', label: 'Curated Video Lab' },
+        { href: '#terms', marker: '&sect;', label: 'Key Terms' },
+        { href: '#errata', marker: '&para;', label: 'Speech Errata' }
+      ]
     }];
 
   class SiteNav extends HTMLElement {
@@ -206,7 +225,7 @@
 
       var itemsHtml = WEEKS_DATA.map(function (w) {
         var isActive = (activeWeek === w.week);
-        var href = isShort ? ('week-0' + w.week + '.html') : ('Data Mining Week ' + w.week + ' Log.html');
+        var href = isShort ? ((w.week < 10 ? 'week-0' : 'week-') + w.week + '.html') : ('Data Mining Week ' + w.week + ' Log.html');
 
         var strataHtml = w.colors.map(function (c) {
           return '<span class="sb-seg" style="background:' + c + '"></span>';
@@ -252,17 +271,17 @@
         '  <div class="sb-telemetry">\n' +
         '    <div class="sb-tele-col">\n' +
         '      <span class="sb-tele-lbl">CORE DRILLED</span>\n' +
-        '      <span class="sb-tele-val">904.2 m</span>\n' +
+        '      <span class="sb-tele-val">1015.1 m</span>\n' +
         '    </div>\n' +
         '    <div class="sb-tele-col">\n' +
         '      <span class="sb-tele-lbl">STRATA INDEXED</span>\n' +
-        '      <span class="sb-tele-val">62 Layers</span>\n' +
+        '      <span class="sb-tele-val">69 Layers</span>\n' +
         '    </div>\n' +
         '  </div>\n\n' +
         '  <nav class="sb-scroll" aria-label="Course Lecture Archive">\n' +
         '    <div class="sb-nav-lbl">\n' +
         '      <span>LECTURE ARCHIVE</span>\n' +
-        '      <span>8 / 14 WKS</span>\n' +
+        '      <span>9 / 14 WKS</span>\n' +
         '    </div>\n' +
         '    <ul class="sb-list">\n' +
         itemsHtml + '\n' +

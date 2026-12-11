@@ -284,7 +284,8 @@
 
       if (countLbl) {
         if (!q) {
-          countLbl.textContent = 'Showing all 6 lecture study logs · 48 strata layers';
+          var totalStrata = document.querySelectorAll('.idx-card:not(.upcoming) .idx-stratum-row').length;
+          countLbl.textContent = 'Showing all ' + cards.length + ' lecture study logs \u00B7 ' + totalStrata + ' strata layers';
         } else {
           countLbl.textContent = 'Found ' + totalMatchingStrata + ' matching strata across ' + visibleCards + ' lecture logs';
         }
