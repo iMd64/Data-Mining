@@ -241,6 +241,9 @@
 
     window.addEventListener('scroll', reqScrubber, { passive: true });
     window.addEventListener('resize', reqScrubber);
+    if (typeof ResizeObserver === 'function') {
+      new ResizeObserver(reqScrubber).observe(tape);
+    }
     updateScrubber();
   }
 

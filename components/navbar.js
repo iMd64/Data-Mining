@@ -224,12 +224,55 @@
       ]
     }];
 
+  var FINAL_EXAM_DATA = {
+    badge: 'WFE',
+    title: 'Final Exam Roadmap &amp; Vault',
+    meta: '60% Weight &middot; Cumulative W01&ndash;W11',
+    sublist: [
+      { href: '#blueprint', marker: '!', label: 'Official Exam Blueprint' },
+      { href: '#scope-roadmap', marker: '1-4', label: '4-Phase Study Roadmap' },
+      { href: '#write-this-down', marker: '*', label: '&ldquo;Write This Down&rdquo; Vault (34)' },
+      { href: '#calculations', marker: '&Sigma;', label: 'No-Calc Formula Playbook' },
+      { href: '#weka-lab', marker: 'W', label: 'WEKA &amp; Ecosystem Traps' },
+      { href: '#excluded', marker: 'X', label: 'Excluded Boundaries' },
+      { href: '#master-checklist', marker: '&check;', label: 'Readiness Checklist (14)' }
+    ]
+  };
+
+  function ensureWfeStyles() {
+    if (document.getElementById('wfe-nav-styles')) return;
+    var st = document.createElement('style');
+    st.id = 'wfe-nav-styles';
+    st.textContent =
+      '.sb-nav-lbl.sb-exam-lbl{color:#FB7185;margin-top:0.1rem}' +
+      '.sb-list.sb-exam-list{margin-bottom:0.75rem}' +
+      '.sb-item.sb-exam-special{background:linear-gradient(135deg,rgba(225,29,72,.22),rgba(159,18,57,.12));border:1px solid rgba(244,63,94,.55);box-shadow:0 2px 10px rgba(225,29,72,.14)}' +
+      '.sb-item.sb-exam-special:hover{background:linear-gradient(135deg,rgba(225,29,72,.34),rgba(159,18,57,.20));border-color:#FB7185}' +
+      '.sb-item.sb-exam-special.active{background:linear-gradient(135deg,rgba(225,29,72,.38),rgba(159,18,57,.22));border-color:#FDA4AF;box-shadow:0 0 0 1px rgba(251,113,133,.35),0 4px 14px rgba(225,29,72,.24)}' +
+      '.sb-item.sb-exam-special .sb-wk-badge{background:#E11D48;color:#fff;border-color:#FB7185}' +
+      '.sb-item.sb-exam-special .sb-wk-title{color:#FFE4E6}' +
+      '.sb-item.sb-exam-special.active .sb-wk-title{color:#fff}' +
+      '.sb-item.sb-exam-special .sb-wk-meta{color:#FDA4AF}' +
+      '.sb-item.sb-exam-special .sb-sublist{border-top-color:rgba(251,113,133,.25)}' +
+      '.sb-item.sb-exam-special .sb-marker{color:#FB7185}' +
+      ':root[data-theme="light"] .sb-nav-lbl.sb-exam-lbl{color:#9F1239!important}' +
+      ':root[data-theme="light"] .sb-item.sb-exam-special{background:linear-gradient(135deg,rgba(179,32,46,.12),rgba(159,18,57,.05))!important;border-color:rgba(179,32,46,.45)!important;box-shadow:0 2px 8px rgba(179,32,46,.08)!important}' +
+      ':root[data-theme="light"] .sb-item.sb-exam-special:hover{background:linear-gradient(135deg,rgba(179,32,46,.20),rgba(159,18,57,.10))!important;border-color:#B3202E!important}' +
+      ':root[data-theme="light"] .sb-item.sb-exam-special.active{background:linear-gradient(135deg,rgba(179,32,46,.24),rgba(159,18,57,.12))!important;border-color:#9F1239!important}' +
+      ':root[data-theme="light"] .sb-item.sb-exam-special .sb-wk-badge{background:#B3202E!important;color:#fff!important;border-color:#9F1239!important}' +
+      ':root[data-theme="light"] .sb-item.sb-exam-special .sb-wk-title{color:#881337!important}' +
+      ':root[data-theme="light"] .sb-item.sb-exam-special .sb-wk-meta{color:#9F1239!important}' +
+      ':root[data-theme="light"] .sb-item.sb-exam-special .sb-marker{color:#B3202E!important}';
+    document.head.appendChild(st);
+  }
+
   class SiteNav extends HTMLElement {
     constructor() {
       super();
     }
 
     connectedCallback() {
+      ensureWfeStyles();
       this.render();
       this.bindInteractions();
     }
@@ -244,13 +287,15 @@
       }
       var filename = decoded.split('/').pop().toLowerCase();
 
-      var isShortNaming = /week-0?\d+/i.test(filename);
+      var isShortNaming = /week-(?:0?\d+|fe)/i.test(filename);
       var wkMatch = filename.match(/week[\s_-]*0?(\d+)/i);
       var activeWeek = wkMatch ? parseInt(wkMatch[1], 10) : null;
-      var isIndex = !activeWeek && (!filename || filename === 'index.html' || filename === 'index' || filename.endsWith('/'));
+      var isFinalExam = /final[\s_-]*exam|week-fe/i.test(filename);
+      var isIndex = !activeWeek && !isFinalExam && (!filename || filename === 'index.html' || filename === 'index' || filename.endsWith('/'));
 
       return {
         activeWeek: activeWeek,
+        isFinalExam: isFinalExam,
         isShortNaming: isShortNaming,
         isIndex: isIndex,
         filename: filename
@@ -260,8 +305,29 @@
     render() {
       var info = this.detectPage();
       var activeWeek = info.activeWeek;
+      var isFinalExam = info.isFinalExam;
       var isShort = info.isShortNaming;
       var isIndex = info.isIndex;
+
+      var wfeHref = isShort ? 'week-fe.html' : 'Data Mining Final Exam Roadmap.html';
+      var wfeSublistHtml = '';
+      if (isFinalExam && FINAL_EXAM_DATA.sublist.length > 0) {
+        wfeSublistHtml = '<ul class="sb-sublist">\n' + FINAL_EXAM_DATA.sublist.map(function (s) {
+          return '    <li><a class="sb-sublink" href="' + s.href + '"><span class="sb-marker">' + s.marker + '</span><span>' + s.label + '</span></a></li>';
+        }).join('\n') + '\n  </ul>';
+      }
+      var wfeItemHtml =
+        '  <li class="sb-item sb-exam-special' + (isFinalExam ? ' active' : '') + '">\n' +
+        '    <a class="sb-link' + (isFinalExam ? ' active' : '') + '" data-special="wfe" href="' + wfeHref + '">\n' +
+        '      <span class="sb-wk-badge">' + FINAL_EXAM_DATA.badge + '</span>\n' +
+        '      <div class="sb-wk-body">\n' +
+        '        <span class="sb-wk-title">' + FINAL_EXAM_DATA.title + '</span>\n' +
+        '        <span class="sb-wk-meta">' + FINAL_EXAM_DATA.meta + '</span>\n' +
+        '        <div class="sb-strata-bar"><span class="sb-seg" style="background:#FB7185"></span></div>\n' +
+        '      </div>\n' +
+        '    </a>\n' +
+        (wfeSublistHtml ? '  ' + wfeSublistHtml + '\n' : '') +
+        '  </li>';
 
       var itemsHtml = WEEKS_DATA.map(function (w) {
         var isActive = (activeWeek === w.week);
@@ -319,6 +385,13 @@
         '    </div>\n' +
         '  </div>\n\n' +
         '  <nav class="sb-scroll" aria-label="Course Lecture Archive">\n' +
+        '    <div class="sb-nav-lbl sb-exam-lbl">\n' +
+        '      <span>EXAM COMMAND</span>\n' +
+        '      <span>FINAL PREP</span>\n' +
+        '    </div>\n' +
+        '    <ul class="sb-list sb-exam-list">\n' +
+        wfeItemHtml + '\n' +
+        '    </ul>\n' +
         '    <div class="sb-nav-lbl">\n' +
         '      <span>LECTURE ARCHIVE</span>\n' +
         '      <span>11 / 14 WKS</span>\n' +

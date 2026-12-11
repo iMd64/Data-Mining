@@ -1,0 +1,2007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/png" href="Golden Diamond Icon.png">
+<link rel="shortcut icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="Golden Diamond Icon.png">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>SEN 431: Final Exam Roadmap &amp; Vault (WFE)</title>
+<!-- Typography & Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&amp;family=JetBrains+Mono:wght@400;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Spline+Sans:wght@300..700&amp;family=Spline+Sans+Mono:wght@400..600&amp;display=swap" rel="stylesheet"/>
+<!-- KaTeX Mathematics Rendering Engine -->
+<link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" rel="stylesheet"/>
+<script crossorigin="anonymous" defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script crossorigin="anonymous" defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<!-- Unified Application Stylesheet -->
+<link href="assets/css/main.css?v=2.4" rel="stylesheet"/>
+<!-- Instant Theme Initializer (prevents FOUT) -->
+<script src="assets/js/theme-init.js"></script>
+<script src="components/navbar.js" defer></script>
+<style>
+/* ==========================================================================
+   WFE Command Deck & Crimson Editorial Extensions
+   ========================================================================== */
+:root,
+:root[data-theme="dark"],
+:root:not([data-theme="light"]) {
+  --wfe-red: #F43F5E;
+  --wfe-red-deep: #E11D48;
+  --wfe-red-soft: rgba(244, 63, 94, 0.12);
+  --wfe-red-border: rgba(244, 63, 94, 0.34);
+  --wfe-amber: #F5C945;
+  --wfe-cyan: #38BDF8;
+}
+:root[data-theme="light"] {
+  --wfe-red: #B3202E;
+  --wfe-red-deep: #9F1239;
+  --wfe-red-soft: rgba(179, 32, 46, 0.08);
+  --wfe-red-border: rgba(179, 32, 46, 0.30);
+  --wfe-amber: #B45309;
+  --wfe-cyan: #0284C7;
+}
+
+/* Sticky Reddish Top Scrubber Bar (Matches Lecture Logs in Crimson Palette) */
+header.deck.wfe-deck {
+  background: #160B0F;
+  border-bottom: 2px solid #E11D48;
+}
+header.deck.wfe-deck .wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding-block: 0.62rem;
+}
+header.deck.wfe-deck .deck-nav-btn {
+  background: #230F16;
+  color: #FFE4E6;
+  border-color: rgba(244, 63, 94, 0.42);
+}
+header.deck.wfe-deck .deck-nav-btn:hover {
+  background: #E11D48;
+  color: #FFFFFF;
+  border-color: #FB7185;
+  box-shadow: 0 0 12px rgba(244, 63, 94, 0.45);
+}
+.wfe-stage {
+  font: 700 0.92rem/1 var(--f-mono);
+  font-variant-numeric: tabular-nums;
+  color: #FB7185;
+  min-width: 5.2rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.wfe-pct {
+  font: 500 0.74rem/1 var(--f-mono);
+  font-variant-numeric: tabular-nums;
+  color: #FDA4AF;
+  min-width: 2.8rem;
+  white-space: nowrap;
+}
+.wfe-tape {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+  height: 14px;
+}
+.wfe-tape .seg {
+  font-size: 0;
+  color: #FFFFFF;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: filter 0.14s ease, outline-color 0.14s ease;
+}
+.wfe-tape .seg:hover {
+  filter: brightness(1.18);
+}
+.wfe-tape .seg.on {
+  outline: 2px solid #FFE4E6;
+  outline-offset: 1px;
+  position: relative;
+  z-index: 1;
+}
+.wfe-play {
+  border-color: #160B0F;
+  box-shadow: 0 0 0 1px rgba(244, 63, 94, 0.55);
+  will-change: transform;
+}
+.wfe-total {
+  color: #FDA4AF;
+  white-space: nowrap;
+}
+.wfe-readiness-chip {
+  font-family: var(--f-mono);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #FFE4E6;
+  background: rgba(225, 29, 72, 0.24);
+  border: 1px solid rgba(244, 63, 94, 0.55);
+  border-radius: 3px;
+  padding: 0.34rem 0.65rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-decoration: none;
+  line-height: 1;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: all 0.15s ease;
+}
+.wfe-readiness-chip:hover {
+  background: #E11D48;
+  color: #FFFFFF;
+  border-color: #FB7185;
+}
+
+/* Light-Theme Reddish Overrides for Top Bar (Overrides main.css !important) */
+:root[data-theme="light"] header.deck.wfe-deck {
+  background: #F4E6E8 !important;
+  border-bottom: 2px solid #B3202E !important;
+  color: #3B0D14 !important;
+}
+:root[data-theme="light"] header.deck.wfe-deck .deck-nav-btn,
+:root[data-theme="light"] header.deck.wfe-deck .deck-nav-btn span {
+  background: #F9F0F1 !important;
+  color: #7F1D1D !important;
+  border-color: rgba(179, 32, 46, 0.35) !important;
+}
+:root[data-theme="light"] header.deck.wfe-deck .deck-nav-btn:hover,
+:root[data-theme="light"] header.deck.wfe-deck .deck-nav-btn:hover span {
+  background: #B3202E !important;
+  color: #FFFFFF !important;
+  border-color: #9F1239 !important;
+  box-shadow: none !important;
+}
+:root[data-theme="light"] header.deck.wfe-deck .wfe-stage {
+  color: #9F1239 !important;
+}
+:root[data-theme="light"] header.deck.wfe-deck .wfe-pct,
+:root[data-theme="light"] header.deck.wfe-deck .wfe-total {
+  color: #7F1D1D !important;
+}
+:root[data-theme="light"] header.deck.wfe-deck .wfe-tape .seg.on {
+  outline: 2px solid #4C0519;
+}
+:root[data-theme="light"] header.deck.wfe-deck .wfe-readiness-chip {
+  background: rgba(179, 32, 46, 0.12) !important;
+  color: #9F1239 !important;
+  border-color: rgba(179, 32, 46, 0.42) !important;
+}
+:root[data-theme="light"] header.deck.wfe-deck .wfe-readiness-chip:hover {
+  background: #B3202E !important;
+  color: #FFFFFF !important;
+}
+
+@media (max-width: 820px) {
+  header.deck.wfe-deck .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem 0.6rem;
+    padding: 0.5rem 0.85rem 0.55rem;
+  }
+  header.deck.wfe-deck .wfe-stage {
+    font-size: 0.86rem;
+    min-width: 0;
+  }
+  header.deck.wfe-deck .wfe-pct {
+    display: inline;
+    font-size: 0.72rem;
+    min-width: 0;
+    margin-left: 0.15rem;
+  }
+  header.deck.wfe-deck .wfe-total {
+    display: none;
+  }
+  header.deck.wfe-deck .wfe-readiness-chip {
+    margin-left: auto;
+    padding: 0.3rem 0.58rem;
+    font-size: 0.68rem;
+  }
+  header.deck.wfe-deck .wfe-tape {
+    order: 10;
+    width: 100% !important;
+    flex: 0 0 100% !important;
+    height: 12px;
+    margin-top: 0.18rem;
+    border-radius: 3px;
+  }
+  header.deck.wfe-deck .wfe-play {
+    width: 15px;
+    height: 15px;
+    margin: -7.5px 0 0 -7.5px;
+  }
+  .wfe-section {
+    padding: 1.9rem 0;
+  }
+}
+@media (max-width: 520px) {
+  header.deck.wfe-deck .wrap {
+    gap: 0.35rem 0.45rem !important;
+    padding: 0.42rem 0.65rem 0.46rem !important;
+  }
+  header.deck.wfe-deck #sidebar-toggle-btn {
+    grid-area: nav !important;
+  }
+  header.deck.wfe-deck .wfe-stage {
+    grid-area: time !important;
+    font-size: 0.84rem !important;
+    text-align: center !important;
+    justify-self: center !important;
+    min-width: 0 !important;
+  }
+  header.deck.wfe-deck .wfe-pct,
+  header.deck.wfe-deck .wfe-total {
+    display: none !important;
+  }
+  header.deck.wfe-deck .wfe-readiness-chip {
+    grid-area: pdf !important;
+    margin-left: auto !important;
+    padding: 0.28rem 0.5rem !important;
+    font-size: 0.66rem !important;
+  }
+  header.deck.wfe-deck .wfe-tape {
+    grid-area: tape !important;
+    width: 100% !important;
+    flex: 0 0 100% !important;
+    height: 13px !important;
+    margin-top: 0.15rem !important;
+    border-radius: 3px !important;
+  }
+  header.deck.wfe-deck .wfe-play {
+    width: 14px !important;
+    height: 14px !important;
+    margin: -7px 0 0 -7px !important;
+  }
+}
+@media (max-width: 380px) {
+  header.deck.wfe-deck .wrap {
+    gap: 0.3rem 0.35rem !important;
+    padding: 0.4rem 0.55rem 0.44rem !important;
+  }
+  header.deck.wfe-deck #sidebar-toggle-btn {
+    padding: 0.26rem 0.44rem !important;
+    font-size: 0.64rem !important;
+  }
+  header.deck.wfe-deck .wfe-stage {
+    font-size: 0.78rem !important;
+  }
+  header.deck.wfe-deck .wfe-readiness-chip {
+    padding: 0.26rem 0.42rem !important;
+    font-size: 0.62rem !important;
+  }
+}
+
+/* Reddish Hero TOC Survey Overrides (Matches Lecture Logs Survey TOC) */
+.wfe-survey .wfe-core {
+  border-color: var(--wfe-red);
+  background: var(--wfe-red-deep);
+}
+.wfe-survey .wfe-core .seg {
+  color: #FFFFFF;
+}
+.wfe-survey .wfe-legend a {
+  border-top-color: var(--wfe-red-border);
+}
+.wfe-survey .wfe-legend .l {
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.28);
+  font-size: 0.92rem;
+}
+:root[data-theme="light"] .wfe-survey .wfe-legend .l {
+  border-color: #4C0519;
+}
+.wfe-survey .wfe-legend b {
+  color: var(--ink);
+}
+.wfe-survey .wfe-legend a:hover b {
+  color: var(--wfe-red);
+  text-decoration-color: var(--wfe-red);
+}
+.wfe-survey dl.wfe-glance {
+  border-top-color: var(--wfe-red);
+}
+.wfe-survey dl.wfe-glance dt {
+  color: var(--wfe-red);
+  font-weight: 700;
+}
+html {
+  scroll-padding-top: 4.5rem;
+}
+.wfe-section {
+  scroll-margin-top: 0;
+}
+
+/* Editorial Hero */
+.wfe-hero {
+  border-bottom: 1px solid var(--rule);
+  padding: clamp(2.2rem, 5vw, 3.6rem) 0 clamp(1.8rem, 4vw, 2.8rem);
+  position: relative;
+}
+.wfe-eyebrow {
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--wfe-red);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+.wfe-eyebrow::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: var(--wfe-red);
+  transform: rotate(45deg);
+  display: inline-block;
+}
+.wfe-title {
+  font-family: var(--f-display);
+  font-size: clamp(2.5rem, 6.4vw, 4.7rem);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  margin: 0 0 1.15rem;
+  color: var(--ink);
+}
+.wfe-title .accent-red {
+  color: var(--wfe-red);
+}
+.wfe-lead {
+  max-width: 78ch;
+  font-size: 1.03rem;
+  line-height: 1.65;
+  color: var(--ink-2);
+  margin: 0 0 1.8rem;
+}
+.wfe-lead strong {
+  color: var(--ink);
+}
+
+/* Blueprint KPI Grid */
+.wfe-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 0.95rem;
+}
+.wfe-kpi {
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--wfe-red);
+  border-radius: 8px;
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.wfe-kpi.is-cyan { border-top-color: var(--wfe-cyan); }
+.wfe-kpi.is-gold { border-top-color: var(--wfe-amber); }
+.wfe-kpi.is-teal { border-top-color: var(--acc); }
+.wfe-kpi-lbl {
+  font-family: var(--f-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.wfe-kpi-val {
+  font-family: var(--f-display);
+  font-size: 1.32rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.wfe-kpi-desc {
+  font-size: 0.87rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+  flex: 1;
+}
+.wfe-ref-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.3rem;
+}
+
+/* Clickable Reference Pills */
+.ref-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  font-family: var(--f-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--acc);
+  background: rgba(82, 214, 195, 0.09);
+  border: 1px solid rgba(82, 214, 195, 0.28);
+  border-radius: 4px;
+  padding: 0.24rem 0.52rem;
+  text-decoration: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: all 0.14s ease;
+  line-height: 1.3;
+}
+.ref-pill:hover {
+  background: var(--acc);
+  color: #08120F;
+  border-color: var(--acc);
+}
+:root[data-theme="light"] .ref-pill {
+  background: rgba(10, 111, 99, 0.08);
+  border-color: rgba(10, 111, 99, 0.28);
+  color: #0A6F63;
+}
+:root[data-theme="light"] .ref-pill:hover {
+  background: #0A6F63;
+  color: #FFFFFF;
+}
+.ref-pill.is-red {
+  color: var(--wfe-red);
+  background: var(--wfe-red-soft);
+  border-color: var(--wfe-red-border);
+}
+.ref-pill.is-red:hover {
+  background: var(--wfe-red);
+  color: #FFFFFF;
+  border-color: var(--wfe-red);
+}
+
+/* Section Headers */
+.wfe-section {
+  padding: 2.6rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.wfe-sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem 1.2rem;
+  margin-bottom: 1.4rem;
+}
+.wfe-sec-kicker {
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--wfe-red);
+  display: block;
+  margin-bottom: 0.25rem;
+}
+.wfe-sec-title {
+  font-family: var(--f-display);
+  font-size: clamp(1.55rem, 3.2vw, 2.15rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: var(--ink);
+}
+.wfe-sec-lede {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+  max-width: 78ch;
+  margin: 0.35rem 0 0;
+}
+
+/* Phase Roadmap Grid */
+.wfe-phases {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr));
+  gap: 1.15rem;
+}
+.wfe-phase-card {
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--phase-c, var(--acc));
+  border-radius: 8px;
+  padding: 1.15rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.wfe-phase-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.wfe-phase-badge {
+  font-family: var(--f-mono);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.06);
+  color: var(--phase-c, var(--acc));
+  border: 1px solid var(--rule);
+}
+.wfe-phase-card h3 {
+  font-family: var(--f-display);
+  font-size: 1.18rem;
+  font-weight: 800;
+  margin: 0;
+  color: var(--ink);
+}
+.wfe-phase-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+.wfe-phase-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  font-size: 0.89rem;
+  line-height: 1.48;
+  color: var(--ink-2);
+  padding-bottom: 0.5rem;
+  border-bottom: 1px dashed var(--rule);
+}
+.wfe-phase-list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.wfe-phase-list li strong {
+  color: var(--ink);
+}
+
+/* Filter Toolbar & Vault Grid ("Write This Down" & Exam Cues) */
+.wfe-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1.25rem;
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+}
+.wfe-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  min-width: 0;
+  max-width: 100%;
+}
+.wfe-fbtn {
+  font-family: var(--f-mono);
+  font-size: 0.73rem;
+  font-weight: 700;
+  padding: 0.35rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink-2);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: all 0.14s ease;
+}
+.wfe-fbtn:hover {
+  border-color: var(--wfe-red);
+  color: var(--ink);
+}
+.wfe-fbtn.active {
+  background: var(--wfe-red);
+  border-color: var(--wfe-red);
+  color: #FFFFFF;
+}
+.wfe-vault-search {
+  font-family: var(--f-body);
+  font-size: 0.85rem;
+  padding: 0.42rem 0.8rem;
+  border-radius: 6px;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  min-width: min(100%, 270px);
+}
+.wfe-vault-search:focus {
+  outline: none;
+  border-color: var(--wfe-red);
+}
+.wfe-vault-count {
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  color: var(--ink-2);
+  margin-bottom: 0.9rem;
+}
+.wfe-vault-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 0.95rem;
+}
+.wfe-cue-card {
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-left: 3.5px solid var(--acc);
+  border-radius: 8px;
+  padding: 0.95rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.wfe-cue-card[data-cat="exam"] { border-left-color: var(--wfe-red); }
+.wfe-cue-card[data-cat="write"] { border-left-color: var(--wfe-amber); }
+.wfe-cue-card[data-cat="rule"] { border-left-color: var(--wfe-cyan); }
+.wfe-cue-card[data-cat="interview"] { border-left-color: #A98BD6; }
+.wfe-cue-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+.wfe-cue-tag {
+  font-family: var(--f-mono);
+  font-size: 0.67rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.16rem 0.45rem;
+  border-radius: 3px;
+}
+.wfe-cue-card[data-cat="exam"] .wfe-cue-tag { background: var(--wfe-red-soft); color: var(--wfe-red); }
+.wfe-cue-card[data-cat="write"] .wfe-cue-tag { background: rgba(245, 201, 69, 0.14); color: var(--wfe-amber); }
+.wfe-cue-card[data-cat="rule"] .wfe-cue-tag { background: rgba(56, 189, 248, 0.14); color: var(--wfe-cyan); }
+.wfe-cue-card[data-cat="interview"] .wfe-cue-tag { background: rgba(169, 139, 214, 0.15); color: #A98BD6; }
+:root[data-theme="light"] .wfe-cue-card[data-cat="interview"] .wfe-cue-tag { color: #6D28D9; }
+.wfe-cue-signal {
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  color: var(--ink-2);
+}
+.wfe-cue-card h4 {
+  font-family: var(--f-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  margin: 0.1rem 0 0;
+  color: var(--ink);
+  line-height: 1.28;
+}
+.wfe-cue-card p {
+  font-size: 0.87rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+  margin: 0;
+  flex: 1;
+}
+.wfe-cue-card p strong { color: var(--ink); }
+
+/* Calculations Grid */
+.wfe-calc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+  gap: 1rem;
+}
+.wfe-calc-card {
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 1.1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.wfe-calc-card > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.wfe-calc-card h3 {
+  font-family: var(--f-display);
+  font-size: 1.08rem;
+  font-weight: 800;
+  margin: 0;
+  color: var(--ink);
+}
+.wfe-calc-trap {
+  font-size: 0.84rem;
+  line-height: 1.48;
+  color: var(--ink-2);
+  background: var(--paper);
+  border-left: 3px solid var(--wfe-red);
+  padding: 0.55rem 0.75rem;
+  border-radius: 0 4px 4px 0;
+}
+.wfe-calc-trap strong { color: var(--ink); }
+
+/* Excluded vs Conceptual Split */
+.wfe-split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 1.1rem;
+}
+.wfe-split-box {
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 1.15rem 1.25rem;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.wfe-split-box.is-excluded { border-top: 3.5px solid var(--wfe-red); }
+.wfe-split-box.is-conceptual { border-top: 3.5px solid var(--wfe-cyan); }
+.wfe-split-box h3 {
+  font-family: var(--f-display);
+  font-size: 1.12rem;
+  font-weight: 800;
+  margin: 0 0 0.8rem;
+  color: var(--ink);
+}
+.wfe-bound-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+.wfe-bound-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.88rem;
+  line-height: 1.48;
+  color: var(--ink-2);
+  padding-bottom: 0.55rem;
+  border-bottom: 1px dashed var(--rule);
+}
+.wfe-bound-list li:last-child { border-bottom: none; padding-bottom: 0; }
+.wfe-bound-list li strong { color: var(--ink); }
+
+/* Interactive Readiness Checklist */
+.wfe-check-bar-wrap {
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.2rem;
+  justify-content: space-between;
+}
+.wfe-progress-track {
+  flex: 1;
+  min-width: 200px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  overflow: hidden;
+}
+.wfe-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--wfe-red), var(--wfe-amber), var(--acc));
+  transition: width 0.2s ease;
+}
+.wfe-check-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
+  gap: 0.7rem;
+}
+.wfe-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  min-width: 0;
+  overflow-wrap: break-word;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.14s ease, opacity 0.14s ease;
+}
+.wfe-check-item:hover { border-color: var(--acc); }
+.wfe-check-item.done {
+  border-color: var(--acc);
+  opacity: 0.78;
+}
+.wfe-check-item input[type="checkbox"] {
+  margin-top: 0.2rem;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--acc);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.wfe-check-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+  overflow-wrap: break-word;
+  font-size: 0.87rem;
+  line-height: 1.42;
+  color: var(--ink-2);
+}
+.wfe-check-body strong { color: var(--ink); }
+
+.wfe-phase-list code,
+.wfe-cue-card code,
+.wfe-calc-trap code,
+.wfe-bound-list code,
+.wfe-check-body code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.wfe-scroll-hint {
+  display: none;
+  font-family: var(--f-mono);
+  font-size: 0.71rem;
+  color: var(--ink-2);
+  margin: 0 0 0.45rem;
+  letter-spacing: 0.03em;
+}
+
+@media (max-width: 680px) {
+  .wfe-scroll-hint {
+    display: block;
+  }
+}
+
+@media (max-width: 640px) {
+  .wfe-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem;
+    padding: 0.75rem;
+    overflow: hidden;
+  }
+  .wfe-filter-pills {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 0.15rem;
+  }
+  .wfe-filter-pills::-webkit-scrollbar {
+    display: none;
+  }
+  .wfe-fbtn {
+    flex-shrink: 0;
+    white-space: nowrap;
+    min-height: 34px;
+  }
+  .wfe-vault-search {
+    width: 100%;
+    min-width: 0;
+    font-size: 16px;
+    padding: 0.55rem 0.8rem;
+  }
+  #weka-lab .tw table {
+    font-size: 0.82rem;
+  }
+  #weka-lab .tw th,
+  #weka-lab .tw td {
+    padding: 0.55rem 0.65rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .wfe-hero {
+    padding: 1.45rem 0 1.4rem;
+  }
+  .wfe-eyebrow {
+    font-size: 0.68rem;
+    line-height: 1.45;
+    margin-bottom: 0.65rem;
+  }
+  .wfe-title {
+    font-size: clamp(2rem, 9.5vw, 2.75rem);
+    line-height: 1.0;
+    margin-bottom: 0.85rem;
+  }
+  .wfe-lead {
+    font-size: 0.93rem;
+    line-height: 1.58;
+    margin-bottom: 1.2rem;
+  }
+  .wfe-survey {
+    gap: 1.1rem;
+    margin-top: 1.25rem;
+  }
+  .wfe-survey .wfe-legend a {
+    padding: 0.5rem 0;
+    gap: 0.6rem;
+  }
+  .wfe-survey .wfe-legend .l {
+    width: 24px;
+    height: 24px;
+    font-size: 0.82rem;
+    line-height: 22px;
+  }
+  .wfe-survey .wfe-legend b {
+    font-size: 0.94rem;
+  }
+  .wfe-survey .wfe-legend .t {
+    font-size: 0.7rem;
+  }
+  .wfe-survey dl.wfe-glance {
+    font-size: 0.78rem;
+    gap: 0.35rem 0.75rem;
+  }
+  .wfe-sec-head {
+    margin-bottom: 1rem;
+  }
+  .wfe-sec-title {
+    font-size: clamp(1.35rem, 6vw, 1.7rem);
+  }
+  .wfe-sec-lede {
+    font-size: 0.88rem;
+  }
+  .wfe-kpi,
+  .wfe-phase-card,
+  .wfe-cue-card,
+  .wfe-calc-card,
+  .wfe-split-box {
+    padding: 0.88rem 0.92rem;
+  }
+  .wfe-kpi-val {
+    font-size: 1.16rem;
+  }
+  .wfe-calc-card .katex-display {
+    font-size: 0.86em !important;
+    padding: 0.65rem 0.7rem !important;
+    margin: 0.65rem 0 !important;
+    text-align: left !important;
+  }
+  .ref-pill {
+    padding: 0.28rem 0.54rem;
+    font-size: 0.72rem;
+  }
+  .wfe-check-bar-wrap {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.6rem;
+    padding: 0.8rem 0.85rem;
+  }
+  .wfe-progress-track {
+    min-width: 0;
+    width: 100%;
+  }
+  #wfe-reset-checks {
+    align-self: flex-start;
+  }
+  .wfe-check-item {
+    padding: 0.7rem 0.8rem;
+  }
+  .wfe-check-item input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+  }
+}
+
+.foot-credit {
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  color: var(--ink-2);
+  margin-top: 0.6rem;
+  letter-spacing: 0.04em;
+  opacity: 0.85;
+}
+</style>
+</head>
+<body>
+
+<header class="deck wfe-deck">
+  <div class="wrap">
+    <button aria-label="Toggle Lecture Directory" class="deck-nav-btn" id="sidebar-toggle-btn" title="Toggle Navigation Menu (Shortcut: [ or \)"><svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24" width="14"><line x1="3" x2="21" y1="12" y2="12"></line><line x1="3" x2="21" y1="6" y2="6"></line><line x1="3" x2="21" y1="18" y2="18"></line></svg><span>LECTURES</span></button>
+    <span class="wfe-stage" id="wfe-stage">STAGE 01</span>
+    <span class="wfe-pct" id="wfe-pct">0%</span>
+    <div aria-label="Final Exam Roadmap Progress" class="wfe-tape" id="wfe-tape">
+      <a class="seg hx1" data-st-idx="0" href="#blueprint" style="--d:14;--st:#9F1239" title="1. Official Final Exam Blueprint (W01&ndash;W11)"></a>
+      <a class="seg hx2" data-st-idx="1" href="#scope-roadmap" style="--d:18;--st:#BE123C" title="2. 4-Phase Cumulative Study Roadmap"></a>
+      <a class="seg hx3" data-st-idx="2" href="#write-this-down" style="--d:28;--st:#E11D48" title="3. &ldquo;Write This Down&rdquo; &amp; Exam Vault (34 Cues)"></a>
+      <a class="seg hx4" data-st-idx="3" href="#calculations" style="--d:16;--st:#DC2626" title="4. No-Calculator Hand Formula Playbook"></a>
+      <a class="seg hx5" data-st-idx="4" href="#weka-lab" style="--d:12;--st:#C2410C" title="5. WEKA Workbench &amp; Ecosystem Traps"></a>
+      <a class="seg hx6" data-st-idx="5" href="#excluded" style="--d:10;--st:#B91C1C" title="6. Excluded vs. Conceptual-Only Boundaries"></a>
+      <a class="seg hx7" data-st-idx="6" href="#master-checklist" style="--d:14;--st:#881337" title="7. Interactive Final Exam Mastery Checklist"></a>
+      <span class="play wfe-play" id="wfe-play"></span>
+    </div>
+    <span class="total wfe-total">/ 07 STAGES</span>
+    <a class="wfe-readiness-chip" href="#master-checklist" id="wfe-top-readiness">READY: 0 / 14</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO + REDDISH LECTURE-STYLE TABLE OF CONTENTS -->
+  <section class="wfe-hero">
+    <div class="wrap">
+      <div class="wfe-eyebrow">SEN 431 &middot; DATA MINING &middot; WFE CAPSTONE EXAM COMMAND &middot; W01&ndash;W11 VERIFIED</div>
+      <h1 class="wfe-title">final exam<br/><span class="accent-red">roadmap &amp; vault</span></h1>
+      <p class="wfe-lead">Every single exam announcement, grading boundary, formula scope check, WEKA confirmation, and classroom call to <strong>&ldquo;write this down&rdquo;</strong> extracted directly from Do&ccedil;. Dr. Faruk Bulut&rsquo;s 11 course lectures and verified against the original audio transcripts. Every card carries clickable reference anchors that jump straight to the exact lecture log and section where the rule was stated.</p>
+
+      <div class="survey wfe-survey">
+        <div class="corewrap">
+          <div aria-hidden="true" class="core wfe-core">
+            <a class="seg hx1" href="#blueprint" style="--d:14;--st:#9F1239" title="Official Final Exam Blueprint">1</a>
+            <a class="seg hx2" href="#scope-roadmap" style="--d:18;--st:#BE123C" title="4-Phase Cumulative Study Roadmap">2</a>
+            <a class="seg hx3" href="#write-this-down" style="--d:28;--st:#E11D48" title="&ldquo;Write This Down&rdquo; &amp; Exam Vault">3</a>
+            <a class="seg hx4" href="#calculations" style="--d:16;--st:#DC2626" title="No-Calculator Formula Playbook">4</a>
+            <a class="seg hx5" href="#weka-lab" style="--d:12;--st:#C2410C" title="WEKA Workbench &amp; Ecosystem Traps">5</a>
+            <a class="seg hx6" href="#excluded" style="--d:10;--st:#B91C1C" title="Excluded vs. Conceptual-Only Bounds">6</a>
+            <a class="seg hx7" href="#master-checklist" style="--d:14;--st:#881337" title="Interactive Final Exam Mastery Checklist">7</a>
+          </div>
+          <p class="corecap">7 exam stages</p>
+        </div>
+
+        <ol class="legend wfe-legend">
+          <li><a class="hx1" href="#blueprint" style="--st:#9F1239"><span class="l">1</span><span><b>Official Final Exam Blueprint &amp; Rules</b><small>60% weight &middot; cumulative W01&ndash;W11 &middot; 75&ndash;80 min &middot; no calculator &middot; M&Uuml;DEK/ABET</small></span></a></li>
+          <li><a class="hx2" href="#scope-roadmap" style="--st:#BE123C"><span class="l">2</span><span><b>4-Phase Cumulative Study Roadmap</b><small>W01&ndash;W03 data prep &middot; W04&ndash;W06 models &middot; W07&ndash;W08 eval &middot; W09&ndash;W11 WEKA/rules</small></span></a></li>
+          <li><a class="hx3" href="#write-this-down" style="--st:#E11D48"><span class="l">3</span><span><b>&ldquo;Write This Down&rdquo; &amp; Direct Exam Vault</b><small>34 verified transcript cues &middot; filter by exam clue / write down / interview</small></span></a></li>
+          <li><a class="hx4" href="#calculations" style="--st:#DC2626"><span class="l">4</span><span><b>No-Calculator Hand Formula Playbook</b><small>8 core formula groups &middot; step-by-step traps &middot; past final 3&times;3 &amp; MAE/RMSE</small></span></a></li>
+          <li><a class="hx5" href="#weka-lab" style="--st:#C2410C"><span class="l">5</span><span><b>WEKA Workbench Guide &amp; Ecosystem Traps</b><small>Waikato Java ARFF &middot; all 6 Explorer tabs &middot; Dataset Axiom &amp; Bootstrap trap</small></span></a></li>
+          <li><a class="hx6" href="#excluded" style="--st:#B91C1C"><span class="l">6</span><span><b>Excluded vs. Conceptual-Only Boundaries</b><small>ANN / MLP / DL / Activation Functions cut &middot; Mahalanobis &amp; Gini limits</small></span></a></li>
+          <li><a class="hx7" href="#master-checklist" style="--st:#881337"><span class="l">7</span><span><b>Interactive Final Exam Mastery Checklist</b><small>14 audited Slide 37&ndash;38 checkpoints &middot; auto-saved progress</small></span></a></li>
+        </ol>
+
+        <dl class="glance wfe-glance">
+          <dt>Scope</dt><dd><strong>Cumulative W01&ndash;W11</strong> (entire term, not just post-midterm)</dd>
+          <dt>Weight</dt><dd><strong>60%</strong> of final grade (Midterm 40%)</dd>
+          <dt>Format</dt><dd>Open-ended + manual calc only (zero MCQs / blanks)</dd>
+          <dt>Duration</dt><dd>Aiming for <strong>75&ndash;80 min</strong> &middot; in person on campus</dd>
+          <dt>Tools</dt><dd><strong>No calculator</strong> (clean numbers) &middot; zero extra devices</dd>
+          <dt>Excluded</dt><dd>ANN, Perceptrons, MLPs, Activation Functions &amp; Deep Learning</dd>
+          <dt>References</dt><dd>All 11 lecture logs &amp; 12 SRT transcripts cross-linked</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAGE 1: OFFICIAL BLUEPRINT -->
+  <section class="wfe-section" id="blueprint">
+    <div class="wrap">
+      <div class="wfe-sec-head">
+        <div>
+          <span class="wfe-sec-kicker">STAGE 1 &middot; OFFICIAL ASSESSMENT RULES</span>
+          <h2 class="wfe-sec-title">Official Final Exam Blueprint &amp; Clues</h2>
+          <p class="wfe-sec-lede">Every policy decision governing the Final Exam verified against Lecture 1 through Lecture 11 transcripts, with direct jump links to each announcement.</p>
+        </div>
+      </div>
+
+      <div class="wfe-kpi-grid">
+        <div class="wfe-kpi">
+          <div class="wfe-kpi-lbl">01 &middot; SCOPE &amp; WEIGHT</div>
+          <div class="wfe-kpi-val">Cumulative W01&ndash;W11 (60%)</div>
+          <div class="wfe-kpi-desc">Confirmed twice by Dr. Bulut: the Final Exam covers the <strong>entire semester from Week 1 through Week 11</strong> (not just post-midterm topics), accounting for its <strong>60% grade weight</strong>.</div>
+          <div class="wfe-ref-row">
+            <a class="ref-pill" data-ref-part="part-h" data-ref-wk="10" href="Data Mining Week 10 Log.html#part-h">W10 &sect;H &middot; 01:55:26</a>
+            <a class="ref-pill" data-ref-part="part-h" data-ref-wk="11" href="Data Mining Week 11 Log.html#part-h">W11 &sect;H &middot; 02:03:54</a>
+          </div>
+        </div>
+
+        <div class="wfe-kpi is-gold">
+          <div class="wfe-kpi-lbl">02 &middot; QUESTION FORMAT</div>
+          <div class="wfe-kpi-val">Open-Ended + Hand Calc Only</div>
+          <div class="wfe-kpi-desc"><strong>Zero MCQs and zero fill-in-the-blanks</strong> due to M&Uuml;DEK &amp; ABET accreditation review. Expect both short conceptual explanations (&ldquo;explain why&rdquo; in plain English, no verbatim memorization) and step-by-step calculations.</div>
+          <div class="wfe-ref-row">
+            <a class="ref-pill" data-ref-part="part-a" data-ref-wk="7" href="Data Mining Week 7 Log.html#part-a">W07 &sect;A &middot; UBIS 00:00:29</a>
+            <a class="ref-pill" data-ref-part="part-f" data-ref-wk="8" href="Data Mining Week 8 Log.html#part-f">W08 &sect;F &middot; 02:00:31</a>
+            <a class="ref-pill" data-ref-part="part-h" data-ref-wk="11" href="Data Mining Week 11 Log.html#part-h">W11 &sect;H &middot; 02:00:41</a>
+          </div>
+        </div>
+
+        <div class="wfe-kpi is-cyan">
+          <div class="wfe-kpi-lbl">03 &middot; TIMING &amp; NO CALCULATOR</div>
+          <div class="wfe-kpi-val">75&ndash;80 Min &middot; No Calculator</div>
+          <div class="wfe-kpi-desc">Held on campus (<span class="tm">01:41:38</span>). Dr. Bulut targets <strong>75&ndash;80 minutes</strong> (students requested 90 min). <strong>No calculator needed</strong>: exam numbers are chosen for clean hand multiplication and division. Zero second phones, smartwatches, or earphones.</div>
+          <div class="wfe-ref-row">
+            <a class="ref-pill" data-ref-part="part-h" data-ref-wk="11" href="Data Mining Week 11 Log.html#part-h">W11 &sect;H &middot; 02:01:56</a>
+            <a class="ref-pill" data-ref-part="part-a" data-ref-wk="8" href="Data Mining Week 8 Log.html#part-a">W08 &sect;A &middot; 00:16:43</a>
+            <a class="ref-pill" data-ref-part="part-a" data-ref-wk="1" href="Data Mining Week 1 Log.html#part-a">W01 &sect;A &middot; 00:12:07</a>
+          </div>
+        </div>
+
+        <div class="wfe-kpi is-teal">
+          <div class="wfe-kpi-lbl">04 &middot; WEKA &amp; CONFIRMED CLUES</div>
+          <div class="wfe-kpi-val">WEKA In &middot; Past Exam Clues</div>
+          <div class="wfe-kpi-desc"><strong>WEKA questions confirmed</strong> twice in W11. Sample warm-up questions planned on UBIS. Also review two proven Dr. Bulut exam questions: the <strong>15-animal 3&times;3 Matrix</strong> (&ldquo;a real exam last year, from final&rdquo;) and the cancelled <strong>10-pt MAE/RMSE</strong> midterm problem.</div>
+          <div class="wfe-ref-row">
+            <a class="ref-pill" data-ref-part="part-a" data-ref-wk="11" href="Data Mining Week 11 Log.html#part-a">W11 &sect;A &middot; 00:11:53</a>
+            <a class="ref-pill" data-ref-part="part-f" data-ref-wk="7" href="Data Mining Week 7 Log.html#part-f">W07 &sect;F &middot; GMeet 00:15:57</a>
+            <a class="ref-pill" data-ref-part="part-a" data-ref-wk="9" href="Data Mining Week 9 Log.html#part-a">W09 &sect;A &middot; 00:00:35</a>
+          </div>
+        </div>
+
+        <div class="wfe-kpi">
+          <div class="wfe-kpi-lbl">05 &middot; EXPLICIT EXCLUSIONS</div>
+          <div class="wfe-kpi-val">ANN, MLP, DL &amp; CNN Cut</div>
+          <div class="wfe-kpi-desc"><strong>Artificial Neural Networks, Perceptrons, MLPs, Activation Functions, and Deep Learning</strong> are <strong>EXCLUDED</strong> from the Final Exam. Interpolation/extrapolation, Gini hand math, and Macro/Micro math were also cut earlier.</div>
+          <div class="wfe-ref-row">
+            <a class="ref-pill is-red" data-ref-part="part-g" data-ref-wk="11" href="Data Mining Week 11 Log.html#part-g">W11 &sect;G &middot; 01:54:10</a>
+            <a class="ref-pill is-red" data-ref-part="part-h" data-ref-wk="11" href="Data Mining Week 11 Log.html#part-h">W11 &sect;H &middot; 01:59:41</a>
+            <a class="ref-pill is-red" data-ref-part="part-a" data-ref-wk="6" href="Data Mining Week 6 Log.html#part-a">W06 &sect;A &middot; 00:18:40</a>
+          </div>
+        </div>
+
+        <div class="wfe-kpi is-gold">
+          <div class="wfe-kpi-lbl">06 &middot; FEATURED EXAM VOCAB</div>
+          <div class="wfe-kpi-val">Benchmarking &amp; Tabular</div>
+          <div class="wfe-kpi-desc">In W11, Dr. Bulut specifically flagged <strong>Benchmark / Benchmarking Dataset</strong> (<em>k&#305;yaslamal&#305; veri seti</em>) and <strong>Tabular (Static) vs. Temporal (Time-Series)</strong> data, plus <strong>CDSS</strong>, <strong>KDD</strong>, <strong>White vs. Black Box</strong>, and <strong>Lazy vs. Eager</strong>.</div>
+          <div class="wfe-ref-row">
+            <a class="ref-pill" data-ref-part="part-d" data-ref-wk="11" href="Data Mining Week 11 Log.html#part-d">W11 &sect;D &middot; 00:48:24</a>
+            <a class="ref-pill" data-ref-part="part-e" data-ref-wk="11" href="Data Mining Week 11 Log.html#part-e">W11 &sect;E &middot; 01:28:22</a>
+            <a class="ref-pill" data-ref-part="part-e" data-ref-wk="4" href="Data Mining Week 4 Log.html#part-e">W04 &sect;E &middot; 01:24:50</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4-PHASE CUMULATIVE STUDY ROADMAP -->
+  <section class="wfe-section" id="scope-roadmap">
+    <div class="wrap">
+      <div class="wfe-sec-head">
+        <div>
+          <span class="wfe-sec-kicker">STAGE 1 &middot; CUMULATIVE CURRICULUM ARCHITECTURE</span>
+          <h2 class="wfe-sec-title">4-Phase Study Roadmap (Weeks 1&ndash;11)</h2>
+          <p class="wfe-sec-lede">Work through the full semester sequentially in four logical blocks. Every bullet points straight to the exact study-log chapter covering that concept and its worked examples.</p>
+        </div>
+      </div>
+
+      <div class="wfe-phases">
+        <article class="wfe-phase-card" style="--phase-c:#E0B04A">
+          <div class="wfe-phase-top">
+            <span class="wfe-phase-badge">Phase I &middot; Weeks 01&ndash;03</span>
+            <span class="wfe-cue-signal">Data Foundations &amp; Preprocessing</span>
+          </div>
+          <h3>DIKW, KDD, Data Matrices, Cleanliness &amp; Scaling</h3>
+          <ul class="wfe-phase-list">
+            <li>
+              <span><strong>Exam Integrity, AI Hallucinations &amp; CDSS:</strong> Know why Clinical Decision Support Systems (CDSS) support hospital decisions and why AI cannot sit beside you in interviews.</span>
+              <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-a" data-ref-wk="1" href="Data Mining Week 1 Log.html#part-a">W01 &sect;A Integrity</a><a class="ref-pill" data-ref-part="part-d" data-ref-wk="1" href="Data Mining Week 1 Log.html#part-d">W01 &sect;D CDSS</a><a class="ref-pill" data-ref-part="part-e" data-ref-wk="1" href="Data Mining Week 1 Log.html#part-e">W01 &sect;E Trust</a></div>
+            </li>
+            <li>
+              <span><strong>DIKW Hierarchy &amp; 5-Stage KDD Pipeline:</strong> Separate raw Data, basic numerical summaries (Information), patterns/rules (Knowledge), and shelf/strategic action (Wisdom); know Association &ne; Causation; remember Labeled data costs time &amp; money.</span>
+              <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-d" data-ref-wk="2" href="Data Mining Week 2 Log.html#part-d">W02 &sect;D DIKW</a><a class="ref-pill" data-ref-part="part-e" data-ref-wk="2" href="Data Mining Week 2 Log.html#part-e">W02 &sect;E KDD</a><a class="ref-pill" data-ref-part="part-h" data-ref-wk="2" href="Data Mining Week 2 Log.html#part-h">W02 &sect;H Labeled</a></div>
+            </li>
+            <li>
+              <span><strong>Matrices, Density/Imbalance, Formats &amp; Repositories:</strong> Know instance/tuple vs. attribute/feature, Sparse vs. Dense matrices, Accuracy Paradox, UCI vs. Kaggle benchmarking warehouses, CSV vs. ARFF.</span>
+              <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-b" data-ref-wk="3" href="Data Mining Week 3 Log.html#part-b">W03 &sect;B Matrix</a><a class="ref-pill" data-ref-part="part-c" data-ref-wk="3" href="Data Mining Week 3 Log.html#part-c">W03 &sect;C Sparse/Imbalance</a><a class="ref-pill" data-ref-part="part-d" data-ref-wk="3" href="Data Mining Week 3 Log.html#part-d">W03 &sect;D UCI/Kaggle</a><a class="ref-pill" data-ref-part="part-e" data-ref-wk="3" href="Data Mining Week 3 Log.html#part-e">W03 &sect;E Formats</a></div>
+            </li>
+            <li>
+              <span><strong>Data Quality, GIGO, Occam&rsquo;s Razor &amp; Normalization:</strong> Contrast Missing Values, Noise &amp; Outliers; apply Garbage-In Garbage-Out; prefer 5 clean rules over 57 brittle rules; calculate Min&ndash;Max <code>[0, 1]</code> and Z-Score outlier sensitivity.</span>
+              <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-f" data-ref-wk="3" href="Data Mining Week 3 Log.html#part-f">W03 &sect;F Dirty Data</a><a class="ref-pill" data-ref-part="part-g" data-ref-wk="3" href="Data Mining Week 3 Log.html#part-g">W03 &sect;G GIGO/Occam</a><a class="ref-pill" data-ref-part="part-h" data-ref-wk="3" href="Data Mining Week 3 Log.html#part-h">W03 &sect;H Min-Max &amp; Z</a></div>
+            </li>
+          </ul>
+        </article>
+
+        <article class="wfe-phase-card" style="--phase-c:#6F9ADB">
+          <div class="wfe-phase-top">
+            <span class="wfe-phase-badge">Phase II &middot; Weeks 04&ndash;06</span>
+            <span class="wfe-cue-signal">Supervised Classification, Distances &amp; Trees</span>
+          </div>
+          <h3>Learning Paradigms, Distances, k-NN, OLS &amp; Decision Trees</h3>
+          <ul class="wfe-phase-list">
+            <li>
+              <span><strong>Taxonomies &amp; Baseline Learners:</strong> Supervised (Classifier/Regressor) vs. Unsupervised vs. Semi-Supervised; Lazy vs. Eager learners; White-Box vs. Black-Box models; Decision Boundaries; <strong>ZeroR</strong> (majority floor) &amp; <strong>OneR</strong>.</span>
+              <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-b" data-ref-wk="4" href="Data Mining Week 4 Log.html#part-b">W04 &sect;B Paradigms</a><a class="ref-pill" data-ref-part="part-c" data-ref-wk="4" href="Data Mining Week 4 Log.html#part-c">W04 &sect;C Lazy/Eager</a><a class="ref-pill" data-ref-part="part-e" data-ref-wk="4" href="Data Mining Week 4 Log.html#part-e">W04 &sect;E White/Black</a><a class="ref-pill" data-ref-part="part-f" data-ref-wk="4" href="Data Mining Week 4 Log.html#part-f">W04 &sect;F ZeroR</a><a class="ref-pill" data-ref-part="part-g" data-ref-wk="4" href="Data Mining Week 4 Log.html#part-g">W04 &sect;G OneR</a></div>
+            </li>
+            <li>
+              <span><strong>Distance Metrics &amp; k-NN Exam Pattern:</strong> Compute Euclidean (Real) &amp; Manhattan (City-Block / Absolute) distances; understand Minkowski &amp; Chebyshev concepts; explain why \(k\) must be <strong>odd</strong>; solve Point \(Q\) voting &amp; k-NN Regression mean; recognize 1-NN = Voronoi diagram.</span>
+              <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-a" data-ref-wk="5" href="Data Mining Week 5 Log.html#part-a">W05 &sect;A Euclidean</a><a class="ref-pill" data-ref-part="part-b" data-ref-wk="5" href="Data Mining Week 5 Log.html#part-b">W05 &sect;B Manhattan</a><a class="ref-pill" data-ref-part="part-f" data-ref-wk="5" href="Data Mining Week 5 Log.html#part-f">W05 &sect;F Odd k</a><a class="ref-pill" data-ref-part="part-g" data-ref-wk="5" href="Data Mining Week 5 Log.html#part-g">W05 &sect;G Voronoi</a><a class="ref-pill" data-ref-part="part-a" data-ref-wk="6" href="Data Mining Week 6 Log.html#part-a">W06 &sect;A k-NN &amp; Line Scope</a></div>
+            </li>
+            <li>
+              <span><strong>Decision Tree Triad, Purity &amp; Overfitting:</strong> Classify Decision Trees (Supervised + Eager + White-Box); understand Shannon Entropy, Information Gain (subtraction, NOT \(1/H\)), CART 2-in-1 hybrid, 100% training trap &rarr; Overfitting, and Pruning (<em>Budama</em>).</span>
+              <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-b" data-ref-wk="6" href="Data Mining Week 6 Log.html#part-b">W06 &sect;B Triad</a><a class="ref-pill" data-ref-part="part-d" data-ref-wk="6" href="Data Mining Week 6 Log.html#part-d">W06 &sect;D Entropy</a><a class="ref-pill" data-ref-part="part-e" data-ref-wk="6" href="Data Mining Week 6 Log.html#part-e">W06 &sect;E IG Fallacy</a><a class="ref-pill" data-ref-part="part-f" data-ref-wk="6" href="Data Mining Week 6 Log.html#part-f">W06 &sect;F CART</a><a class="ref-pill" data-ref-part="part-g" data-ref-wk="6" href="Data Mining Week 6 Log.html#part-g">W06 &sect;G Prune</a></div>
+            </li>
+            <li>
+              <span><strong>Conceptual Neighboring Classifiers:</strong> High-level intuition of probabilistic <strong>Na&iuml;ve Bayes</strong> (conditional independence) and maximum-margin <strong>SVM</strong> hyperplanes (no internal math memorization required).</span>
+              <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-h" data-ref-wk="6" href="Data Mining Week 6 Log.html#part-h">W06 &sect;H NB &amp; SVM</a><a class="ref-pill" data-ref-part="part-a" data-ref-wk="7" href="Data Mining Week 7 Log.html#part-a">W07 &sect;A Recap</a></div>
+            </li>
+          </ul>
+        </article>
+
+        <article class="wfe-phase-card" style="--phase-c:#3FB5A5">
+          <div class="wfe-phase-top">
+            <span class="wfe-phase-badge">Phase III &middot; Weeks 07&ndash;08</span>
+            <span class="wfe-cue-signal">Evaluation, Matrices, Regression &amp; Validation</span>
+          </div>
+          <h3>Confusion Matrices, F1 Harmonic Proof, MAE/RMSE &amp; 10-Fold CV</h3>
+          <ul class="wfe-phase-list">
+            <li>
+              <span><strong>Measurement (<em>Mesura</em>) &amp; <code>2&times;2</code> Confusion Matrix:</strong> Rows = Actual, Columns = Predicted; decompose True/False + Positive/Negative; weigh asymmetric FN clinical danger vs. FP false alarms; compute Accuracy, Precision, Recall &amp; Specificity on the 8-patient COVID board.</span>
+              <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-b" data-ref-wk="7" href="Data Mining Week 7 Log.html#part-b">W07 &sect;B Convention</a><a class="ref-pill" data-ref-part="part-c" data-ref-wk="7" href="Data Mining Week 7 Log.html#part-c">W07 &sect;C Risk</a><a class="ref-pill" data-ref-part="part-d" data-ref-wk="7" href="Data Mining Week 7 Log.html#part-d">W07 &sect;D Formulas</a><a class="ref-pill" data-ref-part="part-e" data-ref-wk="7" href="Data Mining Week 7 Log.html#part-e">W07 &sect;E 8-Patient Board</a></div>
+            </li>
+            <li>
+              <span><strong>Multiclass <code>3&times;3</code> Matrix, OvR &amp; F1 Harmonic Mean:</strong> Must-know past final exam question: construct the 15-animal <code>Cat/Dog/Lion</code> matrix, compute Lion One-vs-Rest metrics, and prove why harmonic F1 penalizes extreme \(P\) vs. \(R\) mismatches.</span>
+              <div class="wfe-ref-row"><a class="ref-pill is-red" data-ref-part="part-f" data-ref-wk="7" href="Data Mining Week 7 Log.html#part-f">W07 &sect;F Past Final Q</a><a class="ref-pill" data-ref-part="part-g" data-ref-wk="7" href="Data Mining Week 7 Log.html#part-g">W07 &sect;G OvR &amp; F1</a><a class="ref-pill" data-ref-part="part-h" data-ref-wk="7" href="Data Mining Week 7 Log.html#part-h">W07 &sect;H Defense</a></div>
+            </li>
+            <li>
+              <span><strong>MCC (<code>[-1, +1]</code>), ROC-AUC &amp; Regression Error Metrics:</strong> Know MCC for skewed classes; compute MAE, MSE, RMSE &amp; MAPE by hand; compare how squaring makes RMSE penalize large outliers steeply while MAE grows linearly.</span>
+              <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-a" data-ref-wk="8" href="Data Mining Week 8 Log.html#part-a">W08 &sect;A MCC/ROC</a><a class="ref-pill" data-ref-part="part-b" data-ref-wk="8" href="Data Mining Week 8 Log.html#part-b">W08 &sect;B Regression</a><a class="ref-pill is-red" data-ref-part="part-c" data-ref-wk="8" href="Data Mining Week 8 Log.html#part-c">W08 &sect;C MAE/RMSE</a><a class="ref-pill" data-ref-part="part-a" data-ref-wk="9" href="Data Mining Week 9 Log.html#part-a">W09 &sect;A 10-pt Note</a></div>
+            </li>
+            <li>
+              <span><strong>Generalisation, 70/15/15 Splits &amp; 10-Fold Cross-Validation:</strong> Separate Train/Validation/Test responsibilities; explain k-fold rotation (iteration/epoch/cycle synonyms) and enforce identical k-fold fairness when comparing classifiers.</span>
+              <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-d" data-ref-wk="8" href="Data Mining Week 8 Log.html#part-d">W08 &sect;D Splits</a><a class="ref-pill" data-ref-part="part-e" data-ref-wk="8" href="Data Mining Week 8 Log.html#part-e">W08 &sect;E 10-Fold CV</a></div>
+            </li>
+          </ul>
+        </article>
+
+        <article class="wfe-phase-card" style="--phase-c:#D9607A">
+          <div class="wfe-phase-top">
+            <span class="wfe-phase-badge">Phase IV &middot; Weeks 09&ndash;11</span>
+            <span class="wfe-cue-signal">Clustering, Apriori, Features &amp; WEKA</span>
+          </div>
+          <h3>Unsupervised Clustering, Basket Math, WEKA Explorer &amp; Repositories</h3>
+          <ul class="wfe-phase-list">
+            <li>
+              <span><strong>Clustering Family Tree &amp; Centroid Math:</strong> Hard vs. Soft clustering; Distance-based twins (K-Means &amp; Hierarchical dendrograms) vs. Density-based DBSCAN/OPTICS on crescents vs. EM probabilities; calculate new centroids (any \(K \ge 1\)).</span>
+              <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-b" data-ref-wk="9" href="Data Mining Week 9 Log.html#part-b">W09 &sect;B K-Means</a><a class="ref-pill" data-ref-part="part-c" data-ref-wk="9" href="Data Mining Week 9 Log.html#part-c">W09 &sect;C Hier/DBSCAN</a><a class="ref-pill" data-ref-part="part-b" data-ref-wk="10" href="Data Mining Week 10 Log.html#part-b">W10 &sect;B Poll (5,5)</a><a class="ref-pill" data-ref-part="part-b" data-ref-wk="11" href="Data Mining Week 11 Log.html#part-b">W11 &sect;B Remove Label</a></div>
+            </li>
+            <li>
+              <span><strong>Association Rules &amp; Market Basket Equations:</strong> Asymmetry (\(X \to Y \neq Y \to X\)); calculate Support, Confidence, Lift on <code>Milk &rarr; Bread</code>; interpret multi-antecedent Apriori rules on <code>breast-cancer.arff</code> &amp; <code>Diapers &and; Milk &rarr; Apples</code>.</span>
+              <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-e" data-ref-wk="9" href="Data Mining Week 9 Log.html#part-e">W09 &sect;E Apriori/Lift</a><a class="ref-pill" data-ref-part="part-c" data-ref-wk="10" href="Data Mining Week 10 Log.html#part-c">W10 &sect;C Basket Math</a><a class="ref-pill" data-ref-part="part-c" data-ref-wk="11" href="Data Mining Week 11 Log.html#part-c">W11 &sect;C Oncology Rules</a></div>
+            </li>
+            <li>
+              <span><strong>WEKA Workbench Explorer &amp; No-Free-Lunch:</strong> Java/Waikato/<code>.arff</code>; Preprocess filters (<code>ReplaceMissingValues</code>, <code>Normalize</code>); Classify (<code>ZeroR</code>, <code>IBk</code>, <code>NaiveBayes</code>, <code>J48</code>, <code>OneR</code>, <code>AdaBoost</code>); Dataset Compatibility Axiom; 7-model Iris &amp; <code>InfoGain</code> noise-removal proof (<code>75%</code>).</span>
+              <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-f" data-ref-wk="9" href="Data Mining Week 9 Log.html#part-f">W09 &sect;F Origin</a><a class="ref-pill" data-ref-part="part-d" data-ref-wk="10" href="Data Mining Week 10 Log.html#part-d">W10 &sect;D Filters</a><a class="ref-pill" data-ref-part="part-g" data-ref-wk="10" href="Data Mining Week 10 Log.html#part-g">W10 &sect;G Compat Axiom</a><a class="ref-pill" data-ref-part="part-a" data-ref-wk="11" href="Data Mining Week 11 Log.html#part-a">W11 &sect;A Benchmark</a></div>
+            </li>
+            <li>
+              <span><strong>Benchmarking Term, Tabular vs. Temporal &amp; ML Ecosystem:</strong> Define Benchmarking dataset; state the Sample-Size Law; distinguish static Tabular vs. time-series Temporal (Holter/EEG/EKG); spot Bootstrap as the non-ML trap.</span>
+              <div class="wfe-ref-row"><a class="ref-pill is-red" data-ref-part="part-d" data-ref-wk="11" href="Data Mining Week 11 Log.html#part-d">W11 &sect;D Benchmark</a><a class="ref-pill" data-ref-part="part-e" data-ref-wk="11" href="Data Mining Week 11 Log.html#part-e">W11 &sect;E Tabular/Temp</a><a class="ref-pill" data-ref-part="part-f" data-ref-wk="11" href="Data Mining Week 11 Log.html#part-f">W11 &sect;F Ecosystem</a><a class="ref-pill" data-ref-part="part-h" data-ref-wk="11" href="Data Mining Week 11 Log.html#part-h">W11 &sect;H Poll 11</a></div>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WRITE THIS DOWN & EXAM VAULT -->
+  <section class="wfe-section" id="write-this-down">
+    <div class="wrap">
+      <div class="wfe-sec-head">
+        <div>
+          <span class="wfe-sec-kicker">STAGE 2 &middot; CHRONOLOGICAL TRANSCRIPT VAULT (W01&ndash;W11)</span>
+          <h2 class="wfe-sec-title">Every &ldquo;Write This Down&rdquo;, Important Rule &amp; Exam Clue</h2>
+          <p class="wfe-sec-lede">All 34 verified high-signal moments across every recording where Dr. Bulut told students to write something down, hinted at an exam question, warned of a common trap, or highlighted a job-interview staple.</p>
+        </div>
+      </div>
+
+      <div class="wfe-toolbar">
+        <div class="wfe-filter-pills" id="vault-filters">
+          <button class="wfe-fbtn active" data-filter="all" type="button">All (34)</button>
+          <button class="wfe-fbtn" data-filter="exam" type="button">Direct Exam Clue (10)</button>
+          <button class="wfe-fbtn" data-filter="write" type="button">&ldquo;Write This Down&rdquo; (13)</button>
+          <button class="wfe-fbtn" data-filter="rule" type="button">Key Rule / Trap (9)</button>
+          <button class="wfe-fbtn" data-filter="interview" type="button">Interview Defense (2)</button>
+        </div>
+        <input aria-label="Filter exam cues" class="wfe-vault-search" id="vault-search" placeholder="Filter cues (e.g. WEKA, RMSE, CDSS, odd, tabular)..." type="text"/>
+      </div>
+
+      <div class="wfe-vault-count" id="vault-count">Showing all 34 verified classroom cues across Weeks 1&ndash;11</div>
+
+      <div class="wfe-vault-grid" id="vault-grid">
+        <article class="wfe-cue-card" data-cat="exam">
+          <div class="wfe-cue-head"><span class="wfe-cue-tag">Exam Integrity</span><span class="wfe-cue-signal">&ldquo;Do not take your second phone...&rdquo;</span></div>
+          <h4>Strict Exam Hall Electronic Ban &amp; AI Reality</h4>
+          <p>Students caught using dual phones, smartwatches, earphones, or covert AI prompts face faculty disciplinary investigation; in job interviews, no AI tool exists beside you.</p>
+          <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-a" data-ref-wk="1" href="Data Mining Week 1 Log.html#part-a">W01 &sect;A &middot; 00:12:07 &amp; 00:13:50</a></div>
+        </article>
+
+        <article class="wfe-cue-card" data-cat="write">
+          <div class="wfe-cue-head"><span class="wfe-cue-tag">Write This Down</span><span class="wfe-cue-signal">&ldquo;Take notes please...&rdquo;</span></div>
+          <h4>Notebook, Two Pens &amp; Active Dataset Practice</h4>
+          <p>Success rule announced on Day 1: keep a physical notebook and pens while listening, read materials early, and practice hands-on with datasets rather than cramming.</p>
+          <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-a" data-ref-wk="1" href="Data Mining Week 1 Log.html#part-a">W01 &sect;A &middot; 00:14:59</a></div>
+        </article>
+
+        <article class="wfe-cue-card" data-cat="exam">
+          <div class="wfe-cue-head"><span class="wfe-cue-tag">Direct Exam Clue</span><span class="wfe-cue-signal">&ldquo;Please write them down what CDSS is&rdquo;</span></div>
+          <h4>CDSS Definition (Clinical Decision Support Systems)</h4>
+          <p>Literally flagged as a potential exam question: <strong>&ldquo;This might be asked to you, what&rsquo;s a CDSS?&rdquo;</strong> Health informatics AI systems providing practical hospital support.</p>
+          <div class="wfe-ref-row"><a class="ref-pill is-red" data-ref-part="part-d" data-ref-wk="1" href="Data Mining Week 1 Log.html#part-d">W01 &sect;D &middot; 00:54:47</a></div>
+        </article>
+
+        <article class="wfe-cue-card" data-cat="rule">
+          <div class="wfe-cue-head"><span class="wfe-cue-tag">Key Rule</span><span class="wfe-cue-signal">&ldquo;This is very important&rdquo;</span></div>
+          <h4>Engineering Motto: Inspect Rather Than Expect</h4>
+          <p>Computer and software engineers must inspect data tables, distributions, and outputs directly instead of blindly trusting assumptions or default library settings.</p>
+          <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-a" data-ref-wk="2" href="Data Mining Week 2 Log.html#part-a">W02 &sect;A &middot; 00:03:40</a></div>
+        </article>
+
+        <article class="wfe-cue-card" data-cat="write">
+          <div class="wfe-cue-head"><span class="wfe-cue-tag">Write This Down</span><span class="wfe-cue-signal">&ldquo;Write it down. This is important.&rdquo;</span></div>
+          <h4>Basic Calculations Turn Raw Data Into Information</h4>
+          <p>Inside the DIKW pyramid, raw records are Data; computing basic distributions or summaries (e.g., 60% female, 70% under 21) produces <strong>Information</strong>.</p>
+          <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-d" data-ref-wk="2" href="Data Mining Week 2 Log.html#part-d">W02 &sect;D &middot; 00:28:30</a></div>
+        </article>
+
+        <article class="wfe-cue-card" data-cat="write">
+          <div class="wfe-cue-head"><span class="wfe-cue-tag">Write This Down</span><span class="wfe-cue-signal">&ldquo;This is a specific term. Please write it down.&rdquo;</span></div>
+          <h4>KDD = Knowledge Discovery from Databases</h4>
+          <p>Understand the 5-stage KDD lifecycle (Selection, Preprocessing, Transformation, Data Mining, Interpretation/Evaluation) rather than conflating Data Mining with all of KDD.</p>
+          <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-e" data-ref-wk="2" href="Data Mining Week 2 Log.html#part-e">W02 &sect;E &middot; 01:04:27</a></div>
+        </article>
+
+        <article class="wfe-cue-card" data-cat="write">
+          <div class="wfe-cue-head"><span class="wfe-cue-tag">Write This Down</span><span class="wfe-cue-signal">&ldquo;Please write them down... time and money&rdquo;</span></div>
+          <h4>Labeled vs. Unlabeled Data &amp; Labeling Cost</h4>
+          <p>Most digital data is unlabeled; attaching target labels requires human <strong>time</strong> and <strong>money</strong>, making labeled datasets more valuable for supervised training.</p>
+          <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-h" data-ref-wk="2" href="Data Mining Week 2 Log.html#part-h">W02 &sect;H &middot; 01:34:06 &amp; 01:36:56</a></div>
+        </article>
+
+        <article class="wfe-cue-card" data-cat="write">
+          <div class="wfe-cue-head"><span class="wfe-cue-tag">Write This Down</span><span class="wfe-cue-signal">&ldquo;In this course, write it down, please&rdquo;</span></div>
+          <h4>Primary Goal: Future Prediction Models</h4>
+          <p>Explicitly dictated as a core takeaway: data mining uses math, statistics, and historical records to construct models capable of <strong>predicting unseen future cases</strong>.</p>
+          <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-h" data-ref-wk="2" href="Data Mining Week 2 Log.html#part-h">W02 &sect;H &middot; 01:38:42</a></div>
+        </article>
+
+        <article class="wfe-cue-card" data-cat="write">
+          <div class="wfe-cue-head"><span class="wfe-cue-tag">Write This Down</span><span class="wfe-cue-signal">&ldquo;Please write it down. This is a 2D matrix.&rdquo;</span></div>
+          <h4>Rows = Instances/Tuples &middot; Columns = Features/Attributes</h4>
+          <p>Unifies database, statistics, and ML terminology across a structured 2D matrix (such as the 14-day Play Tennis table ending in target class <code>y</code>).</p>
+          <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-b" data-ref-wk="3" href="Data Mining Week 3 Log.html#part-b">W03 &sect;B &middot; 00:17:45</a></div>
+        </article>
+
+        <article class="wfe-cue-card" data-cat="rule">
+          <div class="wfe-cue-head"><span class="wfe-cue-tag">Key Rule</span><span class="wfe-cue-signal">&ldquo;Don&rsquo;t forget... not to memorize the names&rdquo;</span></div>
+          <h4>Know Where Benchmarking Repositories Live (UCI &amp; Kaggle)</h4>
+          <p>Do not memorize isolated dataset titles; understand why <strong>benchmarking datasets</strong> exist (controlled comparisons on common problems) and how UCI and Kaggle host them.</p>
+          <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-d" data-ref-wk="3" href="Data Mining Week 3 Log.html#part-d">W03 &sect;D &middot; 00:50:04 &amp; 00:56:15</a></div>
+        </article>
+
+        <article class="wfe-cue-card" data-cat="rule">
+          <div class="wfe-cue-head"><span class="wfe-cue-tag">Key Rule</span><span class="wfe-cue-signal">&ldquo;Very important... we must know them&rdquo;</span></div>
+          <h4>Lazy (<em>Tembel</em>) vs. Eager (<em>&Ccedil;al&#305;&#351;kan</em>) Learners</h4>
+          <p>Eager models build an explicit hypothesis during training; lazy models (<code>IBk</code>/k-NN) defer work until test queries arrive, trading fast training for heavy query-time cost.</p>
+          <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-c" data-ref-wk="4" href="Data Mining Week 4 Log.html#part-c">W04 &sect;C &middot; 00:48:34</a></div>
+        </article>
+
+        <article class="wfe-cue-card" data-cat="rule">
+          <div class="wfe-cue-head"><span class="wfe-cue-tag">Key Rule</span><span class="wfe-cue-signal">&ldquo;Don&rsquo;t forget this is called as data space&rdquo;</span></div>
+          <h4>Data Space Axes &amp; Separating Decision Boundaries</h4>
+          <p>Feature vectors populate 2D, 3D, or \(n\)-D <strong>data space</strong>; classifiers carve that space using linear lines/hyperplanes or curved non-linear decision boundaries.</p>
+          <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-d" data-ref-wk="4" href="Data Mining Week 4 Log.html#part-d">W04 &sect;D &middot; 01:15:11 &amp; 01:16:13</a></div>
+        </article>
+
+        <article class="wfe-cue-card" data-cat="exam">
+          <div class="wfe-cue-head"><span class="wfe-cue-tag">Direct Exam Clue</span><span class="wfe-cue-signal">&ldquo;Maybe in the exam I might be asking...&rdquo;</span></div>
+          <h4>White-Box vs. Black-Box Interpretability Contrast</h4>
+          <p>Be ready to contrast human-readable <strong>White-Box</strong> learners (small Decision Trees, Linear models, OneR) against opaque <strong>Black-Box</strong> models (Random Forests, DNNs).</p>
+          <div class="wfe-ref-row"><a class="ref-pill is-red" data-ref-part="part-e" data-ref-wk="4" href="Data Mining Week 4 Log.html#part-e">W04 &sect;E &middot; 01:24:50</a></div>
+        </article>
+
+        <article class="wfe-cue-card" data-cat="write">
+          <div class="wfe-cue-head"><span class="wfe-cue-tag">Write This Down</span><span class="wfe-cue-signal">&ldquo;So don&rsquo;t forget, take this note, please&rdquo;</span></div>
+          <h4>Euclidean Distance Is Called &ldquo;Real Distance&rdquo;</h4>
+          <p>Straight-line Pythagorean root-sum-of-squares metric (<code>L2</code> norm) from query point <code>Q</code> is referred to throughout the course as real distance.</p>
+          <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-a" data-ref-wk="5" href="Data Mining Week 5 Log.html#part-a">W05 &sect;A &middot; 00:19:17</a></div>
+        </article>
+
+        <article class="wfe-cue-card" data-cat="write">
+          <div class="wfe-cue-head"><span class="wfe-cue-tag">Write This Down</span><span class="wfe-cue-signal">&ldquo;Take it, write it down, please... three names&rdquo;</span></div>
+          <h4>Manhattan = City-Block = Absolute Distance</h4>
+          <p>Know all three equivalent names for <code>L1</code> grid distance (<code>Sum of |x_i - y_i|</code>) and catch slide formula typos that mistakenly include a square root over Manhattan terms.</p>
+          <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-b" data-ref-wk="5" href="Data Mining Week 5 Log.html#part-b">W05 &sect;B &middot; 00:21:23</a></div>
+        </article>
+
+        <article class="wfe-cue-card" data-cat="write">
+          <div class="wfe-cue-head"><span class="wfe-cue-tag">Write This Down</span><span class="wfe-cue-signal">&ldquo;Please write it down... hyperparameter k&rdquo;</span></div>
+          <h4>k-NN Hyperparameter Must Be Odd (Tie Prevention)</h4>
+          <p><code>k</code> is set externally before prediction (<code>outer hyperparameter</code>). Choose an <strong>odd</strong> \(k\) in classification (never even!) to avoid equal 50/50 split ties.</p>
+          <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-d" data-ref-wk="5" href="Data Mining Week 5 Log.html#part-d">W05 &sect;D &middot; 01:05:03</a><a class="ref-pill" data-ref-part="part-f" data-ref-wk="5" href="Data Mining Week 5 Log.html#part-f">W05 &sect;F &middot; 01:09:35</a></div>
+        </article>
+
+        <article class="wfe-cue-card" data-cat="exam">
+          <div class="wfe-cue-head"><span class="wfe-cue-tag">Direct Exam Clue</span><span class="wfe-cue-signal">&ldquo;It can be an exam question to you!&rdquo;</span></div>
+          <h4>Point Q k-NN Worked Problem (Pre-Calculated Distances)</h4>
+          <p>Given a labelled table (ignoring IDs!), predict query <code>Q</code> via majority voting at <code>k=3</code>. W06 clarified that distance values are <strong>pre-calculated in the exam table</strong> (no hand square roots).</p>
+          <div class="wfe-ref-row"><a class="ref-pill is-red" data-ref-part="part-h" data-ref-wk="5" href="Data Mining Week 5 Log.html#part-h">W05 &sect;H &middot; 01:41:34</a><a class="ref-pill" data-ref-part="part-a" data-ref-wk="6" href="Data Mining Week 6 Log.html#part-a">W06 &sect;A &middot; 00:26:45</a></div>
+        </article>
+
+        <article class="wfe-cue-card" data-cat="rule">
+          <div class="wfe-cue-head"><span class="wfe-cue-tag">Key Rule</span><span class="wfe-cue-signal">&ldquo;Must categorize decision trees across 3 axes&rdquo;</span></div>
+          <h4>The Decision Tree Triad: Supervised + Eager + White-Box</h4>
+          <p>Dr. Bulut stressed that every student must classify Decision Trees cleanly along all three taxonomy dimensions rather than guessing randomly.</p>
+          <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-b" data-ref-wk="6" href="Data Mining Week 6 Log.html#part-b">W06 &sect;B &middot; 00:42:25</a></div>
+        </article>
+
+        <article class="wfe-cue-card" data-cat="rule">
+          <div class="wfe-cue-head"><span class="wfe-cue-tag">Key Rule &amp; Trap</span><span class="wfe-cue-signal">&ldquo;Slide 65 Exam Problem Quartet &amp; IG Trap&rdquo;</span></div>
+          <h4>Information Gain Is Subtraction (<code>H_parent - H_children</code>), NOT <code>1/H</code></h4>
+          <p>Never treat Information Gain as multiplicative inverse <code>1/H</code>; it is the entropy reduction after splitting. Practice Slide 65: <code>6Y/2N</code> entropy, 100% training accuracy = Overfitting, fix = Pruning.</p>
+          <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-d" data-ref-wk="6" href="Data Mining Week 6 Log.html#part-d">W06 &sect;D S65 Q1</a><a class="ref-pill" data-ref-part="part-e" data-ref-wk="6" href="Data Mining Week 6 Log.html#part-e">W06 &sect;E IG Fallacy</a><a class="ref-pill" data-ref-part="part-g" data-ref-wk="6" href="Data Mining Week 6 Log.html#part-g">W06 &sect;G Prune</a></div>
+        </article>
+
+        <article class="wfe-cue-card" data-cat="interview">
+          <div class="wfe-cue-head"><span class="wfe-cue-tag">Interview Defense</span><span class="wfe-cue-signal">&ldquo;If I&rsquo;m an employer, I might ask definitely&rdquo;</span></div>
+          <h4>15-Second Spoken Defense: Overfitting &amp; Tree Pruning</h4>
+          <p>Prepare concise recruiter-ready explanations for why overly deep decision trees memorize ~5% natural noise across fragmented leaves and how pruning restores generalisation.</p>
+          <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-h" data-ref-wk="6" href="Data Mining Week 6 Log.html#part-h">W06 &sect;H &middot; 01:40:37 &amp; 01:41:19</a></div>
+        </article>
+
+        <article class="wfe-cue-card" data-cat="exam">
+          <div class="wfe-cue-head"><span class="wfe-cue-tag">Direct Exam Clue</span><span class="wfe-cue-signal">&ldquo;Both definitions and problems...&rdquo;</span></div>
+          <h4>Exam Format Balance: Concepts + Numerical Problems</h4>
+          <p>Answering student Mohammed Mansour: Dr. Bulut&rsquo;s exams consistently pair conceptual explanation prompts (<code>lazy/eager/black-box</code>) with step-by-step calculations.</p>
+          <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-a" data-ref-wk="7" href="Data Mining Week 7 Log.html#part-a">W07 &sect;A &middot; UBIS 00:00:29</a></div>
+        </article>
+
+        <article class="wfe-cue-card" data-cat="rule">
+          <div class="wfe-cue-head"><span class="wfe-cue-tag">Key Rule &amp; Trap</span><span class="wfe-cue-signal">&ldquo;Always verify rows vs. columns&rdquo;</span></div>
+          <h4>Course Confusion Matrix Axes &amp; Asymmetric Clinical Costs</h4>
+          <p>In SEN 431 tables, <strong>Rows = Actual Ground Truth</strong> and <strong>Columns = Predicted Labels</strong> (reversing them swaps FP and FN!). Clinical False Negatives are far deadlier than False Positives.</p>
+          <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-b" data-ref-wk="7" href="Data Mining Week 7 Log.html#part-b">W07 &sect;B Axes</a><a class="ref-pill" data-ref-part="part-c" data-ref-wk="7" href="Data Mining Week 7 Log.html#part-c">W07 &sect;C Risk</a></div>
+        </article>
+
+        <article class="wfe-cue-card" data-cat="exam">
+          <div class="wfe-cue-head"><span class="wfe-cue-tag">Direct Exam Clue</span><span class="wfe-cue-signal">&ldquo;It was a real exam last year, from final&rdquo;</span></div>
+          <h4>15-Animal <code>3&times;3</code> Multiclass Matrix (Lion OvR + F1 Proof)</h4>
+          <p>Confirmed verbatim as a real past <strong>Final Exam</strong> question: build the <code>Cat/Dog/Lion</code> matrix, isolate One-vs-Rest cells for Lion, and explain why harmonic F1 beats arithmetic mean.</p>
+          <div class="wfe-ref-row"><a class="ref-pill is-red" data-ref-part="part-f" data-ref-wk="7" href="Data Mining Week 7 Log.html#part-f">W07 &sect;F &middot; GMeet 00:15:57</a><a class="ref-pill" data-ref-part="part-g" data-ref-wk="7" href="Data Mining Week 7 Log.html#part-g">W07 &sect;G &middot; F1 Proof</a></div>
+        </article>
+
+        <article class="wfe-cue-card" data-cat="rule">
+          <div class="wfe-cue-head"><span class="wfe-cue-tag">Key Rule</span><span class="wfe-cue-signal">&ldquo;MCC is definitely better for unbalanced case&rdquo;</span></div>
+          <h4>Matthews Correlation Coefficient (MCC) &amp; Imbalance Defense</h4>
+          <p>When a <code>99 cat / 1 dog</code> dataset lets ZeroR hit 99% Accuracy, MCC (<code>-1</code> reverse, <code>0</code> random, <code>+1</code> perfect) uses all four confusion matrix entries to expose fake performance.</p>
+          <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-a" data-ref-wk="8" href="Data Mining Week 8 Log.html#part-a">W08 &sect;A &middot; 00:21:28</a></div>
+        </article>
+
+        <article class="wfe-cue-card" data-cat="write">
+          <div class="wfe-cue-head"><span class="wfe-cue-tag">Write This Down</span><span class="wfe-cue-signal">&ldquo;Write it down please, this is important&rdquo;</span></div>
+          <h4>Regression Error Sensitivity: MAE vs. RMSE on Outliers</h4>
+          <p>Highlight on regressors: explain <strong>why</strong> you pick MAE vs. RMSE. As W08 Slide 22 proved (<code>6.2 &rarr; 30.2</code> MAE vs. <code>8.6 &rarr; 61.7</code> RMSE), squaring residuals makes <strong>RMSE penalize large outliers steeply</strong> while MAE is more robust.</p>
+          <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-c" data-ref-wk="8" href="Data Mining Week 8 Log.html#part-c">W08 &sect;C &middot; 01:12:49 &amp; 01:16:49</a></div>
+        </article>
+
+        <article class="wfe-cue-card" data-cat="write">
+          <div class="wfe-cue-head"><span class="wfe-cue-tag">Write This Down</span><span class="wfe-cue-signal">&ldquo;All synonyms given to you, write it down&rdquo;</span></div>
+          <h4>5 Iteration Synonyms &amp; Fair Competition Axiom</h4>
+          <p>Equate <strong>iteration = repetition = epoch = cycle = tour</strong> in CV. Crucially: comparing models (<code>SVM</code> vs. <code>k-NN</code> vs. <code>J48</code>) requires the <strong>exact same dataset and same k-fold split</strong>.</p>
+          <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-e" data-ref-wk="8" href="Data Mining Week 8 Log.html#part-e">W08 &sect;E &middot; 01:49:57 &amp; 01:51:50</a></div>
+        </article>
+
+        <article class="wfe-cue-card" data-cat="exam">
+          <div class="wfe-cue-head"><span class="wfe-cue-tag">Direct Exam Clue</span><span class="wfe-cue-signal">&ldquo;You don&rsquo;t have to memorize... M&Uuml;DEK/ABET&rdquo;</span></div>
+          <h4>Understand &amp; Write Simply (Why No MCQs Allowed)</h4>
+          <p>External accreditation inspectors review papers, banning MCQs. Don&rsquo;t memorize word-for-word &mdash; write clear conceptual explanations in straightforward English.</p>
+          <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-f" data-ref-wk="8" href="Data Mining Week 8 Log.html#part-f">W08 &sect;F &middot; 02:00:31 &amp; 02:01:22</a></div>
+        </article>
+
+        <article class="wfe-cue-card" data-cat="exam">
+          <div class="wfe-cue-head"><span class="wfe-cue-tag">Direct Exam Clue</span><span class="wfe-cue-signal">&ldquo;Cancelled 10-pt RMSE/MAE question...&rdquo;</span></div>
+          <h4>The Cancelled Midterm 10-Point MAE &amp; RMSE Question</h4>
+          <p>Dr. Bulut dropped the 10-pt RMSE/MAE problem from the Midterm solely because W08 wasn&rsquo;t on the midterm. Under cumulative W01&ndash;W11 Final scope, expect a clean hand-calc regression error question!</p>
+          <div class="wfe-ref-row"><a class="ref-pill is-red" data-ref-part="part-a" data-ref-wk="9" href="Data Mining Week 9 Log.html#part-a">W09 &sect;A &middot; 00:00:35</a></div>
+        </article>
+
+        <article class="wfe-cue-card" data-cat="rule">
+          <div class="wfe-cue-head"><span class="wfe-cue-tag">Key Rule</span><span class="wfe-cue-signal">&ldquo;Most important thing is to check the output&rdquo;</span></div>
+          <h4>Focus on Conceptual Output &amp; Apriori Over Internals</h4>
+          <p>Do not drown in low-level procedural loop code: know how to interpret Support, Confidence &amp; Lift outputs and identify <strong>Apriori</strong> (alongside <strong>Eclat</strong>) for association rule mining.</p>
+          <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-e" data-ref-wk="9" href="Data Mining Week 9 Log.html#part-e">W09 &sect;E &middot; 01:30:54 &amp; 01:35:02</a></div>
+        </article>
+
+        <article class="wfe-cue-card" data-cat="write">
+          <div class="wfe-cue-head"><span class="wfe-cue-tag">Write This Down</span><span class="wfe-cue-signal">&ldquo;Please take notes... please write down&rdquo;</span></div>
+          <h4>Distance-Based Clustering Twins &amp; Customer Profiling</h4>
+          <p>BOTH <strong>K-Means and Hierarchical Clustering</strong> are distance-based techniques (so both fail on crescent shapes where density-based <strong>DBSCAN</strong> excels); note K-Means \(K\) can be even or odd (<code>W09 #part-b</code>).</p>
+          <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-b" data-ref-wk="10" href="Data Mining Week 10 Log.html#part-b">W10 &sect;B &middot; 00:23:12 &amp; 00:27:18</a><a class="ref-pill" data-ref-part="part-b" data-ref-wk="9" href="Data Mining Week 9 Log.html#part-b">W09 &sect;B</a></div>
+        </article>
+
+        <article class="wfe-cue-card" data-cat="interview">
+          <div class="wfe-cue-head"><span class="wfe-cue-tag">Interview Defense</span><span class="wfe-cue-signal">&ldquo;In a job interview... why normalize?&rdquo;</span></div>
+          <h4>Job Interview Warning: Normalization &amp; Dataset Compatibility</h4>
+          <p>Be ready to justify <code>[0, 1]</code> scaling (prevents huge feature scales from dominating distances) &amp; know the Compatibility Axiom (<code>W10 #part-g</code>: Classification data works for Clustering, not vice versa).</p>
+          <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-f" data-ref-wk="10" href="Data Mining Week 10 Log.html#part-f">W10 &sect;F &middot; 01:33:15</a><a class="ref-pill" data-ref-part="part-g" data-ref-wk="10" href="Data Mining Week 10 Log.html#part-g">W10 &sect;G</a></div>
+        </article>
+
+        <article class="wfe-cue-card" data-cat="exam">
+          <div class="wfe-cue-head"><span class="wfe-cue-tag">Direct Exam Clue</span><span class="wfe-cue-signal">&ldquo;Yes, I&rsquo;m going to ask!&rdquo;</span></div>
+          <h4>WEKA Conceptual &amp; Explorer Output Questions Confirmed</h4>
+          <p>Confirmed twice (<code>00:11:53</code> &amp; <code>01:58:55</code>): expect questions on WEKA (<code>Java/Waikato/ARFF</code>), reading Classifier outputs (<code>ZeroR</code>, <code>IBk</code>, <code>J48</code>, <code>NaiveBayes</code>, <code>OneR</code>), filters, <code>SimpleKMeans</code>/<code>EM</code>, and <code>Apriori</code>.</p>
+          <div class="wfe-ref-row"><a class="ref-pill is-red" data-ref-part="part-a" data-ref-wk="11" href="Data Mining Week 11 Log.html#part-a">W11 &sect;A &middot; 00:11:53</a><a class="ref-pill" data-ref-part="part-h" data-ref-wk="11" href="Data Mining Week 11 Log.html#part-h">W11 &sect;H &middot; 01:58:55</a></div>
+        </article>
+
+        <article class="wfe-cue-card" data-cat="exam">
+          <div class="wfe-cue-head"><span class="wfe-cue-tag">Direct Exam Clue</span><span class="wfe-cue-signal">&ldquo;In the exam I can ask benchmark... write it down&rdquo;</span></div>
+          <h4>Benchmarking Term, Sample-Size Law &amp; Feature Selection</h4>
+          <p>Define <strong>Benchmarking Dataset</strong> (<em>k&#305;yaslamal&#305; veri seti</em>), cite the Sample-Size Law (&ldquo;more instances &rarr; more reliable results&rdquo;), and explain Feature Selection (<code>InfoGain</code> keeping <code>J48</code> at <code>75%</code> after removing <code>age</code>).</p>
+          <div class="wfe-ref-row"><a class="ref-pill is-red" data-ref-part="part-d" data-ref-wk="11" href="Data Mining Week 11 Log.html#part-d">W11 &sect;D &middot; 00:48:24 &amp; 00:53:25</a></div>
+        </article>
+
+        <article class="wfe-cue-card" data-cat="write">
+          <div class="wfe-cue-head"><span class="wfe-cue-tag">Write This Down</span><span class="wfe-cue-signal">&ldquo;Temporal data means write it down!&rdquo;</span></div>
+          <h4>Tabular (Static) vs. Temporal (Time-Series) Data</h4>
+          <p>Tabular matrices hold <strong>static</strong> numbers/categories (<code>arff</code>/<code>csv</code>); Temporal datasets log periodic sequences over time (tumor growth, 24-hr <strong>Holter</strong> monitor, <strong>EEG</strong>, <strong>ECG/EKG</strong>).</p>
+          <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-e" data-ref-wk="11" href="Data Mining Week 11 Log.html#part-e">W11 &sect;E &middot; 01:28:22 &amp; 01:30:49</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- HAND-CALCULATION PLAYBOOK -->
+  <section class="wfe-section" id="calculations">
+    <div class="wrap">
+      <div class="wfe-sec-head">
+        <div>
+          <span class="wfe-sec-kicker">STAGE 3 &middot; NO-CALCULATOR EXAM FORMULAS</span>
+          <h2 class="wfe-sec-title">Hand-Calculation Playbook (8 Core Formula Groups)</h2>
+          <p class="wfe-sec-lede">Because calculators are not needed and numbers will be clean, focus on exact setup, signs, denominators, and interpretation traps for these 8 formula groups.</p>
+        </div>
+      </div>
+
+      <div class="wfe-calc-grid">
+        <article class="wfe-calc-card">
+          <h3>1. Min&ndash;Max Normalization <code>[0, 1]</code> &amp; Z-Score</h3>
+          <div class="x-math">\[x' = \frac{x - x_{\min}}{x_{\max} - x_{\min}}, \qquad z = \frac{x - \mu}{\sigma}\]</div>
+          <div class="wfe-calc-trap"><strong>Trap Watch:</strong> Min&ndash;Max compresses all values if one giant outlier enters (e.g. Age = 100); Z-Score uses mean &amp; standard deviation and handles extreme outliers more cleanly.</div>
+          <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-h" data-ref-wk="3" href="Data Mining Week 3 Log.html#part-h">W03 &sect;H</a><a class="ref-pill" data-ref-part="part-f" data-ref-wk="10" href="Data Mining Week 10 Log.html#part-f">W10 &sect;F</a><a class="ref-pill" data-ref-part="part-a" data-ref-wk="11" href="Data Mining Week 11 Log.html#part-a">W11 &sect;A</a></div>
+        </article>
+
+        <article class="wfe-calc-card">
+          <h3>2. Euclidean (Real) &amp; Manhattan (City-Block / Absolute)</h3>
+          <div class="x-math">\[D_2 = \sqrt{\sum_{i=1}^n (x_i - y_i)^2}, \qquad D_1 = \sum_{i=1}^n |x_i - y_i|\]</div>
+          <div class="wfe-calc-trap"><strong>Trap Watch:</strong> Never take a square root on Manhattan (<code>L1</code>), and match Minkowski exponent \(p=1\) (Manhattan), \(p=2\) (Euclidean), \(p \to \infty\) (Chebyshev \(\max |x_i - y_i|\)).</div>
+          <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-a" data-ref-wk="5" href="Data Mining Week 5 Log.html#part-a">W05 &sect;A</a><a class="ref-pill" data-ref-part="part-b" data-ref-wk="5" href="Data Mining Week 5 Log.html#part-b">W05 &sect;B</a><a class="ref-pill" data-ref-part="part-c" data-ref-wk="5" href="Data Mining Week 5 Log.html#part-c">W05 &sect;C</a></div>
+        </article>
+
+        <article class="wfe-calc-card">
+          <h3>3. k-NN Voting &amp; Linear Regression Point Prediction</h3>
+          <div class="x-math">\[\hat{y}_{\text{kNN-Reg}} = \frac{1}{k}\sum_{i \in N_k(Q)} y_i, \qquad \hat{y}_{\text{OLS}} = \beta_0 + \beta_1 x\]</div>
+          <div class="wfe-calc-trap"><strong>Exam Assurance:</strong> On k-NN table questions, skip ID columns, rank the \(k\) smallest pre-calculated distances, and vote with <strong>odd</strong> \(k\) (classification) or average (regression). For regression lines (e.g. \(10 + 2.5(8) = 30\)), ignore \(\varepsilon\).</div>
+          <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-h" data-ref-wk="5" href="Data Mining Week 5 Log.html#part-h">W05 &sect;H Point Q</a><a class="ref-pill" data-ref-part="part-a" data-ref-wk="6" href="Data Mining Week 6 Log.html#part-a">W06 &sect;A Exam Scope</a></div>
+        </article>
+
+        <article class="wfe-calc-card">
+          <h3>4. Shannon Entropy &amp; Information Gain</h3>
+          <div class="x-math">\[H(S) = -\sum_{i=1}^c p_i \log_2(p_i), \qquad IG(S,A) = H(S) - \sum_{v \in A} \frac{|S_v|}{|S|} H(S_v)\]</div>
+          <div class="wfe-calc-trap"><strong>Benchmarks:</strong> Pure node \(\Rightarrow H=0\); 50/50 split \(\Rightarrow H=1\); <code>6/8, 2/8</code> (<code>Slide 65</code>) \(\approx 0.811\) bits (<code>Play Tennis</code> root <code>9/14, 5/14</code> = <code>0.940</code> bits). Note \(IG\) subtracts weighted child entropy &mdash; it is <strong>NOT</strong> \(1/H\).</div>
+          <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-d" data-ref-wk="6" href="Data Mining Week 6 Log.html#part-d">W06 &sect;D S65 Q1</a><a class="ref-pill" data-ref-part="part-e" data-ref-wk="6" href="Data Mining Week 6 Log.html#part-e">W06 &sect;E IG</a></div>
+        </article>
+
+        <article class="wfe-calc-card">
+          <h3>5. Confusion Matrix, One-vs-Rest &amp; F1 Harmonic Proof</h3>
+          <div class="x-math">\[\text{Acc} = \frac{TP+TN}{N}, \quad P = \frac{TP}{TP+FP}, \quad R = \frac{TP}{TP+FN}, \quad F_1 = \frac{2 P R}{P + R}\]</div>
+          <div class="wfe-calc-trap"><strong>Course Convention:</strong> <strong>Rows = Actual, Columns = Predicted</strong>. For <code>3&times;3</code> class \(C\): \(TP = \text{cell}(C,C)\), \(FN = \text{row sum} - TP\), \(FP = \text{col sum} - TP\), \(TN = \text{all other cells}\). Specificity \(= \frac{TN}{TN+FP}\).</div>
+          <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-e" data-ref-wk="7" href="Data Mining Week 7 Log.html#part-e">W07 &sect;E COVID 2&times;2</a><a class="ref-pill is-red" data-ref-part="part-f" data-ref-wk="7" href="Data Mining Week 7 Log.html#part-f">W07 &sect;F Animal 3&times;3</a><a class="ref-pill" data-ref-part="part-g" data-ref-wk="7" href="Data Mining Week 7 Log.html#part-g">W07 &sect;G F1</a></div>
+        </article>
+
+        <article class="wfe-calc-card">
+          <h3>6. Regression Error Metrics: MAE, MSE, RMSE &amp; MAPE</h3>
+          <div class="x-math">\[\text{MAE} = \frac{1}{n}\sum |y_i - \hat{y}_i|, \quad \text{RMSE} = \sqrt{\frac{1}{n}\sum (y_i - \hat{y}_i)^2}, \quad \text{MAPE} = \frac{100\%}{n}\sum \left|\frac{y_i - \hat{y}_i}{y_i}\right|\]</div>
+          <div class="wfe-calc-trap"><strong>Denominator Check:</strong> MAPE divides by actual \(y_i\) (undefined if \(y_i=0\)). Squared errors make RMSE spike steeply under outliers while MAE resists outliers linearly.</div>
+          <div class="wfe-ref-row"><a class="ref-pill is-red" data-ref-part="part-c" data-ref-wk="8" href="Data Mining Week 8 Log.html#part-c">W08 &sect;C Worked Errors</a><a class="ref-pill" data-ref-part="part-a" data-ref-wk="9" href="Data Mining Week 9 Log.html#part-a">W09 &sect;A 10-pt Note</a></div>
+        </article>
+
+        <article class="wfe-calc-card">
+          <h3>7. K-Means Coordinate-Wise Centroid Update</h3>
+          <div class="x-math">\[\mu_k = \left(\frac{1}{|C_k|}\sum_{p \in C_k} x_p,\; \frac{1}{|C_k|}\sum_{p \in C_k} y_p\right)\]</div>
+          <div class="wfe-calc-trap"><strong>Live Poll #2 Check (<code>W10</code>):</strong> Cluster points \((2,8),(4,2),(9,5)\) &rarr; \(\bar{x} = \frac{2+4+9}{3}=5\), \(\bar{y} = \frac{8+2+5}{3}=5 \Rightarrow (5,5)\). Remember a centroid is a virtual average point; a medoid is a real sample.</div>
+          <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-b" data-ref-wk="9" href="Data Mining Week 9 Log.html#part-b">W09 &sect;B Iterations</a><a class="ref-pill" data-ref-part="part-b" data-ref-wk="10" href="Data Mining Week 10 Log.html#part-b">W10 &sect;B Poll (5,5)</a></div>
+        </article>
+
+        <article class="wfe-calc-card">
+          <h3>8. Association Rules: Support, Confidence &amp; Lift</h3>
+          <div class="x-math">\[\text{Support}(X \to Y) = \frac{\text{count}(X \cap Y)}{N}, \quad \text{Conf}(X \to Y) = \frac{\text{count}(X \cap Y)}{\text{count}(X)}, \quad \text{Lift} = \frac{\text{Conf}(X \to Y)}{P(Y)}\]</div>
+          <div class="wfe-calc-trap"><strong>Live <code>Milk &rarr; Bread</code> Check (<code>W10</code>):</strong> Out of <code>10</code> baskets, <code>5</code> have Milk and <code>4</code> have both: \(\text{Supp} = \frac{4}{10} = 40\%\), \(\text{Conf} = \frac{4}{5} = 80\%\). Confidence denominator is ALWAYS the antecedent \(\text{count}(X)\) &mdash; and association is directional!</div>
+          <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-e" data-ref-wk="9" href="Data Mining Week 9 Log.html#part-e">W09 &sect;E Lift Formula</a><a class="ref-pill" data-ref-part="part-c" data-ref-wk="10" href="Data Mining Week 10 Log.html#part-c">W10 &sect;C Milk &rarr; Bread</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WEKA WORKBENCH EXAM CHEAT-SHEET -->
+  <section class="wfe-section" id="weka-lab">
+    <div class="wrap">
+      <div class="wfe-sec-head">
+        <div>
+          <span class="wfe-sec-kicker">STAGE 4 &middot; HANDS-ON TOOLING &amp; WEKA QUESTIONS CONFIRMED</span>
+          <h2 class="wfe-sec-title">WEKA Workbench Exam Guide &amp; Ecosystem Traps</h2>
+          <p class="wfe-sec-lede">Across Weeks 9&ndash;11, Dr. Bulut confirmed twice that WEKA concepts, tabs, algorithm aliases, and outputs can be asked on the Final Exam alongside ecosystem tool awareness.</p>
+        </div>
+      </div>
+
+      <p class="wfe-scroll-hint">Swipe horizontally to inspect all WEKA columns &rarr;</p>
+      <div class="x tw"><table>
+        <thead>
+          <tr><th>Area / Explorer Tab</th><th>Exact WEKA Path or Facts</th><th>Live Classroom Benchmark &amp; Key Axiom</th><th>Verified Ref</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>WEKA Platform Identity</strong></td>
+            <td>University of <strong>Waikato</strong> (NZ, 1993) &middot; Written in <strong>Java</strong> &middot; GNU GPL &middot; Native <strong><code>.arff</code></strong> (<code>@relation</code>, <code>@attribute</code>, <code>@data</code>)</td>
+            <td>Poll 10 Answer B (<code>W11</code>); zero-code GUI workbench housing 6 tabs inside <strong>Explorer</strong>; also reads <code>.csv</code>, JSON, XML, DB.</td>
+            <td><a class="ref-pill" data-ref-part="part-f" data-ref-wk="9" href="Data Mining Week 9 Log.html#part-f">W09 &sect;F</a> <a class="ref-pill" data-ref-part="part-h" data-ref-wk="11" href="Data Mining Week 11 Log.html#part-h">W11 &sect;H</a></td>
+          </tr>
+          <tr>
+            <td><strong>Preprocess Tab</strong></td>
+            <td><code>Edit...</code> &middot; <code>unsupervised &rarr; attribute &rarr; ReplaceMissingValues</code> / <code>Normalize [0, 1]</code> / <code>Remove</code></td>
+            <td>Imputed deleted cells on <code>weather.nominal.arff</code> &amp; <code>iris.arff</code>; scaling <code>[0,1]</code> equalized unequal Iris lengths; removing <code>class</code> enables clustering.</td>
+            <td><a class="ref-pill" data-ref-part="part-d" data-ref-wk="10" href="Data Mining Week 10 Log.html#part-d">W10 &sect;D</a> <a class="ref-pill" data-ref-part="part-a" data-ref-wk="11" href="Data Mining Week 11 Log.html#part-a">W11 &sect;A</a></td>
+          </tr>
+          <tr>
+            <td><strong>Classify Tab &amp; Aliases</strong></td>
+            <td><code>rules &rarr; ZeroR</code> (majority floor) &middot; <code>rules &rarr; OneR</code> &middot; <code>lazy &rarr; IBk</code> (k-NN) &middot; <code>bayes &rarr; NaiveBayes</code> &middot; <code>trees &rarr; J48</code> (C4.5) &middot; <code>meta &rarr; AdaBoost</code></td>
+            <td>Iris 10-fold CV: <code>ZeroR</code> 33%, <code>OneR</code> 92%, <code>NaiveBayes</code> 94%, <code>IBk</code> 95%, <code>J48</code> 96% (<code>144/150</code>, 5 leaves via <code>Visualize tree</code>: ellipses = tests, rectangles = leaves). No single classifier wins everywhere!</td>
+            <td><a class="ref-pill" data-ref-part="part-c" data-ref-wk="10" href="Data Mining Week 10 Log.html#part-c">W10 &sect;C</a> <a class="ref-pill" data-ref-part="part-e" data-ref-wk="10" href="Data Mining Week 10 Log.html#part-e">W10 &sect;E</a> <a class="ref-pill" data-ref-part="part-a" data-ref-wk="11" href="Data Mining Week 11 Log.html#part-a">W11 &sect;A</a></td>
+          </tr>
+          <tr>
+            <td><strong>Cluster Tab &amp; Compatibility</strong></td>
+            <td><code>SimpleKMeans</code> (user-set \(K\)) &middot; <code>EM</code> (auto-clusters) &middot; <code>HierarchicalClusterer</code> (dendrogram tree)</td>
+            <td><strong>Dataset Compatibility Axiom:</strong> Any classification dataset can be clustered (ignore/remove label), not vice versa. Unlabelled Iris: <code>SimpleKMeans</code> (<code>K=2</code> &rarr; 100/50, <code>K=3</code> &rarr; 61/50/39); <code>EM</code> auto-picked <strong>5 clusters</strong>.</td>
+            <td><a class="ref-pill" data-ref-part="part-g" data-ref-wk="10" href="Data Mining Week 10 Log.html#part-g">W10 &sect;G</a> <a class="ref-pill" data-ref-part="part-b" data-ref-wk="11" href="Data Mining Week 11 Log.html#part-b">W11 &sect;B</a></td>
+          </tr>
+          <tr>
+            <td><strong>Associate &amp; Select Attributes</strong></td>
+            <td><code>Associate &rarr; Apriori</code> (<code>numRules = 15</code>) &middot; <code>Select attributes &rarr; InfoGainAttributeEval</code> / <code>CfsSubsetEval</code> / <code>PCA</code></td>
+            <td><code>breast-cancer.arff</code> (<code>286</code> rows, 10 attrs): <code>Apriori</code> found <code>145/148</code> multi-antecedent rules; <code>InfoGain</code> ranked <code>deg-malig</code> #1 and demoted <code>age</code> &mdash; removing <code>age</code> kept <code>J48</code> unchanged at <strong>75%</strong>!</td>
+            <td><a class="ref-pill" data-ref-part="part-c" data-ref-wk="11" href="Data Mining Week 11 Log.html#part-c">W11 &sect;C</a> <a class="ref-pill" data-ref-part="part-d" data-ref-wk="11" href="Data Mining Week 11 Log.html#part-d">W11 &sect;D</a></td>
+          </tr>
+          <tr>
+            <td><strong>Visualize &amp; AI Tool Ecosystem</strong></td>
+            <td><code>Visualize</code> <code>10&times;10</code> 2D matrix &middot; TensorFlow, Keras, PyTorch, scikit-learn, <strong>OpenCV</strong> (C++ UAVs), <strong>Amazon Rekognition (<code>K</code>)</strong>, YOLO, Spark, <strong>Mahout</strong> (<em>fil s&uuml;r&uuml;c&uuml;s&uuml;</em>)</td>
+            <td>Poll 11 Trap: <strong>Bootstrap</strong> (front-end CSS framework) is NOT an AI/ML/DM library! And <strong>NLP</strong> in the AI/ML/DL Venn diagram stands for <em>Natural Language Processing</em>.</td>
+            <td><a class="ref-pill" data-ref-part="part-f" data-ref-wk="11" href="Data Mining Week 11 Log.html#part-f">W11 &sect;F</a> <a class="ref-pill" data-ref-part="part-h" data-ref-wk="11" href="Data Mining Week 11 Log.html#part-h">W11 &sect;H Poll 11</a></td>
+          </tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- EXPLICIT EXCLUSIONS VS CONCEPTUAL BOUNDARIES -->
+  <section class="wfe-section" id="excluded">
+    <div class="wrap">
+      <div class="wfe-sec-head">
+        <div>
+          <span class="wfe-sec-kicker">STAGE 5 &middot; OFFICIAL EXAM BOUNDARIES</span>
+          <h2 class="wfe-sec-title">What NOT to Cram: Excluded vs. Conceptual-Only</h2>
+          <p class="wfe-sec-lede">Do not waste precious study hours memorizing deep derivations or topics Dr. Bulut explicitly removed or designated as concept-only.</p>
+        </div>
+      </div>
+
+      <div class="wfe-split">
+        <div class="wfe-split-box is-excluded">
+          <h3>Explicitly EXCLUDED from the Final Exam</h3>
+          <ul class="wfe-bound-list">
+            <li>
+              <span><strong>Artificial Neural Networks, Perceptrons, MLPs, Activation Functions &amp; Deep Learning / CNN:</strong> Explicitly excluded in Week 11 (<code>01:54:10</code>, <code>01:59:41</code>, <code>02:09:29</code>) because time ran out after WEKA labs.</span>
+              <div class="wfe-ref-row"><a class="ref-pill is-red" data-ref-part="part-g" data-ref-wk="11" href="Data Mining Week 11 Log.html#part-g">W11 &sect;G &middot; 01:54:10</a><a class="ref-pill is-red" data-ref-part="part-h" data-ref-wk="11" href="Data Mining Week 11 Log.html#part-h">W11 &sect;H &middot; 01:59:41</a></div>
+            </li>
+            <li>
+              <span><strong>Interpolation &amp; Extrapolation + Error Term \(\varepsilon\):</strong> Explicitly skipped in Week 6 as overly technical (<code>00:18:40 &amp; 00:20:56</code>) along with matrix least-squares OLS derivations.</span>
+              <div class="wfe-ref-row"><a class="ref-pill is-red" data-ref-part="part-a" data-ref-wk="6" href="Data Mining Week 6 Log.html#part-a">W06 &sect;A &middot; 00:18:40</a></div>
+            </li>
+            <li>
+              <span><strong>Gini Index Hand Derivations:</strong> Told students they are not responsible for calculating Gini by hand (<code>01:24:40</code>); Information Gain carries main tree emphasis.</span>
+              <div class="wfe-ref-row"><a class="ref-pill is-red" data-ref-part="part-f" data-ref-wk="6" href="Data Mining Week 6 Log.html#part-f">W06 &sect;F &middot; 01:24:40</a></div>
+            </li>
+            <li>
+              <span><strong>Macro vs. Micro Averaging Formula Details:</strong> Noted in Week 8 recap (<code>00:15:39</code>: &ldquo;But I won&rsquo;t ask in the exam&rdquo;) right before reviewing ZeroR baseline &amp; MCC.</span>
+              <div class="wfe-ref-row"><a class="ref-pill is-red" data-ref-part="part-a" data-ref-wk="8" href="Data Mining Week 8 Log.html#part-a">W08 &sect;A &middot; 00:15:39</a></div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="wfe-split-box is-conceptual">
+          <h3>Conceptual Only (No Heavy Formula Memorization)</h3>
+          <ul class="wfe-bound-list">
+            <li>
+              <span><strong>Mahalanobis Distance Covariance Matrix:</strong> Understand its conceptual role (measuring stretched elliptical data clusters with correlations) without memorizing \(\Sigma^{-1}\).</span>
+              <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-a" data-ref-wk="6" href="Data Mining Week 6 Log.html#part-a">W06 &sect;A &middot; 00:02:20</a></div>
+            </li>
+            <li>
+              <span><strong>Na&iuml;ve Bayes &amp; SVM Internals:</strong> Understand probabilistic conditional independence (Na&iuml;ve Bayes) and margin maximization between support vectors (SVM), without heavy Bayesian/Lagrangian proofs.</span>
+              <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-a" data-ref-wk="7" href="Data Mining Week 7 Log.html#part-a">W07 &sect;A &middot; UBIS 00:15:20 &amp; 00:19:33</a></div>
+            </li>
+            <li>
+              <span><strong>MCC Equation &amp; Verbatim Definitions:</strong> Know MCC range <code>[-1, +1]</code> and imbalanced use-cases (<code>W08 &sect;A 00:23:08</code>, skipped formula); write all concept definitions in your own clear words rather than memorizing verbatim.</span>
+              <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-a" data-ref-wk="8" href="Data Mining Week 8 Log.html#part-a">W08 &sect;A &middot; 00:23:08</a><a class="ref-pill" data-ref-part="part-f" data-ref-wk="8" href="Data Mining Week 8 Log.html#part-f">W08 &sect;F &middot; 02:00:31</a></div>
+            </li>
+            <li>
+              <span><strong>Apriori Algorithmic Loop Details:</strong> Interpret Support, Confidence, Lift, directionality, and domain shelf/clinical insights (<code>W09 &sect;E 01:30:54</code>) rather than hand-coding candidate-pruning hash trees.</span>
+              <div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-e" data-ref-wk="9" href="Data Mining Week 9 Log.html#part-e">W09 &sect;E &middot; 01:30:54</a></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE FINAL EXAM READINESS CHECKLIST -->
+  <section class="wfe-section" id="master-checklist">
+    <div class="wrap">
+      <div class="wfe-sec-head">
+        <div>
+          <span class="wfe-sec-kicker">STAGE 6 &middot; DR. BULUT&rsquo;S SLIDE 37&ndash;38 AUDIT + LAB READINESS</span>
+          <h2 class="wfe-sec-title">Interactive Final Exam Mastery Checklist (14 Checkpoints)</h2>
+          <p class="wfe-sec-lede">Aligned directly with Slide 37&ndash;38&rsquo;s verified semester topic list plus every confirmed calculation and WEKA objective. Progress saves automatically in your browser.</p>
+        </div>
+      </div>
+
+      <div class="wfe-check-bar-wrap">
+        <strong id="wfe-check-status" style="font-family:var(--f-mono);font-size:0.82rem;color:var(--ink)">0 / 14 checkpoints mastered (0%)</strong>
+        <div aria-hidden="true" class="wfe-progress-track"><div class="wfe-progress-fill" id="wfe-progress-fill"></div></div>
+        <button class="wfe-fbtn" id="wfe-reset-checks" type="button">Reset Checklist</button>
+      </div>
+
+      <div class="wfe-check-grid" id="wfe-check-grid">
+        <label class="wfe-check-item"><input data-chk="01" type="checkbox"/><div class="wfe-check-body"><strong>01. DIKW, KDD, CDSS &amp; Data Matrix Anatomy</strong><span>Distinguish Data/Info/Knowledge/Wisdom, 5 KDD steps, CDSS, instances vs. features, labeled vs. unlabeled cost.</span><div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-d" data-ref-wk="2" href="Data Mining Week 2 Log.html#part-d">W02 &sect;D</a><a class="ref-pill" data-ref-part="part-b" data-ref-wk="3" href="Data Mining Week 3 Log.html#part-b">W03 &sect;B</a></div></div></label>
+        <label class="wfe-check-item"><input data-chk="02" type="checkbox"/><div class="wfe-check-body"><strong>02. Data Preparation: Quality, GIGO, Occam &amp; Formats</strong><span>Missing values, noise, outliers, dense vs. sparse, Accuracy Paradox, CSV vs. ARFF, Tabular (Static) vs. Temporal (Holter/EEG).</span><div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-f" data-ref-wk="3" href="Data Mining Week 3 Log.html#part-f">W03 &sect;F</a><a class="ref-pill" data-ref-part="part-e" data-ref-wk="11" href="Data Mining Week 11 Log.html#part-e">W11 &sect;E</a></div></div></label>
+        <label class="wfe-check-item"><input data-chk="03" type="checkbox"/><div class="wfe-check-body"><strong>03. Normalization &amp; Benchmarking Datasets</strong><span>Compute Min&ndash;Max <code>[0,1]</code> vs. Z-Score; explain why to normalize (interview staple!) &amp; define Benchmarking (UCI/Kaggle).</span><div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-h" data-ref-wk="3" href="Data Mining Week 3 Log.html#part-h">W03 &sect;H</a><a class="ref-pill" data-ref-part="part-d" data-ref-wk="11" href="Data Mining Week 11 Log.html#part-d">W11 &sect;D</a></div></div></label>
+        <label class="wfe-check-item"><input data-chk="04" type="checkbox"/><div class="wfe-check-body"><strong>04. Classification Taxonomy &amp; Baseline Learners</strong><span>Supervised vs. Unsupervised, Lazy vs. Eager, White-Box vs. Black-Box, Decision Boundaries, ZeroR floor &amp; OneR.</span><div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-c" data-ref-wk="4" href="Data Mining Week 4 Log.html#part-c">W04 &sect;C</a><a class="ref-pill" data-ref-part="part-e" data-ref-wk="4" href="Data Mining Week 4 Log.html#part-e">W04 &sect;E</a></div></div></label>
+        <label class="wfe-check-item"><input data-chk="05" type="checkbox"/><div class="wfe-check-body"><strong>05. Distances, k-NN Point Q &amp; Odd-k Rule</strong><span>Euclidean (Real) vs. Manhattan (City-Block / Absolute), Minkowski/Chebyshev concepts, 1-NN Voronoi, why \(k\) must be odd.</span><div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-b" data-ref-wk="5" href="Data Mining Week 5 Log.html#part-b">W05 &sect;B</a><a class="ref-pill" data-ref-part="part-a" data-ref-wk="6" href="Data Mining Week 6 Log.html#part-a">W06 &sect;A</a></div></div></label>
+        <label class="wfe-check-item"><input data-chk="06" type="checkbox"/><div class="wfe-check-body"><strong>06. Decision Trees, Entropy, IG &amp; Overfitting/Pruning</strong><span>Supervised+Eager+White-Box triad, Shannon Entropy (<code>6/8, 2/8</code>), IG subtraction (<code>!= 1/H</code>), CART, 100% overfit trap &amp; Pruning.</span><div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-e" data-ref-wk="6" href="Data Mining Week 6 Log.html#part-e">W06 &sect;E</a><a class="ref-pill" data-ref-part="part-g" data-ref-wk="6" href="Data Mining Week 6 Log.html#part-g">W06 &sect;G</a></div></div></label>
+        <label class="wfe-check-item"><input data-chk="07" type="checkbox"/><div class="wfe-check-body"><strong>07. <code>2&times;2</code> &amp; <code>3&times;3</code> Confusion Matrices + F1 Harmonic Proof</strong><span>Rows=Actual/Cols=Predicted, asymmetric FN cost, OvR on 15-animal <code>3&times;3</code> past final problem, F1 harmonic mean proof.</span><div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-f" data-ref-wk="7" href="Data Mining Week 7 Log.html#part-f">W07 &sect;F</a><a class="ref-pill" data-ref-part="part-g" data-ref-wk="7" href="Data Mining Week 7 Log.html#part-g">W07 &sect;G</a></div></div></label>
+        <label class="wfe-check-item"><input data-chk="08" type="checkbox"/><div class="wfe-check-body"><strong>08. Model Evaluation, MCC, ROC &amp; Cross-Validation</strong><span>MCC <code>[-1, +1]</code> on imbalanced sets, ROC-AUC intuition, Generalisation, 70/15/15 splits, 10-Fold CV &amp; Fair Competition Axiom.</span><div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-a" data-ref-wk="8" href="Data Mining Week 8 Log.html#part-a">W08 &sect;A</a><a class="ref-pill" data-ref-part="part-e" data-ref-wk="8" href="Data Mining Week 8 Log.html#part-e">W08 &sect;E</a></div></div></label>
+        <label class="wfe-check-item"><input data-chk="09" type="checkbox"/><div class="wfe-check-body"><strong>09. Regression: Point Predictions &amp; MAE / MSE / RMSE / MAPE</strong><span>Evaluate \(\hat{y} = \beta_0 + \beta_1 x\) &amp; k-NN Regression mean; compute hand MAE/MSE/RMSE/MAPE &amp; explain outlier squaring effect.</span><div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-c" data-ref-wk="8" href="Data Mining Week 8 Log.html#part-c">W08 &sect;C</a><a class="ref-pill" data-ref-part="part-a" data-ref-wk="9" href="Data Mining Week 9 Log.html#part-a">W09 &sect;A</a></div></div></label>
+        <label class="wfe-check-item"><input data-chk="10" type="checkbox"/><div class="wfe-check-body"><strong>10. Clustering: K-Means, Hierarchical, DBSCAN &amp; EM</strong><span>Hard vs. Soft, Centroid updates (<code>(5,5)</code>), Distance twins (K-Means/Hier) vs. Density crescents (DBSCAN/OPTICS), \(K\) unconstrained.</span><div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-c" data-ref-wk="9" href="Data Mining Week 9 Log.html#part-c">W09 &sect;C</a><a class="ref-pill" data-ref-part="part-b" data-ref-wk="10" href="Data Mining Week 10 Log.html#part-b">W10 &sect;B</a></div></div></label>
+        <label class="wfe-check-item"><input data-chk="11" type="checkbox"/><div class="wfe-check-body"><strong>11. Association Rules: Support, Confidence, Lift &amp; Apriori</strong><span>Compute <code>Milk &rarr; Bread</code> &amp; check directionality; interpret Apriori multi-antecedent rules (<code>breast-cancer.arff</code> &amp; retail shelves).</span><div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-c" data-ref-wk="10" href="Data Mining Week 10 Log.html#part-c">W10 &sect;C</a><a class="ref-pill" data-ref-part="part-c" data-ref-wk="11" href="Data Mining Week 11 Log.html#part-c">W11 &sect;C</a></div></div></label>
+        <label class="wfe-check-item"><input data-chk="12" type="checkbox"/><div class="wfe-check-body"><strong>12. Feature Selection &amp; Sample-Size Law</strong><span>Contrast <code>InfoGainAttributeEval</code> (<code>deg-malig</code> #1) vs. irrelevant noise (<code>age</code> removed &rarr; J48 stays 75%), Sample-Size Reliability Law.</span><div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-d" data-ref-wk="11" href="Data Mining Week 11 Log.html#part-d">W11 &sect;D</a></div></div></label>
+        <label class="wfe-check-item"><input data-chk="13" type="checkbox"/><div class="wfe-check-body"><strong>13. WEKA Workbench &amp; AI/ML Library Ecosystem</strong><span>Waikato/Java/ARFF, all 6 Explorer tabs, <code>ZeroR/IBk/J48/OneR/SimpleKMeans/EM</code>, Dataset Compatibility Axiom, Bootstrap trap.</span><div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-a" data-ref-wk="11" href="Data Mining Week 11 Log.html#part-a">W11 &sect;A</a><a class="ref-pill" data-ref-part="part-g" data-ref-wk="10" href="Data Mining Week 10 Log.html#part-g">W10 &sect;G</a></div></div></label>
+        <label class="wfe-check-item"><input data-chk="14" type="checkbox"/><div class="wfe-check-body"><strong>14. Exam Logistics Verified (No Calculator &middot; Plain English)</strong><span>Verify ANN/MLP/DL exclusion (<code>W11 &sect;G</code>), no MCQs (<code>W08 &sect;F</code>), hand arithmetic speed, and sample UBIS warm-up review.</span><div class="wfe-ref-row"><a class="ref-pill" data-ref-part="part-h" data-ref-wk="11" href="Data Mining Week 11 Log.html#part-h">W11 &sect;H</a></div></div></label>
+      </div>
+    </div>
+  </section>
+</main>
+
+<site-nav></site-nav>
+
+<footer class="deck-foot wrap">
+  <p class="foot-credit">created by an IAU student</p>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+<script>
+(function () {
+  'use strict';
+
+  // 1. Adapt clickable lecture links if opened via week-fe.html short naming
+  var path = decodeURIComponent(window.location.pathname || '').toLowerCase();
+  if (/week-fe\.html$/.test(path)) {
+    document.querySelectorAll('a.ref-pill[data-ref-wk]').forEach(function (a) {
+      var wk = parseInt(a.getAttribute('data-ref-wk'), 10);
+      var part = a.getAttribute('data-ref-part');
+      if (!isNaN(wk) && part) {
+        var prefix = wk < 10 ? 'week-0' + wk : 'week-' + wk;
+        a.setAttribute('href', prefix + '.html#' + part);
+      }
+    });
+  }
+
+  // 2. Additive filter + search inside "Write This Down" Vault (all visible by default)
+  var filterBtns = document.querySelectorAll('#vault-filters .wfe-fbtn');
+  var vaultSearch = document.getElementById('vault-search');
+  var vaultCards = document.querySelectorAll('#vault-grid .wfe-cue-card');
+  var vaultCount = document.getElementById('vault-count');
+  var activeCat = 'all';
+
+  function updateVault() {
+    var q = vaultSearch ? vaultSearch.value.trim().toLowerCase() : '';
+    var shown = 0;
+    vaultCards.forEach(function (card) {
+      var catMatch = (activeCat === 'all' || card.getAttribute('data-cat') === activeCat);
+      var textMatch = (!q || card.textContent.toLowerCase().indexOf(q) !== -1);
+      if (catMatch && textMatch) {
+        card.style.display = 'flex';
+        shown++;
+      } else {
+        card.style.display = 'none';
+      }
+    });
+    if (vaultCount) {
+      vaultCount.textContent = 'Showing ' + shown + ' of ' + vaultCards.length + ' verified classroom cues';
+    }
+  }
+
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      filterBtns.forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      activeCat = btn.getAttribute('data-filter') || 'all';
+      updateVault();
+    });
+  });
+
+  if (vaultSearch) {
+    vaultSearch.addEventListener('input', updateVault);
+  }
+
+  // 3. Persistent Interactive Mastery Checklist
+  var STORE_KEY = 'sen431_wfe_checklist_v1';
+  var boxes = document.querySelectorAll('#wfe-check-grid input[type="checkbox"]');
+  var statusLbl = document.getElementById('wfe-check-status');
+  var topChip = document.getElementById('wfe-top-readiness');
+  var fillBar = document.getElementById('wfe-progress-fill');
+  var resetBtn = document.getElementById('wfe-reset-checks');
+
+  function loadState() {
+    try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; }
+    catch (e) { return {}; }
+  }
+  function saveState(st) {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(st)); } catch (e) {}
+  }
+
+  function syncChecklistUI(state) {
+    var done = 0;
+    boxes.forEach(function (cb) {
+      var id = cb.getAttribute('data-chk');
+      cb.checked = !!state[id];
+      var parent = cb.closest('.wfe-check-item');
+      if (parent) parent.classList.toggle('done', cb.checked);
+      if (cb.checked) done++;
+    });
+    var total = boxes.length || 14;
+    var pct = Math.round((done / total) * 100);
+    if (statusLbl) statusLbl.textContent = done + ' / ' + total + ' checkpoints mastered (' + pct + '%)';
+    if (topChip) topChip.textContent = 'READY: ' + done + ' / ' + total;
+    if (fillBar) fillBar.style.width = pct + '%';
+  }
+
+  var state = loadState();
+  syncChecklistUI(state);
+
+  boxes.forEach(function (cb) {
+    cb.addEventListener('change', function () {
+      var id = cb.getAttribute('data-chk');
+      state[id] = cb.checked;
+      saveState(state);
+      syncChecklistUI(state);
+    });
+  });
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function () {
+      state = {};
+      saveState(state);
+      syncChecklistUI(state);
+    });
+  }
+
+  // 4. Reddish Scroll-Tracking Scrubber (Replicates Lecture Deck Playhead Across 7 Stages)
+  var deckEl = document.querySelector('header.deck.wfe-deck');
+  var wfeTape = document.getElementById('wfe-tape');
+  var wfePlay = document.getElementById('wfe-play');
+  var stageLbl = document.getElementById('wfe-stage');
+  var pctLbl = document.getElementById('wfe-pct');
+  var segs = wfeTape ? [].slice.call(wfeTape.querySelectorAll('.seg')) : [];
+  var stages = [].slice.call(document.querySelectorAll('main > section.wfe-section'));
+
+  if (deckEl && wfeTape && segs.length > 0 && stages.length === segs.length) {
+    var rafBusy = false;
+    var segMetrics = [];
+    var deckBottomLine = 84;
+    var lastStageIdx = -1;
+    var lastPct = -1;
+    var lastStarted = null;
+
+    function measureTape() {
+      segMetrics = segs.map(function (s) {
+        return { left: s.offsetLeft, width: s.offsetWidth };
+      });
+      deckBottomLine = deckEl.getBoundingClientRect().bottom + 28;
+    }
+
+    function updateWfeScrubber() {
+      rafBusy = false;
+      if (!segMetrics.length || !segMetrics[0].width) {
+        measureTape();
+      }
+      var line = deckBottomLine;
+      var activeIdx = 0;
+      var frac = 0;
+
+      for (var i = 0; i < stages.length; i++) {
+        var r = stages[i].getBoundingClientRect();
+        if (r.top <= line) {
+          activeIdx = i;
+          frac = Math.max(0, Math.min(1, (line - r.top) / Math.max(1, r.height)));
+        } else {
+          break;
+        }
+      }
+
+      var maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      var scrollPct = Math.round(Math.max(0, Math.min(1, window.scrollY / maxScroll)) * 100);
+      var anyStarted = window.scrollY > 20 || stages[0].getBoundingClientRect().top <= line;
+
+      if (activeIdx !== lastStageIdx) {
+        if (stageLbl) stageLbl.textContent = 'STAGE 0' + (activeIdx + 1);
+      }
+      if (scrollPct !== lastPct) {
+        if (pctLbl) pctLbl.textContent = scrollPct + '%';
+        lastPct = scrollPct;
+      }
+      if (activeIdx !== lastStageIdx || anyStarted !== lastStarted) {
+        segs.forEach(function (s, idx) {
+          s.classList.toggle('on', anyStarted && idx === activeIdx);
+        });
+        lastStageIdx = activeIdx;
+        lastStarted = anyStarted;
+      }
+
+      var m = segMetrics[activeIdx];
+      if (wfePlay && m) {
+        var posFrac = anyStarted ? frac : 0;
+        var x = m.left + posFrac * m.width;
+        wfePlay.style.transform = 'translate3d(' + x.toFixed(1) + 'px, 0, 0) rotate(45deg)';
+      }
+    }
+
+    function reqWfeScrubber() {
+      if (!rafBusy) {
+        rafBusy = true;
+        requestAnimationFrame(updateWfeScrubber);
+      }
+    }
+
+    function handleResize() {
+      measureTape();
+      reqWfeScrubber();
+    }
+
+    if (typeof ResizeObserver === 'function') {
+      var ro = new ResizeObserver(handleResize);
+      ro.observe(wfeTape);
+    }
+
+    window.addEventListener('scroll', reqWfeScrubber, { passive: true });
+    window.addEventListener('resize', handleResize, { passive: true });
+    window.addEventListener('load', handleResize);
+    measureTape();
+    updateWfeScrubber();
+  }
+})();
+
+document.addEventListener("DOMContentLoaded", function () {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "\\[", right: "\\]", display: true },
+        { left: "\\(", right: "\\)", display: false }
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+</body>
+</html>
