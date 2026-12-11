@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/png" href="Golden Diamond Icon.png">
+<link rel="shortcut icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="Golden Diamond Icon.png">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>Data Mining Week 10 Log</title>
+<!-- Typography & Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&amp;family=JetBrains+Mono:wght@400;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Spline+Sans:wght@300..700&amp;family=Spline+Sans+Mono:wght@400..600&amp;display=swap" rel="stylesheet"/>
+<!-- KaTeX Mathematics Rendering Engine -->
+<link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" rel="stylesheet"/>
+<script crossorigin="anonymous" defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script crossorigin="anonymous" defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<!-- Unified Application Stylesheet -->
+<link href="assets/css/main.css?v=2.3" rel="stylesheet"/>
+<!-- Instant Theme Initializer (prevents FOUT) -->
+<script src="assets/js/theme-init.js"></script>
+<style>
+/* United Calm Cyan Notice Callout */
+.notice-callout {
+  background: var(--paper-2);
+  border-left: 3.5px solid #0284C7;
+  border-radius: 0 6px 6px 0;
+  padding: 0.95rem 1.15rem;
+  margin: 1.25rem 0;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.notice-callout .callout-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.4rem;
+  flex-wrap: wrap;
+}
+.notice-callout .notice-badge {
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0284C7;
+}
+.notice-callout .callout-time {
+  font-family: var(--f-mono);
+  font-size: 0.76rem;
+  color: var(--ink-2);
+}
+.notice-callout p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+:root[data-theme="dark"] .notice-callout {
+  border-left-color: #38BDF8;
+}
+:root[data-theme="dark"] .notice-callout .notice-badge {
+  color: #38BDF8;
+}
+
+/* Disabled AI PDF Placeholder Button */
+.deck-pdf-btn.is-disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: auto;
+}
+.deck-pdf-btn.is-disabled:hover {
+  background: #0f172a;
+  color: #f8fafc;
+  border-color: #334155;
+  box-shadow: none;
+}
+:root[data-theme="light"] .deck-pdf-btn.is-disabled:hover {
+  background: #E6EBE4 !important;
+  color: #0E1A17 !important;
+  border-color: #B2C0B8 !important;
+  box-shadow: none !important;
+}
+
+/* Foot Credit */
+.foot-credit {
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  color: var(--ink-2);
+  margin-top: 0.6rem;
+  letter-spacing: 0.04em;
+  opacity: 0.85;
+}
+</style>
+  <script src="components/navbar.js" defer></script>
+</head>
+<body>
+<header class="deck"><div class="wrap">
+<button aria-label="Toggle Lecture Directory" class="deck-nav-btn" id="sidebar-toggle-btn" title="Toggle Navigation Menu (Shortcut: [ or \)"><svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24" width="14"><line x1="3" x2="21" y1="12" y2="12"></line><line x1="3" x2="21" y1="6" y2="6"></line><line x1="3" x2="21" y1="18" y2="18"></line></svg><span>LECTURES</span></button>
+<span class="clock" id="clock">00:00:00</span><span class="dpt" id="dpt">0.0 m</span><div aria-hidden="true" class="tape"><a class="seg hx1" data-e="909" data-s="0" href="#part-a" style="--d:909;--st:#A9825A" title="IT Policy Visit, Unsupervised Recap &amp; Live Poll 1"></a>
+<a class="seg hx2" data-e="1957" data-s="909" href="#part-b" style="--d:1048;--st:#D0814F" title="Centroid Math Poll 2, Density Clustering &amp; DBSCAN Poll 3"></a>
+<a class="seg hx3" data-e="2935" data-s="1957" href="#part-c" style="--d:978;--st:#E0B04A" title="Market Basket Math, Data Formats &amp; WEKA Classifier Map"></a>
+<a class="seg hx4" data-e="4287" data-s="2935" href="#part-d" style="--d:1352;--st:#3FB5A5" title="Remote Home PC Lab &amp; Weather Preprocess Filters"></a>
+<a class="seg hx5" data-e="5165" data-s="4287" href="#part-e" style="--d:878;--st:#6F9ADB" title="Play Tennis Classification: ZeroR, IBk &amp; Confusion Matrix"></a>
+<a class="seg hx6" data-e="6380" data-s="5165" href="#part-f" style="--d:1215;--st:#A98BD6" title="Fisher Iris Lab: Normalization, IBk, J48 Tree &amp; OneR"></a>
+<a class="seg hx7" data-e="6751" data-s="6380" href="#part-g" style="--d:371;--st:#8FBF7A" title="WEKA Cluster Tab: SimpleKMeans &amp; Visual Assignments"></a>
+<a class="seg hx8" data-e="7039" data-s="6751" href="#part-h" style="--d:288;--st:#D9607A" title="Calendar Shock, Cumulative Final Scope &amp; Midterm Grades"></a>
+<span class="play" id="play"></span></div><span class="total">/ 01:57:19</span><div class="deck-pdf-wrap">
+<span aria-disabled="true" aria-label="AI PDF Notes coming soon" class="deck-nav-btn deck-pdf-btn is-disabled" id="pdf-external-btn" role="button" tabindex="0">
+<svg fill="none" height="13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24" width="13">
+<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+<polyline points="14 2 14 8 20 8"></polyline>
+<line x1="16" x2="8" y1="13" y2="13"></line>
+<line x1="16" x2="8" y1="17" y2="17"></line>
+<polyline points="10 9 9 9 8 9"></polyline>
+</svg>
+<span>AI PDF &middot; SOON</span>
+</span>
+<div class="deck-pdf-popover" role="tooltip">
+<div class="pop-head">
+<span class="pop-badge">AI STUDY SYNTHESIS</span>
+<span class="pop-wk">WEEK 10 &middot; COMING SOON</span>
+</div>
+<p class="pop-body">
+      The downloadable AI Study Notes PDF covering Lecture 10&rsquo;s hands-on WEKA workbench lab and the uploaded Artificial Neural Networks deck (<code>Week10.pdf</code>, deferred to the final lecture) is pending generation and upload.
+    </p>
+<div class="pop-disclaimer">
+<span class="pop-disc-icon">⚠️</span>
+<div class="pop-disc-text">
+<strong>Disclaimer:</strong> Study logs are synthesized for accelerated revision. Always cross-reference with official course slides and university announcements.
+      </div>
+</div>
+</div>
+</div></div></header>
+<main><section class="hero"><div class="wrap">
+<div class="eyebrow">Data mining &middot; Week 10 (Calendar W12 &middot; 01.12.26) &middot; Hands-On WEKA Lab &amp; Live Polls &middot; 01:57:19</div>
+<h1>hands-on<br/><span class="c">weka workbench</span><span aria-hidden="true" class="dia"></span></h1>
+<div class="lead"><p><span class="tm">01:04:56</span> &ldquo;Just clicking and taking the result &mdash; there is no code. This is the first entrance for data science, yet its content is really very rich.&rdquo; Returning from a cancelled week in this 117-minute session (deferring <code>Week10.pdf</code> ANN/MLP to next week), Dr. Faruk Bulut first navigates a live office visit from IT technicians refusing WEKA installation, leads three real-time QR-code review polls on Clustering &amp; DBSCAN, connects remotely into his home PC (with his son clicking &ldquo;Yes&rdquo; to reconnect!) to run full live WEKA 3.8.6 labs on <code>weather.nominal.arff</code>, Fisher&rsquo;s <code>iris.arff</code>, and <code>weather.numeric.arff</code>, and concludes by checking the IAU calendar to confirm a cumulative Final Exam.<small>Timeline runs continuously from 00:00:00 to 01:57:19 (Calendar Week 12 &middot; Lecture 10). 1 minute = 1 metre of core depth.</small></p>
+</div>
+<div class="survey"><div class="corewrap"><div aria-hidden="true" class="core"><a class="seg hx1" data-e="909" data-s="0" href="#part-a" style="--d:909;--st:#A9825A" title="IT Policy Visit, Unsupervised Recap &amp; Live Poll 1">A</a>
+<a class="seg hx2" data-e="1957" data-s="909" href="#part-b" style="--d:1048;--st:#D0814F" title="Centroid Math Poll 2, Density Clustering &amp; DBSCAN Poll 3">B</a>
+<a class="seg hx3" data-e="2935" data-s="1957" href="#part-c" style="--d:978;--st:#E0B04A" title="Market Basket Math, Data Formats &amp; WEKA Classifier Map">C</a>
+<a class="seg hx4" data-e="4287" data-s="2935" href="#part-d" style="--d:1352;--st:#3FB5A5" title="Remote Home PC Lab &amp; Weather Preprocess Filters">D</a>
+<a class="seg hx5" data-e="5165" data-s="4287" href="#part-e" style="--d:878;--st:#6F9ADB" title="Play Tennis Classification: ZeroR, IBk &amp; Confusion Matrix">E</a>
+<a class="seg hx6" data-e="6380" data-s="5165" href="#part-f" style="--d:1215;--st:#A98BD6" title="Fisher Iris Lab: Normalization, IBk, J48 Tree &amp; OneR">F</a>
+<a class="seg hx7" data-e="6751" data-s="6380" href="#part-g" style="--d:371;--st:#8FBF7A" title="WEKA Cluster Tab: SimpleKMeans &amp; Visual Assignments">G</a>
+<a class="seg hx8" data-e="7039" data-s="6751" href="#part-h" style="--d:288;--st:#D9607A" title="Calendar Shock, Cumulative Final Scope &amp; Midterm Grades">H</a>
+</div></div><ol class="legend"><li><a class="hx1" href="#part-a" style="--st:#A9825A"><span class="l">A</span><span><b>IT Policy Visit, Unsupervised Recap &amp; Poll 1</b><small>00:00:00 &ndash; 00:15:09 &middot; 15 min 09 s &middot; 0.0 m deep</small></span></a></li>
+<li><a class="hx2" href="#part-b" style="--st:#D0814F"><span class="l">B</span><span><b>Centroid Math Poll 2, Density &amp; DBSCAN Poll 3</b><small>00:15:09 &ndash; 00:32:37 &middot; 17 min 28 s &middot; 15.2 m deep</small></span></a></li>
+<li><a class="hx3" href="#part-c" style="--st:#E0B04A"><span class="l">C</span><span><b>Market Basket Math, Formats &amp; WEKA Classifier Map</b><small>00:32:37 &ndash; 00:48:55 &middot; 16 min 18 s &middot; 32.6 m deep</small></span></a></li>
+<li><a class="hx4" href="#part-d" style="--st:#3FB5A5"><span class="l">D</span><span><b>Remote Home PC Lab &amp; Weather Preprocess Filters</b><small>00:48:55 &ndash; 01:11:27 &middot; 22 min 32 s &middot; 48.9 m deep</small></span></a></li>
+<li><a class="hx5" href="#part-e" style="--st:#6F9ADB"><span class="l">E</span><span><b>Play Tennis Classify: ZeroR, IBk &amp; Matrix</b><small>01:11:27 &ndash; 01:26:05 &middot; 14 min 38 s &middot; 71.5 m deep</small></span></a></li>
+<li><a class="hx6" href="#part-f" style="--st:#A98BD6"><span class="l">F</span><span><b>Fisher Iris Lab: Normalize, IBk, J48 Tree &amp; OneR</b><small>01:26:05 &ndash; 01:46:20 &middot; 20 min 15 s &middot; 86.1 m deep</small></span></a></li>
+<li><a class="hx7" href="#part-g" style="--st:#8FBF7A"><span class="l">G</span><span><b>WEKA Cluster Tab: SimpleKMeans &amp; Visuals</b><small>01:46:20 &ndash; 01:52:31 &middot; 6 min 11 s &middot; 106.3 m deep</small></span></a></li>
+<li><a class="hx8" href="#part-h" style="--st:#D9607A"><span class="l">H</span><span><b>Calendar Shock, Cumulative Final &amp; Grades</b><small>01:52:31 &ndash; 01:57:19 &middot; 4 min 48 s &middot; 112.5 m deep</small></span></a></li>
+</ol>
+<dl class="glance"><dt>Recording</dt><dd>01.12.26 Online Lecture (01:57:19 &middot; Calendar Week 12 / Lecture 10)</dd><dt>Course</dt><dd>SEN 431 Data Mining, Week 10</dd><dt>Materials covered</dt><dd>Interactive <code>Week09_.pdf</code> review + Live WEKA 3.8.6 Lab (<code>Week10.pdf</code> ANN/MLP deferred)</dd><dt>Live datasets</dt><dd><code>weather.nominal.arff</code> (14 rows), <code>iris.arff</code> (150 rows, 1936), <code>weather.numeric.arff</code> (14 rows)</dd><dt>Algorithms run</dt><dd><code>ReplaceMissingValues</code>, <code>Normalize</code>, <code>ZeroR</code>, <code>IBk</code>, <code>J48</code> + Visualize Tree, <code>OneR</code>, <code>SimpleKMeans</code></dd><dt>Final Exam Ruling</dt><dd><strong>Cumulative</strong> &mdash; covers the ENTIRE TERM (not just post-midterm); only 1 lecture left.</dd></dl>
+</div></div></section>
+
+<!-- CHAPTER A -->
+<section class="part hx1" id="part-a" style="--st:#A9825A"><div class="band"><div class="wrap band-in"><div aria-hidden="true" class="pl">A</div><div><div class="pr">Layer 1 of 8 &middot; 00:00:00 &ndash; 00:15:09 &middot; 15 min 09 s &middot; core depth 0.0 &ndash; 15.2 m</div><h2>IT Policy Visit, Unsupervised Recap &amp; Live Poll 1</h2><p>Missed-week apology, live visit from IT technicians denying WEKA installation on the office PC, Hard vs. Soft recap, and the first QR-code classroom quiz.</p></div></div></div><div class="wrap entries">
+<article class="e" data-e="562" data-t="0"><div class="ts">00:00:00 <span>to 00:09:22</span><span class="ref-slide">Ref: Admin &middot; IT Visit</span></div><div class="rail"></div><div class="b"><h3>Cancelled Week Notice &amp; Live IT Security Interruption</h3>
+<p>Opening after the missed Week 11 session, Dr. Faruk Bulut confirms lecture notes are uploaded, unlocks student microphones at <span class="tm">00:04:47</span> (&ldquo;You can speak anytime you want&rdquo;), and turns to review key slides. Midway through opening the screen at <span class="tm">00:05:46</span>, two university IT technicians knock and enter his office regarding his ticket to install <strong>WEKA</strong>.</p>
+<p>During the candid three-minute exchange (<span class="tm">00:05:46</span>&ndash;<span class="tm">00:08:36</span>), Dr. Bulut explains he only wants WEKA for teaching data mining via point-and-click, not across campus labs. The technicians respond that campus image policy and Java security checks prevent on-call software installation &mdash; and his earlier request had already been denied &mdash; concluding he will normally have to bring his personal laptop for live demos. Returning to class at <span class="tm">00:09:04</span>, Dr. Bulut remarks wryly on the strict institutional IT security policy.</p>
+</div></article>
+<article class="e" data-e="909" data-t="562"><div class="ts">00:09:22 <span>to 00:15:09</span><span class="ref-slide">Ref: W9 S6&ndash;S9 &middot; Poll 1</span></div><div class="rail"></div><div class="b"><h3>Clustering Recap &amp; Live QR-Code Poll #1 (Customer Segmentation)</h3>
+<p>Recapping core terminology (Week 9 Slides 6&ndash;9), Dr. Bulut contrasts <strong>Classification</strong> (supervised learning from labelled examples) against <strong>Clustering</strong> (unsupervised grouping of observations by chosen similarity) and reiterates <strong>Hard Clustering</strong> (exact assignment to Group A, B, or C) versus <strong>Soft Clustering</strong> (fractional affiliation such as 70% Group A / 30% Group B).</p>
+<p>At <span class="tm">00:11:19</span>, he launches his new live QR-code / clickable link polling system (&ldquo;Do not use the chat box &mdash; scan this barcode with your phone or click the link!&rdquo;) and reviews the responses live:</p>
+<div class="x pairs">
+<div class="pair"><span class="tm">00:14:20</span><b>Poll #1 Question Prompt</b><span>&ldquo;A retailer wants to discover customer segments using spending and visit frequency without category labels. Which task is most appropriate?&rdquo;</span></div>
+<div class="pair"><span class="tm">00:14:42</span><b>Winning Option B &middot; Unsupervised Learning</b><span>Although several students mistakenly clicked C, there is <strong>no target label column</strong> &mdash; making Unsupervised Learning / Clustering the exact match.</span></div>
+</div>
+</div></article>
+</div></section>
+
+<!-- CHAPTER B -->
+<section class="part hx2" id="part-b" style="--st:#D0814F"><div class="band"><div class="wrap band-in"><div aria-hidden="true" class="pl">B</div><div><div class="pr">Layer 2 of 8 &middot; 00:15:09 &ndash; 00:32:37 &middot; 17 min 28 s &middot; core depth 15.2 &ndash; 32.6 m</div><h2>Centroid Math Poll 2, Density Clustering &amp; DBSCAN Poll 3</h2><p>Virtual centroids vs. real medoids, hand-calculating the updated centroid (5, 5) in Live Poll 2, crescent density comparisons, and Live Poll 3 on DBSCAN.</p></div></div></div><div class="wrap entries">
+<article class="e" data-e="1300" data-t="909"><div class="ts">00:15:09 <span>to 00:21:40</span><span class="ref-slide">Ref: W9 S11&ndash;S22 &middot; Poll 2</span></div><div class="rail"></div><div class="b"><h3>K-Means Recap &amp; Live Poll #2: Centroid Averaging Calculation</h3>
+<p>Reviewing \(K=3\) K-Means plots (<span class="tm">00:15:09</span>), Dr. Bulut contrasts the cross-marked <strong>centroid</strong> (virtual average center) with the <strong>medoid</strong> (an actual observed data point minimizing pairwise distances). At <span class="tm">00:16:35</span>, he activates <strong>Live Poll #2</strong> asking the class to compute the updated centroid of three 2D cluster points \((2, 8)\), \((4, 2)\), and \((9, 5)\):</p>
+<div class="x-math">\[\bar{x} = \frac{2 + 4 + 9}{3} = \frac{15}{3} = 5, \qquad \bar{y} = \frac{8 + 2 + 5}{3} = \frac{15}{3} = 5 \implies \text{Centroid} = (5, 5)\]</div>
+<p>He jokes while watching live response bars shift after he forgot to click Activate at first (<span class="tm">00:19:12</span>): watching votes swing from B to <strong>D: \((5, 5)\)</strong> (plus playful A votes testing the live chart), he underscores the rule &mdash; average each feature coordinate independently across every member of the cluster.</p>
+</div></article>
+<article class="e" data-e="1957" data-t="1300"><div class="ts">00:21:40 <span>to 00:32:37</span><span class="ref-slide">Ref: W9 S24&ndash;S33 &middot; Poll 3</span></div><div class="rail"></div><div class="b"><h3>Distance-Based Twins, Density Crescents &amp; Live Poll #3 (DBSCAN)</h3>
+<p>Examining hierarchical merges (e.g. \(F_8\) and \(F_9\) joining into three nested clusters at <span class="tm">00:22:15</span>), Dr. Bulut calls for active note-taking (<span class="tm">00:23:12</span>): <mark>&ldquo;Please take notes &mdash; Hierarchical Clustering and K-Means Clustering are BOTH distance-based techniques&rdquo;</mark> relying on Euclidean, City-Block/Manhattan, Chebyshev, or Mahalanobis distances.</p>
+<p>Next (<span class="tm">00:24:06</span>), he contrasts blue and red <strong>interlocking crescents</strong> where distance methods fail, showing how <strong>DBSCAN</strong> and <strong>OPTICS</strong> follow local density. He adds a vivid vocabulary note at <span class="tm">00:26:42</span>: while human <em>discrimination</em> is negative socially, algorithmic discrimination (separating distinct customer profiles cleanly) enables tailored business solutions. On <strong>Expectation-Maximization (EM)</strong> (<span class="tm">00:27:38</span>&ndash;<span class="tm">00:30:06</span>), a colorbar maps soft membership probabilities from <strong>pure yellow (100% affiliation)</strong> to <strong>dark blue (0% affiliation)</strong>. At <span class="tm">00:30:06</span>, he runs <strong>Live Poll #3</strong>:</p>
+<div class="x tw"><table>
+<thead><tr><th>Poll #</th><th>Timecode</th><th>Classroom Question Summary</th><th>Winning Answer &amp; Core Insight</th></tr></thead>
+<tbody>
+<tr><td><strong>Poll 1</strong></td><td><span class="tm">00:11:19</span></td><td>Segmenting unlabelled shoppers by spend &amp; visit frequency.</td><td><strong>B: Unsupervised Learning</strong> (no known target label column).</td></tr>
+<tr><td><strong>Poll 2</strong></td><td><span class="tm">00:16:35</span></td><td>Updated centroid of 2D cluster points \((2,8)\), \((4,2)\), \((9,5)\).</td><td><strong>D: \((5, 5)\)</strong> (coordinate-wise mean \(\frac{15}{3}=5\) along both axes).</td></tr>
+<tr><td><strong>Poll 3</strong></td><td><span class="tm">00:30:06</span></td><td>Method finding curved clusters by local density &amp; labelling noise.</td><td><strong>A: DBSCAN</strong> (uses \(\varepsilon\)-neighborhood &amp; min samples; no preset \(K\)).</td></tr>
+</tbody>
+</table></div>
+</div></article>
+</div></section>
+
+<!-- CHAPTER C -->
+<section class="part hx3" id="part-c" style="--st:#E0B04A"><div class="band"><div class="wrap band-in"><div aria-hidden="true" class="pl">C</div><div><div class="pr">Layer 3 of 8 &middot; 00:32:37 &ndash; 00:48:55 &middot; 16 min 18 s &middot; core depth 32.6 &ndash; 48.9 m</div><h2>Market Basket Math, Data Formats &amp; WEKA Classifier Map</h2><p>Milk &rarr; Bread Support and Confidence walkthrough, ARFF vs. CSV/JSON/XML formats, ZeroR (70% cats baseline), WEKA algorithm names, and pivoting to remote home-PC access.</p></div></div></div><div class="wrap entries">
+<article class="e" data-e="2410" data-t="1957"><div class="ts">00:32:37 <span>to 00:40:10</span><span class="ref-slide">Ref: W9 S35&ndash;S50</span></div><div class="rail"></div><div class="b"><h3>Association Rule Math (Milk &rarr; Bread) &amp; IT Security Policy</h3>
+<p>Turning to <strong>Association Rule Mining</strong> (<span class="tm">00:32:37</span>), Dr. Bulut emphasizes asymmetry (\(X \to Y\) does not imply \(Y \to X\)) and correlation vs. causation (&ldquo;Do not interpret an association rule as cause and effect&rdquo;). Walking through the 10-basket <code>Milk &rarr; Bread</code> dataset (5 baskets contain Milk, 5 contain Bread, 4 contain both):</p>
+<div class="x-math">\[\text{Support}(\text{Milk} \to \text{Bread}) = \frac{4}{10} = 40\%, \qquad \text{Confidence}(\text{Milk} \to \text{Bread}) = \frac{4}{5} = 80\%\]</div>
+<p>He cautions that high confidence can mislead whenever consequent \(Y\) is already common, and reminds the class that the denominator of confidence is always the antecedent count (<code>Milk = 5</code>). Because last week&rsquo;s lecture was cancelled, he briefly highlights <strong>Apriori</strong> and <strong>Eclat</strong> and notes why institutional IT policies block even benign third-party installers to stop potential security gaps for external intruders.</p>
+</div></article>
+<article class="e" data-e="2935" data-t="2410"><div class="ts">00:40:10 <span>to 00:48:55</span><span class="ref-slide">Ref: W9 S61&ndash;S66</span></div><div class="rail"></div><div class="b"><h3>ARFF / CSV / JSON Formats, ZeroR Baseline &amp; Remote Desktop Plan</h3>
+<p>Pre-gaming the live WEKA demo (<span class="tm">00:41:40</span>), Dr. Bulut distinguishes data formats and recalls the <strong>ZeroR</strong> baseline rule (70 cats vs. 30 dogs &rarr; always predict majority class <em>cat</em> for <code>70%</code> accuracy; real models must beat this benchmark):</p>
+<div class="x tw"><table>
+<thead><tr><th>Category / Model</th><th>WEKA Name / Format</th><th>Classroom Explanation &amp; Role (<span class="tm">00:41:40 &ndash; 00:46:13</span>)</th></tr></thead>
+<tbody>
+<tr><td><strong>Native WEKA File</strong></td><td><code>ARFF</code> / <code>CSV</code></td><td>ARFF is classic/primitive WEKA format; CSV (Excel tabular) is modern standard alongside XML &amp; web API JSON.</td></tr>
+<tr><td><strong>Majority Baseline</strong></td><td><code>rules &rarr; ZeroR</code></td><td>Predicts most frequent class (e.g. 70% cats baseline); minimum floor every classifier must beat.</td></tr>
+<tr><td><strong>Decision Tree</strong></td><td><code>trees &rarr; J48</code></td><td>WEKA&rsquo;s Java implementation of C4.5 decision trees (renders both text rules &amp; tree graph).</td></tr>
+<tr><td><strong>k-Nearest Neighbors</strong></td><td><code>lazy &rarr; IBk</code></td><td><strong>I</strong>nstance-<strong>B</strong>ased classifier with parameter \(k\) (pronounced &ldquo;IBK&rdquo; in WEKA).</td></tr>
+<tr><td><strong>Probabilistic Bayes</strong></td><td><code>bayes &rarr; NaiveBayes</code></td><td>Highlighted the umlaut in <em>na&iuml;ve</em> (noting its Arabic origin: pure, intrinsic, kind).</td></tr>
+</tbody>
+</table></div>
+<p>Determined not to postpone the hands-on demo again (<span class="tm">00:46:37</span>), Dr. Bulut conceives a live workaround right before the break: during the 15-minute intermission (warning students strictly not to leave the online classroom until 17:00), he will remote into his home computer &mdash; where WEKA is already installed &mdash; to run Hour 2 live.</p>
+</div></article>
+</div></section>
+
+<!-- CHAPTER D -->
+<section class="part hx4" id="part-d" style="--st:#3FB5A5"><div class="band"><div class="wrap band-in"><div aria-hidden="true" class="pl">D</div><div><div class="pr">Layer 4 of 8 &middot; 00:48:55 &ndash; 01:11:27 &middot; 22 min 32 s &middot; core depth 48.9 &ndash; 71.5 m</div><h2>Remote Home PC Lab &amp; Weather Preprocess Filters</h2><p>Connecting to WEKA 3.8.6 on his home computer, loading weather.nominal.arff, editing rows live, and testing ReplaceMissingValues and AddNoise filters.</p></div></div></div><div class="wrap entries">
+<article class="e" data-e="3600" data-t="2935"><div class="ts">00:48:55 <span>to 01:00:00</span><span class="ref-slide">Ref: Live WEKA 3.8.6 &middot; Open Data</span></div><div class="rail"></div><div class="b"><h3>Home PC Connection, Mascot Poll &amp; Opening <code>weather.nominal.arff</code></h3>
+<p>Returning at <span class="tm">00:51:13</span> with his home desktop shared live, Dr. Bulut grins at the WEKA bird mascot (&ldquo;Yes, the duck &mdash; a different kind of chicken!&rdquo;) and checks which students have WEKA installed (Asil, Riza, Yaren, three Emres, Mohamed, Onur, Emir, Eren, Bekir, Ebrar, Bar&#305;&#351;, Fatma, &#304;rem, Sudenaz). After briefly reconnecting his dropped remote session (<span class="tm">00:53:16</span>&ndash;<span class="tm">00:54:15</span>) and walking through SourceForge download steps, he opens <strong>WEKA GUI Chooser &rarr; Explorer</strong> (catching himself after momentarily clicking <em>Experimenter</em> at <span class="tm">00:56:24</span>).</p>
+<p>Clicking <code>Open file...</code> &rarr; <code>C:\Program Files\Weka-3-8-6\data\</code> (<span class="tm">00:58:09</span>), he opens <strong><code>weather.nominal.arff</code></strong> (14 Play Tennis instances across 5 attributes). Clicking the target class reveals a visual class histogram bar: <strong>9 blue instances (<code>yes</code>)</strong> and <strong>5 red instances (<code>no</code>)</strong>, dynamically updating stacked bar splits as he clicks <code>outlook</code>, <code>temperature</code>, and <code>windy</code>.</p>
+</div></article>
+<article class="e" data-e="4287" data-t="3600"><div class="ts">01:00:00 <span>to 01:11:27</span><span class="ref-slide">Ref: Preprocess Tab &middot; Filters</span></div><div class="rail"></div><div class="b"><h3>Interactive Editor, Car Oil Filter Analogy &amp; Missing-Value Imputation</h3>
+<p>Asking students to type <code>F</code> in chat if they are following along (<span class="tm">01:01:22</span>), Dr. Bulut opens the <strong><code>Edit...</code></strong> viewer (showing all 14 rows in a spreadsheet grid) and introduces WEKA&rsquo;s <strong>Preprocess Filters</strong> via <code>Choose &rarr; unsupervised &rarr; attribute</code>:</p>
+<ol class="x kdd">
+<li style="--c:#2E9E5B"><span class="tm">01:01:01</span><b>1. Inspect &amp; Edit</b><span>View 14 rows in <code>Edit</code> viewer; inspect counts, class bars &amp; hard summary stats.</span></li>
+<li style="--c:#7FA63A"><span class="tm">01:03:01</span><b>2. Oil Filter</b><span>Like a car oil filter cleaning engine fuel, filters remove impurities before training.</span></li>
+<li style="--c:#C9A21B"><span class="tm">01:03:56</span><b>3. Impute Missing</b><span>Deleted Instance #1 (<code>sunny</code>), applied <code>ReplaceMissingValues</code> &rarr; WEKA filled <code>rainy</code>!</span></li>
+<li style="--c:#DB8429"><span class="tm">01:05:42</span><b>4. Noise &amp; Scale</b><span>Toured <code>AddNoise</code> (tap water analogy), <code>Normalize</code>, <code>Discretize</code>, <code>Undo</code> &amp; <code>Save</code>.</span></li>
+</ol>
+<p>Calling WEKA &ldquo;the first entrance for data science&rdquo; with zero coding required (<span class="tm">01:04:56</span>), he also demonstrates <code>Open URL</code>, <code>Open DB</code>, <code>Generate</code>, <code>Undo</code>, and custom <code>Save</code> after calling his son at <span class="tm">01:08:51</span> to reconnect the idle remote session.</p>
+</div></article>
+</div></section>
+
+<!-- CHAPTER E -->
+<section class="part hx5" id="part-e" style="--st:#6F9ADB"><div class="band"><div class="wrap band-in"><div aria-hidden="true" class="pl">E</div><div><div class="pr">Layer 5 of 8 &middot; 01:11:27 &ndash; 01:26:05 &middot; 14 min 38 s &middot; core depth 71.5 &ndash; 86.1 m</div><h2>Play Tennis Classification: ZeroR, IBk &amp; Confusion Matrix</h2><p>Running ZeroR (64.3% floor) under 10-fold cross-validation, testing odd k values with lazy IBk (78.6% at k=5, 5-fold), and decoding the live 2&times;2 confusion matrix.</p></div></div></div><div class="wrap entries">
+<article class="e" data-e="4595" data-t="4287"><div class="ts">01:11:27 <span>to 01:16:35</span><span class="ref-slide">Ref: Classify Tab &middot; ZeroR</span></div><div class="rail"></div><div class="b"><h3>10-Fold Cross-Validation &amp; The <code>ZeroR</code> 64.3% Benchmark</h3>
+<p>Switching to the <strong><code>Classify</code></strong> tab at <span class="tm">01:11:27</span>, Dr. Bulut keeps the default classifier <strong><code>rules &rarr; ZeroR</code></strong> and <strong>10-fold Cross-Validation</strong> (9 training folds, 1 test fold) and clicks <strong>Start</strong>. Inspecting the Scheme run output (<span class="tm">01:13:08</span>): out of 14 instances, <code>ZeroR</code> classifies <code>9 / 14</code> correctly &mdash; establishing a <strong>~64% (64.3%) baseline accuracy</strong> by simply predicting majority <code>yes</code> for every day.</p>
+<p>Pointing to <em>Mean Absolute Error</em> and <em>Root Mean Squared Error</em> (<span class="tm">01:14:39</span>), he asks the chat: &ldquo;Which is better &mdash; higher or lower error?&rdquo; Students <strong>Emran, Asl&#305;, and Riza</strong> reply <em>less</em>: <mark>&ldquo;The less error, the better it is.&rdquo;</mark> He also notes TP Rate, FP Rate, Precision, Recall, F-Measure, and why <code>ZeroR</code> serves strictly as a starting baseline rather than a real learner.</p>
+</div></article>
+<article class="e" data-e="5165" data-t="4595"><div class="ts">01:16:35 <span>to 01:26:05</span><span class="ref-slide">Ref: lazy &rarr; IBk &middot; Matrix</span></div><div class="rail"></div><div class="b"><h3>Running <code>IBk</code> (k-NN), Choosing Odd <em>k</em> &amp; Reading the <code>2&times;2</code> Matrix</h3>
+<p>Clicking <code>Choose &rarr; lazy &rarr; IBk</code> (<span class="tm">01:17:05</span>), he hovers to display its tooltip (<em>K-nearest neighbors classifier</em>) and opens the parameter dialog (<code>KNN = 1</code>). When he asks whether \(k\) should be even or odd, <strong>Amir, Melike, Riza Azim, and Onur</strong> answer <strong>odd</strong> to prevent tie votes (<span class="tm">01:18:33</span>).</p>
+<p>Under 10-fold CV, <code>k=3</code>, <code>k=1</code>, and <code>k=5</code> hover around <code>71%</code> (<code>10 / 14</code>) on this tiny 14-row dataset; switching to <strong>5-fold CV (<code>k=5</code>)</strong> lifts accuracy to <strong>11 / 14 (~78.6%)</strong> (<span class="tm">01:21:47</span>). Just as he begins unpacking the <code>2&times;2</code> Confusion Matrix (<span class="tm">01:24:36</span>), remote access drops again and he calls his son to click &ldquo;Yes&rdquo; (&ldquo;This is my assistant &mdash; he says me father!&rdquo;), then walks line-by-line through every cell:</p>
+<div class="x tw"><table>
+<thead><tr><th>Actual \ Predicted (<code>a = yes</code>, <code>b = no</code>)</th><th>Predicted <code>a</code> (<code>yes</code>)</th><th>Predicted <code>b</code> (<code>no</code>)</th><th>Live Classroom Diagnostic (<span class="tm">01:24:08 &ndash; 01:26:05</span>)</th></tr></thead>
+<tbody>
+<tr><td><strong>Actual <code>a = yes</code></strong> (9 instances)</td><td><strong>9</strong></td><td><strong>0</strong></td><td>All 9 positive Play Tennis days classified perfectly (0 mistakes; high F-Measure).</td></tr>
+<tr><td><strong>Actual <code>b = no</code></strong> (5 instances)</td><td><strong>3</strong></td><td><strong>2</strong></td><td>Only 2 <code>no</code> days caught; 3 minority <code>no</code> days mislabelled as <code>yes</code>.</td></tr>
+</tbody>
+</table></div>
+<p>Total correct = \(9 + 2 = 11 / 14\) (\(78.6\%\)); total misclassified = \(3 / 14\) (\(21.4\%\)). Looking at class-specific F-Measures reveals that weak minority-class performance on <code>no</code> days was hidden behind overall accuracy.</p>
+</div></article>
+</div></section>
+
+<!-- CHAPTER F -->
+<section class="part hx6" id="part-f" style="--st:#A98BD6"><div class="band"><div class="wrap band-in"><div aria-hidden="true" class="pl">F</div><div><div class="pr">Layer 6 of 8 &middot; 01:26:05 &ndash; 01:46:20 &middot; 20 min 15 s &middot; core depth 86.1 &ndash; 106.3 m</div><h2>Fisher Iris Lab: Normalization, IBk, J48 Tree &amp; OneR</h2><p>Loading Fisher's 1936 Iris dataset (150 flowers), normalizing features to [0, 1] with a job-interview warning, decoding the 3&times;3 Iris matrix, visualizing J48 trees, and running OneR.</p></div></div></div><div class="wrap entries">
+<article class="e" data-e="5715" data-t="5165"><div class="ts">01:26:05 <span>to 01:35:15</span><span class="ref-slide">Ref: iris.arff &middot; Normalize</span></div><div class="rail"></div><div class="b"><h3>Loading Fisher&rsquo;s <code>iris.arff</code> (1936) &amp; Live <code>[0, 1]</code> Normalization</h3>
+<p>Looking for a larger multi-class benchmark (glancing past <code>diabetes</code> and <code>supermarket</code> at <span class="tm">01:26:25</span>), Dr. Bulut loads <strong><code>iris.arff</code></strong> (developed in <strong>1936</strong>, <code>150</code> flowers split evenly: <code>50</code> <em>Iris-setosa</em> [blue], <code>50</code> <em>Iris-versicolor</em> [red], <code>50</code> <em>Iris-virginica</em> [turquoise]). He explains the four botanical features &mdash; <em>sepal length, sepal width, petal length, petal width</em> (Turkish: <em>&ccedil;anak uzunlu&#287;u / geni&#351;li&#287;i</em> in plant biology) &mdash; noting uneven unscaled ranges (<code>4.3</code> to <code>7.9</code> vs. <code>1.0</code> to <code>6.9</code>).</p>
+<p>Applying <strong><code>unsupervised &rarr; attribute &rarr; Normalize</code></strong> scales every attribute cleanly into <strong><code>[0, 1]</code></strong> (<span class="tm">01:31:19</span>), earning thumbs-up emojis from the class before delivering a sharp career warning:</p>
+<div class="notice-callout">
+<div class="callout-head">
+<span class="notice-badge">NOTICE &middot; JOB INTERVIEW WARNING: WHY NORMALIZE?</span>
+<span class="callout-time">01:33:15 &middot; Career Readiness</span>
+</div>
+<p><mark>&ldquo;In a data-science job interview, an employer might ask: why do you normalize data instead of feeding raw features into classification?&rdquo;</mark> Normalization prevents wide-range features from dominating distance calculations and yields cleaner, safer classifications &mdash; and as Dr. Bulut reminds students, &ldquo;in the interview, there will be no AI tool sitting behind next to you.&rdquo;</p>
+</div>
+</div></article>
+<article class="e" data-e="6036" data-t="5715"><div class="ts">01:35:15 <span>to 01:40:36</span><span class="ref-slide">Ref: Iris &middot; ZeroR &amp; IBk 3&times;3</span></div><div class="rail"></div><div class="b"><h3>Benchmarking <code>ZeroR</code> vs. <code>IBk</code> (<code>95.3%</code> &rarr; <code>96%</code>) &amp; <code>3&times;3</code> Matrix</h3>
+<p>Running <strong>10-fold CV</strong> on normalized <code>iris.arff</code>: <code>ZeroR</code> scores <code>33%</code> (one-third across 3 equal classes). Switching to <code>IBk</code> (<code>k=1</code>), accuracy leaps to <strong>143 / 150 (95.3%)</strong> (<code>100%</code> precision/recall on <em>Iris-setosa</em>). At <span class="tm">01:37:58</span>, Dr. Bulut reads the exact <code>3&times;3</code> Confusion Matrix: all <code>50</code> Setosa flowers are exact, while <code>4</code> actual <em>Virginica</em> (<code>c</code>) were confused with <em>Versicolor</em> (<code>b</code>), and <code>3</code> actual <em>Versicolor</em> (<code>b</code>) were confused with <em>Virginica</em> (<code>c</code>). Pushing parameter <code>k=15</code> edges accuracy up to <strong>96%</strong> right before his son quickly clicks to restore remote desktop at <span class="tm">01:40:13</span>.</p>
+</div></article>
+<article class="e" data-e="6380" data-t="6036"><div class="ts">01:40:36 <span>to 01:46:20</span><span class="ref-slide">Ref: J48 Tree &middot; OneR</span></div><div class="rail"></div><div class="b"><h3>Visualizing the <code>J48</code> Decision Tree &amp; Testing <code>OneR</code></h3>
+<p>Selecting <strong><code>trees &rarr; J48</code></strong> (<span class="tm">01:40:55</span>), WEKA generates both an indented text decision tree and &mdash; via right-clicking the result list &rarr; <strong><code>Visualize tree</code></strong> (<span class="tm">01:43:22</span>) &mdash; a graphical tree showing internal attribute test nodes (e.g. root test on normalized <code>petalwidth</code> splitting <em>Iris-setosa</em> cleanly into leaf squares, where <strong>ellipses represent test questions and rectangles represent leaf predictions</strong>). After glimpsing <code>BayesNet</code>, <code>MultilayerPerceptron</code> (deferred to next week), meta-ensembles (<code>AdaBoost</code>, <code>Bagging</code>), he runs <strong><code>rules &rarr; OneR</code></strong> (single-attribute rule) achieving <strong>92%</strong> accuracy on Iris vs. 33% on Play Tennis:</p>
+<div class="x tw"><table>
+<thead><tr><th>Algorithm (WEKA)</th><th>Dataset (10-Fold CV)</th><th>Observed Accuracy</th><th>Key Class Output Note</th></tr></thead>
+<tbody>
+<tr><td><strong><code>rules &rarr; ZeroR</code></strong></td><td><code>iris.arff</code> (150 rows)</td><td><strong>~33.3%</strong></td><td>Majority class tie (50/150); baseline floor only.</td></tr>
+<tr><td><strong><code>rules &rarr; OneR</code></strong></td><td><code>iris.arff</code> (150 rows)</td><td><strong>92.0%</strong></td><td>Uses a single best feature (vs. 33% under noisy baseline comparison).</td></tr>
+<tr><td><strong><code>lazy &rarr; IBk</code> (<code>k=1</code>)</strong></td><td><code>iris.arff</code> (150 rows)</td><td><strong>95.3%</strong> (143/150)</td><td>Setosa 50/50 exact; 3 Versicolor &harr; 4 Virginica boundary swaps.</td></tr>
+<tr><td><strong><code>lazy &rarr; IBk</code> (<code>k=15</code>)</strong></td><td><code>iris.arff</code> (150 rows)</td><td><strong>96.0%</strong></td><td>Smoothing across 15 neighbors improves noisy boundary generalization.</td></tr>
+<tr><td><strong><code>trees &rarr; J48</code></strong></td><td><code>iris.arff</code> (150 rows)</td><td><strong>~96%&ndash;98%</strong></td><td>Text rules + <code>Visualize tree</code> (ellipses = tests, squares = leaves).</td></tr>
+</tbody>
+</table></div>
+</div></article>
+</div></section>
+
+<!-- CHAPTER G -->
+<section class="part hx7" id="part-g" style="--st:#8FBF7A"><div class="band"><div class="wrap band-in"><div aria-hidden="true" class="pl">G</div><div><div class="pr">Layer 7 of 8 &middot; 01:46:20 &ndash; 01:52:31 &middot; 6 min 11 s &middot; core depth 106.3 &ndash; 112.5 m</div><h2>WEKA Cluster Tab: SimpleKMeans &amp; Visual Assignments</h2><p>Dataset compatibility rule (classification &sub; clustering), running SimpleKMeans on weather.numeric.arff &amp; iris.arff, and plotting Visualize cluster assignments.</p></div></div></div><div class="wrap entries">
+<article class="e" data-e="6751" data-t="6380"><div class="ts">01:46:20 <span>to 01:52:31</span><span class="ref-slide">Ref: Cluster Tab &middot; SimpleKMeans</span></div><div class="rail"></div><div class="b"><h3>Dataset Compatibility Axiom &amp; <code>SimpleKMeans</code> Visualizations</h3>
+<p>Switching to WEKA&rsquo;s <strong><code>Cluster</code></strong> tab at <span class="tm">01:46:20</span>, Dr. Bulut states a crucial structural distinction: <mark>&ldquo;Any classification dataset can be used in clustering, but a dataset suited for clustering only cannot be used in classification.&rdquo;</mark></p>
+<div class="x cmp">
+<div class="col">
+<h4>Classification-Ready Datasets</h4>
+<ul class="rows">
+<li><span class="tm">Structure</span><span>Contain attributes PLUS a discrete class label column.</span></li>
+<li><span class="tm">Versatility</span><span>Can run Classification directly OR ignore the class column to evaluate Clustering (as done in WEKA&rsquo;s <em>Classes to clusters</em> mode).</span></li>
+</ul>
+</div>
+<div class="col">
+<h4>Clustering-Only Datasets</h4>
+<ul class="rows">
+<li><span class="tm">Structure</span><span>Purely unlabelled feature records without ground truth.</span></li>
+<li><span class="tm">Constraint</span><span>Cannot train supervised classifiers (<code>ZeroR</code>, <code>J48</code>, <code>IBk</code>), but work natively in <code>Cluster</code> and <code>Associate</code>.</span></li>
+</ul>
+</div>
+</div>
+<p>Opening <strong><code>weather.numeric.arff</code></strong> (Fahrenheit temperature &amp; humidity, <span class="tm">01:47:13</span>), he selects <strong><code>SimpleKMeans</code></strong> with <code>numClusters = 2</code>. WEKA converges on two centroids assigning <strong>9 instances to Cluster 0</strong> and <strong>5 instances to Cluster 1</strong>. Right-clicking the result entry &rarr; <strong><code>Visualize cluster assignments</code></strong> (<span class="tm">01:49:26</span>), he swaps X and Y plot axes across temperature, humidity, and outlook, then repeats the run on <strong><code>iris.arff</code></strong> (<span class="tm">01:50:34</span>) showing red and blue cross markers separating the Iris clusters visually before wrapping up the Explorer tour at <span class="tm">01:52:31</span>.</p>
+</div></article>
+</div></section>
+
+<!-- CHAPTER H -->
+<section class="part hx8" id="part-h" style="--st:#D9607A"><div class="band"><div class="wrap band-in"><div aria-hidden="true" class="pl">H</div><div><div class="pr">Layer 8 of 8 &middot; 01:52:31 &ndash; 01:57:19 &middot; 4 min 48 s &middot; core depth 112.5 &ndash; 117.3 m</div><h2>Calendar Shock, Cumulative Final Scope &amp; Midterm Grades</h2><p>Checking the IAU academic calendar live, realizing only 1 lecture remains, ruling on the cumulative Final Exam, and previewing higher midterm grades.</p></div></div></div><div class="wrap entries">
+<article class="e" data-e="7039" data-t="6751"><div class="ts">01:52:31 <span>to 01:57:19</span><span class="ref-slide">Ref: Calendar &middot; Final &amp; Grades</span></div><div class="rail"></div><div class="b"><h3>Academic Calendar Check, Cumulative Final Ruling &amp; Midterm Report</h3>
+<p>After promising interactive polls next week, students point out there is only <strong>one lecture left</strong> in the term (<span class="tm">01:53:05</span>). Pulling up the official IAU academic calendar live on screen (<span class="tm">01:53:38</span>&ndash;<span class="tm">01:54:50</span>), Dr. Bulut sees Week 13 / Dec 08 marks the final lecture session &mdash; visibly surprised because he still hoped to cover <strong>Artificial Neural Networks (ANN), Convolutional Neural Networks (CNN), Big Data structures, and Ensemble Methods (Bagging, Boosting, Random Forests)</strong> across three more sessions. Even with one missed week, he confirms the class is right on pace compared to prior cohorts, then answers the final chat questions:</p>
+<div class="notice-callout">
+<div class="callout-head">
+<span class="notice-badge">NOTICE &middot; FINAL EXAM SCOPE &amp; MIDTERM GRADES</span>
+<span class="callout-time">01:55:26 &middot; Official End-of-Term Announcement</span>
+</div>
+<p>When asked whether the Final Exam covers only post-midterm material, Dr. Bulut rules unequivocally: <mark>&ldquo;The whole term, not just after the midterm &mdash; definitely the whole term.&rdquo;</mark> Regarding <strong>Midterm Grades</strong>, he has finished checking scripts alongside teaching assistants reconciling missing papers, confirms grades should publish the very next day, and adds encouraging news: overall class accuracy and performance are higher than expected.</p>
+</div>
+<p>Stopping the recorder at <span class="tm">01:56:52</span>, he remains open on the channel to support students with individual questions before signing off at <span class="tm">01:57:19</span>.</p>
+</div></article>
+</div></section>
+
+<!-- CURATED LAB RESOURCES -->
+<section class="ref wrap" id="video-lab"><span id="recommended-lab"></span>
+<h2 class="plain">Curated Video &amp; Exploration Lab</h2>
+<p class="lede">Verified documentation, benchmark datasets, and neural-network preview videos from Dr. Faruk Bulut&rsquo;s Week 9/10 curriculum guides connecting today&rsquo;s live WEKA lab to next week&rsquo;s ANN/MLP session.</p>
+<div class="lab-cards">
+<div class="lab-card featured">
+<div class="lab-badge">University of Waikato &middot; Wiki</div>
+<h3>WEKA Documentation &amp; Explorer Guide</h3>
+<p>Official Waikato WEKA Wiki covering Preprocess filters (<code>ReplaceMissingValues</code>, <code>Normalize</code>), <code>J48</code>, <code>IBk</code>, and <code>SimpleKMeans</code> workflows demonstrated live.</p>
+<a class="lab-link" href="https://waikato.github.io/weka-wiki/" rel="noopener" target="_blank">Read WEKA Wiki &rarr;</a>
+</div>
+<div class="lab-card featured">
+<div class="lab-badge">University of Waikato &middot; Software</div>
+<h3>Official WEKA Project Portal</h3>
+<p>Official University of Waikato download site and ARFF dataset format specification for running Explorer experiments locally.</p>
+<a class="lab-link" href="https://www.cs.waikato.ac.nz/ml/weka/" rel="noopener" target="_blank">Visit Official Site &rarr;</a>
+</div>
+<div class="lab-card">
+<div class="lab-badge">UCI Repository &middot; 1936 Dataset</div>
+<h3>Fisher&rsquo;s Iris Flower Dataset (150 Rows)</h3>
+<p>Original botanical measurements (sepal &amp; petal length/width across <em>Setosa</em>, <em>Versicolor</em>, <em>Virginica</em>) analyzed live in Hour 2.</p>
+<a class="lab-link" href="https://archive.ics.uci.edu/dataset/53/iris" rel="noopener" target="_blank">View UCI Dataset &rarr;</a>
+</div>
+<div class="lab-card">
+<div class="lab-badge">scikit-learn &middot; Clustering</div>
+<h3>Clustering &amp; Shape Benchmarks</h3>
+<p>Reference comparison of K-Means, Hierarchical Agglomerative clustering, DBSCAN, OPTICS, and Gaussian Mixture behavior across crescent data.</p>
+<a class="lab-link" href="https://scikit-learn.org/stable/modules/clustering.html" rel="noopener" target="_blank">Read Scikit-Learn Docs &rarr;</a>
+</div>
+<div class="lab-card">
+<div class="lab-badge">3Blue1Brown &middot; Next Week Preview</div>
+<h3>But What Is a Neural Network?</h3>
+<p>Visual introduction from Week 10&rsquo;s guide preparing for next week&rsquo;s final lecture on Artificial Neural Networks and Multilayer Perceptrons (<code>Week10.pdf</code>).</p>
+<a class="lab-link" href="https://www.youtube.com/watch?v=aircAruvnKk" rel="noopener" target="_blank">Watch on YouTube &rarr;</a>
+</div>
+<div class="lab-card">
+<div class="lab-badge">StatQuest &middot; Next Week Preview</div>
+<h3>Neural Networks Part 1: Inside the Black Box</h3>
+<p>Josh Starmer&rsquo;s step-by-step intuitive guide to weights, biases, activation functions, and forward propagation assigned in Week 10&rsquo;s resource sheet.</p>
+<a class="lab-link" href="https://www.youtube.com/watch?v=CqOfi41LfDw" rel="noopener" target="_blank">Watch on YouTube &rarr;</a>
+</div>
+</div>
+</section>
+
+<!-- GLOSSARY SECTION -->
+<section class="ref wrap" id="terms">
+<h2 class="plain">Terms, in order of appearance</h2>
+<p class="lede">Key technical terms and live WEKA Explorer controls stamped chronologically from the <code>01.12.26.srt</code> Lecture 10 recording.</p>
+<div class="terms">
+<div class="term"><b>Hard vs. Soft Clustering</b><span class="tm">00:10:24</span><span>Crisp single-cluster assignment (e.g. Group A) vs. probabilistic split memberships (70% A / 30% B).</span></div>
+<div class="term"><b>Centroid Averaging</b><span class="tm">00:17:33</span><span>Updating a cluster center by computing the separate arithmetic mean of each coordinate axis (e.g. <code>(5, 5)</code>).</span></div>
+<div class="term"><b>DBSCAN</b><span class="tm">00:31:58</span><span>Density-Based Spatial Clustering of Applications with Noise; detects curved crescents using \(\varepsilon\) radius without predefining \(K\).</span></div>
+<div class="term"><b>Expectation-Maximization (EM)</b><span class="tm">00:27:38</span><span>Probabilistic density clustering outputting graded affiliation scores (0% to 100%).</span></div>
+<div class="term"><b>Support &amp; Confidence</b><span class="tm">00:33:13</span><span>Rule metrics measuring joint itemset frequency (\(\text{count}(X \cap Y)/N\)) vs. conditional frequency (\(\text{count}(X \cap Y)/\text{count}(X)\)).</span></div>
+<div class="term"><b>ARFF Format</b><span class="tm">00:41:40</span><span>Attribute-Relation File Format: WEKA&rsquo;s native structured dataset file (alongside CSV, XML, and JSON).</span></div>
+<div class="term"><b>ZeroR Classifier</b><span class="tm">00:43:27</span><span>Zero-Rule baseline always predicting the majority class (<code>70%</code> on 70/30 cats vs. dogs; <code>64.3%</code> on Weather).</span></div>
+<div class="term"><b>IBk (k-NN in WEKA)</b><span class="tm">00:44:59</span><span>Instance-Based classifier using \(k\) nearest neighbors (odd \(k\) chosen to avoid tie votes).</span></div>
+<div class="term"><b>J48 Decision Tree</b><span class="tm">00:44:39</span><span>WEKA&rsquo;s implementation of the C4.5 decision tree algorithm with text and graphical visualization.</span></div>
+<div class="term"><b>WEKA Explorer</b><span class="tm">00:56:24</span><span>Graphical workbench housing Preprocess, Classify, Cluster, Associate, Select Attributes, and Visualize tabs.</span></div>
+<div class="term"><b>weather.nominal.arff</b><span class="tm">00:59:25</span><span>Classic 14-instance Play Tennis dataset (<code>9 yes</code> blue / <code>5 no</code> red) used for live WEKA demos.</span></div>
+<div class="term"><b>Unsupervised Filter</b><span class="tm">01:02:05</span><span>Preprocess transformation tool cleaning raw tables before training (compared to a car&rsquo;s oil filter).</span></div>
+<div class="term"><b>ReplaceMissingValues</b><span class="tm">01:03:31</span><span>WEKA attribute filter imputing empty cells automatically (verified live after deleting Instance #1&rsquo;s <code>sunny</code>).</span></div>
+<div class="term"><b>AddNoise Filter</b><span class="tm">01:05:42</span><span>Preprocess filter injecting synthetic perturbation (compared to minerals naturally found in tap water).</span></div>
+<div class="term"><b>Fisher&rsquo;s Iris Dataset (1936)</b><span class="tm">01:26:47</span><span>150-instance 3-class flower benchmark (Setosa, Versicolor, Virginica; 4 sepal/petal dimensions).</span></div>
+<div class="term"><b>Normalize Filter <code>[0, 1]</code></b><span class="tm">01:30:14</span><span>Min&ndash;max attribute rescaling mapping unequal ranges onto <code>[0, 1]</code> for fair distance classification.</span></div>
+<div class="term"><b>Visualize Tree</b><span class="tm">01:43:22</span><span>Graphical J48 view displaying internal split features as ellipses and terminal predictions as squares.</span></div>
+<div class="term"><b>OneR (One-Rule)</b><span class="tm">01:45:28</span><span>Single-attribute classification rule achieving <code>92%</code> accuracy on Fisher&rsquo;s Iris dataset.</span></div>
+<div class="term"><b>SimpleKMeans</b><span class="tm">01:47:54</span><span>WEKA&rsquo;s centroid clustering engine in the Cluster tab with interactive <code>Visualize cluster assignments</code>.</span></div>
+<div class="term"><b>Cumulative Final Scope</b><span class="tm">01:55:26</span><span>Confirmed ruling: Final Exam covers the entire semester (all lectures), not merely post-midterm weeks.</span></div>
+</div>
+</section>
+
+<!-- TRANSCRIPT CLEAN-UP -->
+<section class="ref wrap" id="errata">
+<h2 class="plain">Transcript clean-up</h2>
+<p class="lede">Auditory, UI, and bilingual Turkish&ndash;English transcription corrections from Dr. Faruk Bulut&rsquo;s <code>01.12.26.srt</code> Lecture 10 recording.</p>
+<div class="x tw"><table>
+<thead><tr><th>Timecode</th><th>Raw Transcript Phrasing</th><th>Rigorous Academic / UI Term</th><th>Contextual Significance</th></tr></thead>
+<tbody>
+<tr><td>00:06:02 &amp; 00:51:13</td><td>&ldquo;WECA / VECA&rdquo;</td><td><strong>WEKA (Waikato Environment for Knowledge Analysis)</strong></td><td>Whisper phonetically spelled the software suite with C/V throughout the recording.</td></tr>
+<tr><td>00:18:54</td><td>&ldquo;let&rsquo;s check wise. So eight, two, five, sum up&rdquo;</td><td><strong>Let&rsquo;s Check \(y\)&rsquo;s (Y-Coordinates)</strong></td><td>Second coordinate axis \((8 + 2 + 5)/3 = 5\) transcribed as &ldquo;wise&rdquo; in Poll #2.</td></tr>
+<tr><td>00:23:12</td><td>&ldquo;Stiblock, Cherbyshev, Mahalo Nabis&rdquo;</td><td><strong>City-Block, Chebyshev &amp; Mahalanobis</strong></td><td>Distorted speech-to-text spellings of standard distance metrics.</td></tr>
+<tr><td>00:24:06 &amp; 00:31:58</td><td>&ldquo;dense-based canning / dance based scan&rdquo;</td><td><strong>Density-Based Scanning (DBSCAN)</strong></td><td>Missing &ldquo;s&rdquo; in scanning (&ldquo;canning&rdquo;) and phonetic &ldquo;dance&rdquo; for density in Poll #3.</td></tr>
+<tr><td>00:32:55</td><td>&ldquo;according to the bias rule... X affects Y&rdquo;</td><td><strong>Bayes&rsquo; Rule / Conditional Association (\(X \to Y\))</strong></td><td>Phonetic homophone turning Bayes into &ldquo;bias&rdquo;.</td></tr>
+<tr><td>00:33:37</td><td>&ldquo;from the upper to the middle&rdquo;</td><td><strong>Proportion / Fraction Threshold (Support)</strong></td><td>Garbled ASR phrasing while introducing basket support ratios.</td></tr>
+<tr><td>00:36:09 &amp; 00:38:07</td><td>&ldquo;attendance X... denominator is the attendance&rdquo;</td><td><strong>Antecedent \(X\)</strong></td><td>Association-rule term <em>antecedent</em> transcribed repeatedly as &ldquo;attendance&rdquo;.</td></tr>
+<tr><td>00:38:50</td><td>&ldquo;contains biscuits... Eklat&rdquo;</td><td><strong>Baskets &amp; Eclat Algorithm</strong></td><td>Market &ldquo;baskets&rdquo; misheard as &ldquo;biscuits&rdquo;; Eclat spelled &ldquo;Eklat&rdquo;.</td></tr>
+<tr><td>00:44:39 &amp; 01:40:55</td><td>&ldquo;specific name, which that&rsquo;s J40A&rdquo;</td><td><strong><code>J48</code> (WEKA C4.5 Decision Tree)</strong></td><td>Pronunciation of &ldquo;forty-eight&rdquo; rendered as &ldquo;40A&rdquo;.</td></tr>
+<tr><td>00:44:59 &amp; 01:35:22</td><td>&ldquo;IBK / IBQ... K and N&rdquo;</td><td><strong><code>IBk</code> &amp; k-NN (k-Nearest Neighbors)</strong></td><td>Letter &ldquo;k&rdquo; misheard as &ldquo;Q&rdquo; during Iris demo; &ldquo;k-NN&rdquo; split into &ldquo;K and N&rdquo;.</td></tr>
+<tr><td>00:46:03</td><td>&ldquo;Naive bias is a rule here&rdquo;</td><td><strong>Na&iuml;ve Bayes Classifier</strong></td><td>Bayes homophone error immediately after discussing the Arabic word root of <em>na&iuml;ve</em>.</td></tr>
+<tr><td>00:53:46</td><td>&ldquo;search force... accept it&rdquo;</td><td><strong>SourceForge Repository</strong></td><td>SourceForge download mirror transcribed as &ldquo;search force&rdquo;.</td></tr>
+<tr><td>00:58:09</td><td>&ldquo;not x82 bits... VECA 386&rdquo;</td><td><strong>x86 (32-bit) &middot; WEKA 3.8.6</strong></td><td>Version folder <code>Weka-3-8-6</code> and 32-bit <code>x86</code> architecture under Program Files.</td></tr>
+<tr><td>01:11:41 &amp; 01:35:22</td><td>&ldquo;10 faults... 10 fault cross-validation&rdquo;</td><td><strong>10 Folds / 10-Fold Cross-Validation</strong></td><td>&ldquo;Folds&rdquo; consistently transcribed as &ldquo;faults&rdquo;.</td></tr>
+<tr><td>01:22:55</td><td>&ldquo;what about rock area... Receiving of the characteristics&rdquo;</td><td><strong>ROC Area (Receiver Operating Characteristic)</strong></td><td>ROC acronym transcribed as &ldquo;rock&rdquo;.</td></tr>
+<tr><td>01:28:34 &amp; 01:29:16</td><td>&ldquo;&Ccedil;anakkuzunlu... maximum is 1749&rdquo;</td><td><strong><em>&Ccedil;anak uzunlu&#287;u</em> (Sepal Length) &amp; Max <code>7.9</code></strong></td><td>Turkish botany term merged by ASR; Fisher&rsquo;s Iris max sepal length is <code>7.9</code> cm (&ldquo;7.9&rdquo; misheard as &ldquo;1749&rdquo;).</td></tr>
+<tr><td>01:45:05</td><td>&ldquo;metal learning other boost... boosting begging&rdquo;</td><td><strong>Meta-Learning: AdaBoost, Bagging &amp; Boosting</strong></td><td>WEKA <code>meta</code> ensemble category (&ldquo;meta&rdquo; &rarr; &ldquo;metal&rdquo;, &ldquo;AdaBoost&rdquo; &rarr; &ldquo;other boost&rdquo;, &ldquo;bagging&rdquo; &rarr; &ldquo;begging&rdquo;).</td></tr>
+</tbody>
+</table></div>
+</section>
+</main>
+
+<site-nav></site-nav>
+
+<footer class="deck-foot wrap">
+<p class="foot-credit">created by an IAU student</p>
+</footer>
+
+<!-- Application Scripts -->
+<script src="assets/js/main.js" defer></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "\\(", right: "\\)", display: false},
+        {left: "$", right: "$", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+</body>
+</html>

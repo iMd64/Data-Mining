@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/png" href="Golden Diamond Icon.png">
+<link rel="shortcut icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="Golden Diamond Icon.png">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>Data Mining Week 11 Log</title>
+<!-- Typography & Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&amp;family=JetBrains+Mono:wght@400;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Spline+Sans:wght@300..700&amp;family=Spline+Sans+Mono:wght@400..600&amp;display=swap" rel="stylesheet"/>
+<!-- KaTeX Mathematics Rendering Engine -->
+<link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" rel="stylesheet"/>
+<script crossorigin="anonymous" defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script crossorigin="anonymous" defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<!-- Unified Application Stylesheet -->
+<link href="assets/css/main.css?v=2.3" rel="stylesheet"/>
+<!-- Instant Theme Initializer (prevents FOUT) -->
+<script src="assets/js/theme-init.js"></script>
+<style>
+/* United Calm Cyan Notice Callout */
+.notice-callout {
+  background: var(--paper-2);
+  border-left: 3.5px solid #0284C7;
+  border-radius: 0 6px 6px 0;
+  padding: 0.95rem 1.15rem;
+  margin: 1.25rem 0;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.notice-callout .callout-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.4rem;
+  flex-wrap: wrap;
+}
+.notice-callout .notice-badge {
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0284C7;
+}
+.notice-callout .callout-time {
+  font-family: var(--f-mono);
+  font-size: 0.76rem;
+  color: var(--ink-2);
+}
+.notice-callout p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+:root[data-theme="dark"] .notice-callout {
+  border-left-color: #38BDF8;
+}
+:root[data-theme="dark"] .notice-callout .notice-badge {
+  color: #38BDF8;
+}
+
+/* Disabled AI PDF Placeholder Button */
+.deck-pdf-btn.is-disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: auto;
+}
+.deck-pdf-btn.is-disabled:hover {
+  background: #0f172a;
+  color: #f8fafc;
+  border-color: #334155;
+  box-shadow: none;
+}
+:root[data-theme="light"] .deck-pdf-btn.is-disabled:hover {
+  background: #E6EBE4 !important;
+  color: #0E1A17 !important;
+  border-color: #B2C0B8 !important;
+  box-shadow: none !important;
+}
+
+/* Foot Credit */
+.foot-credit {
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  color: var(--ink-2);
+  margin-top: 0.6rem;
+  letter-spacing: 0.04em;
+  opacity: 0.85;
+}
+</style>
+  <script src="components/navbar.js" defer></script>
+</head>
+<body>
+<header class="deck"><div class="wrap">
+<button aria-label="Toggle Lecture Directory" class="deck-nav-btn" id="sidebar-toggle-btn" title="Toggle Navigation Menu (Shortcut: [ or \)"><svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24" width="14"><line x1="3" x2="21" y1="12" y2="12"></line><line x1="3" x2="21" y1="6" y2="6"></line><line x1="3" x2="21" y1="18" y2="18"></line></svg><span>LECTURES</span></button>
+<span class="clock" id="clock">00:00:00</span><span class="dpt" id="dpt">0.0 m</span><div aria-hidden="true" class="tape"><a class="seg hx1" data-e="1399" data-s="0" href="#part-a" style="--d:1399;--st:#A9825A" title="Iris Preprocess Filters &amp; 7-Classifier Benchmark"></a>
+<a class="seg hx2" data-e="1841" data-s="1399" href="#part-b" style="--d:442;--st:#D0814F" title="Unlabelled Iris Clustering: SimpleKMeans, EM &amp; Hierarchical"></a>
+<a class="seg hx3" data-e="2545" data-s="1841" href="#part-c" style="--d:704;--st:#E0B04A" title="Breast Cancer Dataset &amp; Apriori Association Rules"></a>
+<a class="seg hx4" data-e="4449" data-s="2545" href="#part-d" style="--d:1904;--st:#3FB5A5" title="Feature Selection, Benchmarking Term, Visualize &amp; Break"></a>
+<a class="seg hx5" data-e="5494" data-s="4449" href="#part-e" style="--d:1045;--st:#6F9ADB" title="UCI ML Repository, Kaggle Datasets &amp; Tabular vs. Temporal Data"></a>
+<a class="seg hx6" data-e="6035" data-s="5494" href="#part-f" style="--d:541;--st:#A98BD6" title="AI/ML Ecosystem Libraries &amp; The LEGO Engineering Paradigm"></a>
+<a class="seg hx7" data-e="6985" data-s="6035" href="#part-g" style="--d:950;--st:#8FBF7A" title="The Last Lecture Deck: Polls 1–3, Perceptrons &amp; AI Taxonomy"></a>
+<a class="seg hx8" data-e="7790" data-s="6985" href="#part-h" style="--d:805;--st:#D9607A" title="Midterm Praise, Final Exam Blueprint &amp; Closing Polls 10–12"></a>
+<span class="play" id="play"></span></div><span class="total">/ 02:09:50</span><div class="deck-pdf-wrap">
+<span aria-disabled="true" aria-label="AI PDF Notes coming soon" class="deck-nav-btn deck-pdf-btn is-disabled" id="pdf-external-btn" role="button" tabindex="0">
+<svg fill="none" height="13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24" width="13">
+<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+<polyline points="14 2 14 8 20 8"></polyline>
+<line x1="16" x2="8" y1="13" y2="13"></line>
+<line x1="16" x2="8" y1="17" y2="17"></line>
+<polyline points="10 9 9 9 8 9"></polyline>
+</svg>
+<span>AI PDF &middot; SOON</span>
+</span>
+<div class="deck-pdf-popover" role="tooltip">
+<div class="pop-head">
+<span class="pop-badge">AI STUDY SYNTHESIS</span>
+<span class="pop-wk">WEEK 11 &middot; COMING SOON</span>
+</div>
+<p class="pop-body">
+      The downloadable AI Study Notes PDF covering Lecture 11 (&ldquo;The Last Lecture&rdquo;: advanced WEKA workbench lab, UCI/Kaggle repositories, and <code>The_Last_Lecture.pptx</code>) is pending generation and upload.
+    </p>
+<div class="pop-disclaimer">
+<span class="pop-disc-icon">⚠️</span>
+<div class="pop-disc-text">
+<strong>Disclaimer:</strong> Study logs are synthesized for accelerated revision. Always cross-reference with official course slides and university announcements.
+      </div>
+</div>
+</div>
+</div></div></header>
+<main><section class="hero"><div class="wrap">
+<div class="eyebrow">Data mining &middot; Week 11 (Calendar W13 &middot; 08.12.26) &middot; The Last Lecture &middot; 02:09:50</div>
+<h1>the last<br/><span class="c">lecture &amp; lab</span><span aria-hidden="true" class="dia"></span></h1>
+<div class="lead"><p><span class="tm">00:00:00</span> &ldquo;Hello guys, this is the last lecture &mdash; we are on the verge of completion of ending the semester.&rdquo; Across this 130-minute capstone session closing the SEN 431 term, Dr. Faruk Bulut first connects remotely into WEKA 3.8.6 for an end-to-end practical laboratory spanning Iris normalization, 7-classifier benchmarking, unlabelled K-Means/EM/Hierarchical clustering, breast-cancer <code>Apriori</code> association rules, <code>InfoGain</code> feature selection, and <code>10&times;10</code> scatterplot visualization. In Hour 2, he tours the <strong>UCI ML Repository</strong> and <strong>Kaggle</strong>, draws the line between <strong>tabular (static)</strong> and <strong>temporal (time-series)</strong> biomedical data, surveys Python/big-data ML libraries as LEGO bricks, speed-runs Artificial Neural Networks from <code>The_Last_Lecture.pptx</code> (excluding ANN/DL from the Final Exam), and sets the complete Final Exam blueprint.<small>Timeline runs continuously from 00:00:00 to 02:09:50 (Calendar Week 13 &middot; Lecture 11). 1 minute = 1 metre of core depth.</small></p>
+</div>
+<div class="survey"><div class="corewrap"><div aria-hidden="true" class="core"><a class="seg hx1" data-e="1399" data-s="0" href="#part-a" style="--d:1399;--st:#A9825A" title="Iris Preprocess Filters &amp; 7-Classifier Benchmark">A</a>
+<a class="seg hx2" data-e="1841" data-s="1399" href="#part-b" style="--d:442;--st:#D0814F" title="Unlabelled Iris Clustering: SimpleKMeans, EM &amp; Hierarchical">B</a>
+<a class="seg hx3" data-e="2545" data-s="1841" href="#part-c" style="--d:704;--st:#E0B04A" title="Breast Cancer Dataset &amp; Apriori Association Rules">C</a>
+<a class="seg hx4" data-e="4449" data-s="2545" href="#part-d" style="--d:1904;--st:#3FB5A5" title="Feature Selection, Benchmarking Term, Visualize &amp; Break">D</a>
+<a class="seg hx5" data-e="5494" data-s="4449" href="#part-e" style="--d:1045;--st:#6F9ADB" title="UCI ML Repository, Kaggle Datasets &amp; Tabular vs. Temporal Data">E</a>
+<a class="seg hx6" data-e="6035" data-s="5494" href="#part-f" style="--d:541;--st:#A98BD6" title="AI/ML Ecosystem Libraries &amp; The LEGO Engineering Paradigm">F</a>
+<a class="seg hx7" data-e="6985" data-s="6035" href="#part-g" style="--d:950;--st:#8FBF7A" title="The Last Lecture Deck: Polls 1–3, Perceptrons &amp; AI Taxonomy">G</a>
+<a class="seg hx8" data-e="7790" data-s="6985" href="#part-h" style="--d:805;--st:#D9607A" title="Midterm Praise, Final Exam Blueprint &amp; Closing Polls 10–12">H</a>
+</div></div><ol class="legend"><li><a class="hx1" href="#part-a" style="--st:#A9825A"><span class="l">A</span><span><b>Iris Preprocess &amp; Multi-Classifier Benchmark</b><small>00:00:00 &ndash; 00:23:19 &middot; 23 min 19 s &middot; 0.0 m deep</small></span></a></li>
+<li><a class="hx2" href="#part-b" style="--st:#D0814F"><span class="l">B</span><span><b>Unlabelled Iris Clustering: K-Means, EM &amp; Trees</b><small>00:23:19 &ndash; 00:30:41 &middot; 7 min 22 s &middot; 23.3 m deep</small></span></a></li>
+<li><a class="hx3" href="#part-c" style="--st:#E0B04A"><span class="l">C</span><span><b>Breast Cancer Dataset &amp; Apriori Association Rules</b><small>00:30:41 &ndash; 00:42:25 &middot; 11 min 44 s &middot; 30.7 m deep</small></span></a></li>
+<li><a class="hx4" href="#part-d" style="--st:#3FB5A5"><span class="l">D</span><span><b>Feature Selection, Benchmarking Term, Visualize &amp; Break</b><small>00:42:25 &ndash; 01:14:09 &middot; 31 min 44 s &middot; 42.4 m deep</small></span></a></li>
+<li><a class="hx5" href="#part-e" style="--st:#6F9ADB"><span class="l">E</span><span><b>UCI ML Repository, Kaggle &amp; Tabular vs. Temporal Data</b><small>01:14:09 &ndash; 01:31:34 &middot; 17 min 25 s &middot; 74.2 m deep</small></span></a></li>
+<li><a class="hx6" href="#part-f" style="--st:#A98BD6"><span class="l">F</span><span><b>AI/ML Libraries Ecosystem &amp; The LEGO Paradigm</b><small>01:31:34 &ndash; 01:40:35 &middot; 9 min 01 s &middot; 91.6 m deep</small></span></a></li>
+<li><a class="hx7" href="#part-g" style="--st:#8FBF7A"><span class="l">G</span><span><b>The Last Lecture Deck: Polls 1&ndash;3, Perceptrons &amp; AI Taxonomy</b><small>01:40:35 &ndash; 01:56:25 &middot; 15 min 50 s &middot; 100.6 m deep</small></span></a></li>
+<li><a class="hx8" href="#part-h" style="--st:#D9607A"><span class="l">H</span><span><b>Midterm Praise, Final Exam Blueprint &amp; Closing Polls</b><small>01:56:25 &ndash; 02:09:50 &middot; 13 min 25 s &middot; 116.4 m deep</small></span></a></li>
+</ol>
+<dl class="glance"><dt>Recording</dt><dd>08.12.26 Online Lecture (02:09:50 &middot; Calendar Week 13 / Lecture 11)</dd><dt>Course</dt><dd>SEN 431 Data Mining, Week 11 (&ldquo;The Last Lecture&rdquo;)</dd><dt>Live WEKA 3.8.6 Lab</dt><dd><code>iris.arff</code> (150 rows), <code>breast-cancer.arff</code> (286 rows, 10 attributes) across all Explorer tabs</dd><dt>Repos &amp; Slide Deck</dt><dd>UCI ML Repository, Kaggle Datasets &amp; <code>The_Last_Lecture.pptx</code> (39 slides; Polls 1&ndash;3 &amp; 10&ndash;12 live)</dd><dt>Final Exam Blueprint</dt><dd><strong>Cumulative (60% weight)</strong> &mdash; whole term incl. WEKA; open-ended &amp; calculation only (no calculator; 75&ndash;80 min)</dd><dt>Final Exclusion</dt><dd><strong>Excluded:</strong> Artificial Neural Networks, Perceptrons, MLPs, Activation Functions &amp; Deep Learning</dd></dl>
+</div></div></section>
+
+<!-- CHAPTER A -->
+<section class="part hx1" id="part-a" style="--st:#A9825A"><div class="band"><div class="wrap band-in"><div aria-hidden="true" class="pl">A</div><div><div class="pr">Layer 1 of 8 &middot; 00:00:00 &ndash; 00:23:19 &middot; 23 min 19 s &middot; core depth 0.0 &ndash; 23.3 m</div><h2>Iris Preprocess &amp; Multi-Classifier Benchmark</h2><p>Opening the final lecture in WEKA 3.8.6 Explorer with iris.arff, deleting values to test ReplaceMissingValues and Normalize, and benchmarking 7 classifiers to explore the No-Free-Lunch principle.</p></div></div></div><div class="wrap entries">
+<article class="e" data-e="328" data-t="0"><div class="ts">00:00:00 <span>to 00:05:28</span><span class="ref-slide">Ref: WEKA Explorer &middot; iris.arff</span></div><div class="rail"></div><div class="b"><h3>Last-Lecture Roadmap &amp; Loading <code>iris.arff</code> in WEKA 3.8.6</h3>
+<p>Opening the final session of the semester (&ldquo;Hello guys, this is the last lecture&rdquo;), Dr. Faruk Bulut initially outlines two goals: covering <strong>Artificial Neural Networks / Multi-Layer Perceptrons</strong> (the basis of deep learning) and running extensive practical labs in <strong>WEKA</strong>. Polls check who has downloaded and installed <code>Weka-3-8-6</code> before he jumps straight into his remote machine&rsquo;s <strong>Explorer</strong> GUI at <span class="tm">00:02:42</span>.</p>
+<p>Navigating <code>C:\Program Files\Weka-3-8-6\data\</code> (<span class="tm">00:03:51</span>), he loads Fisher&rsquo;s <strong><code>iris.arff</code></strong> containing <code>150</code> instances and <code>5</code> features: four numeric attributes (<em>sepal length, sepal width, petal length, petal width</em>) and the <code>class</code> label dividing the <code>150</code> flowers across three botanical species &mdash; <em>Iris-setosa</em>, <em>Iris-versicolor</em>, and <em>Iris-virginica</em> &mdash; while answering an early chat question from Sabri Demir.</p>
+</div></article>
+<article class="e" data-e="547" data-t="328"><div class="ts">00:05:28 <span>to 00:09:07</span><span class="ref-slide">Ref: Preprocess Filters</span></div><div class="rail"></div><div class="b"><h3>Destructive Editing Test: <code>ReplaceMissingValues</code> &amp; <code>Normalize</code></h3>
+<p>Clicking the <strong><code>Edit...</code></strong> viewer at <span class="tm">00:05:28</span>, Dr. Bulut intentionally deletes three numeric cells across three separate instances to simulate missing real-world measurements. Choosing <code>Choose &rarr; unsupervised &rarr; attribute &rarr; ReplaceMissingValues</code> and clicking <strong>Apply</strong> automatically imputes replacement numbers back into those blank cells (<span class="tm">00:07:04</span>).</p>
+<p>Next, he toggles <strong><code>Normalize</code></strong> and <strong><code>Undo</code></strong> (<span class="tm">00:07:29</span>&ndash;<span class="tm">00:08:28</span>) so students can contrast the uneven raw Iris ranges &mdash; sepal length <code>4.3 &ndash; 7.9</code>, sepal width <code>2.0 &ndash; 4.4</code>, and petal length <code>1.0 &ndash; 6.9</code> &mdash; against the normalized interval <strong><code>[0, 1]</code></strong>, underscoring that all preprocess filters serve to prepare dirty tables cleanly before any downstream modeling.</p>
+</div></article>
+<article class="e" data-e="980" data-t="547"><div class="ts">00:09:07 <span>to 00:16:20</span><span class="ref-slide">Ref: Classify Tab &middot; 10-Fold CV</span></div><div class="rail"></div><div class="b"><h3>Live Iris Classifier Runs &amp; Confirming WEKA Exam Questions</h3>
+<p>Moving to the <strong><code>Classify</code></strong> tab under 10-fold cross-validation (<span class="tm">00:09:07</span>), Dr. Bulut starts with <strong><code>ZeroR</code></strong>, establishing a <code>33%</code> baseline accuracy ceiling across the three equal classes. Clicking <strong><code>lazy &rarr; IBk</code></strong> (default <code>KNN = 1</code>, after hovering to view its tooltip) jumps total accuracy to <strong><code>95%</code></strong> (<span class="tm">00:10:28</span>).</p>
+<p>Selecting <strong><code>bayes &rarr; NaiveBayes</code></strong> yields <strong><code>94%</code></strong> (<span class="tm">00:11:33</span>). When he asks the class to type <code>NB</code> to confirm they matched his steps, only Onur and 5&ndash;7 out of 78 attendees reply, while students ask whether WEKA will appear on the final &mdash; drawing an immediate <span class="tm">00:11:53</span> confirmation: <mark>&ldquo;Yes, I&rsquo;m going to ask!&rdquo;</mark> He then selects <strong><code>trees &rarr; J48</code></strong> (pruned tree, <strong><code>5</code> leaves</strong>, <strong><code>144 / 150 = 96%</code></strong>) and right-clicks <strong><code>Visualize tree</code></strong> (<span class="tm">00:13:39</span>), noting that tree rectangles represent terminal leaf solutions.</p>
+</div></article>
+<article class="e" data-e="1399" data-t="980"><div class="ts">00:16:20 <span>to 00:23:19</span><span class="ref-slide">Ref: Metrics &middot; No-Free-Lunch</span></div><div class="rail"></div><div class="b"><h3>F-Measure, MCC, Empirical Lab Method &amp; No-Free-Lunch Rule</h3>
+<p>After a quick remote-session reconnect (<span class="tm">00:16:20</span>&ndash;<span class="tm">00:17:02</span>) and fixing a frozen screen share (<span class="tm">00:17:56</span>&ndash;<span class="tm">00:18:07</span>), Dr. Bulut inspects <strong>F-Measure</strong> (harmonic mean of Precision and Recall), <strong>MCC</strong> (Matthews Correlation Coefficient &mdash; closer to <code>1</code> means better classification), and the <code>3&times;3</code> Iris confusion matrix (<code>A = setosa</code>, <code>B = versicolor</code>, <code>C = virginica</code>).</p>
+<p>Pausing at <span class="tm">00:19:08</span>, he derives an essential empirical data-science rule: just like running lab experiments, there is <strong>no universal winning classifier</strong> for all datasets &mdash; accuracy depends on dataset structure and meta-features, so practitioners test algorithms one by one. Even when lazy <strong>k-NN</strong> scores near the top, it builds no trained hypothesis and can prove too slow at inference time. Finishing the benchmark sweep with <strong><code>rules &rarr; OneR</code></strong> (<code>92%</code>), <strong><code>meta &rarr; AdaBoost</code></strong> (<code>95%</code>), and <strong><code>MultiClassClassifier</code></strong> (<code>96%</code>), he notes an empirical upper bound near <code>96%</code> on Iris:</p>
+<div class="x tw"><table>
+<thead><tr><th>WEKA Classifier Path</th><th>Model Category</th><th>Iris Accuracy (10-Fold CV)</th><th>Classroom Observation (<span class="tm">00:09:13 &ndash; 00:22:50</span>)</th></tr></thead>
+<tbody>
+<tr><td><code>rules &rarr; ZeroR</code></td><td>Majority Baseline</td><td><strong>33%</strong></td><td>Floor benchmark across 3 balanced flower classes (50/150 each).</td></tr>
+<tr><td><code>rules &rarr; OneR</code></td><td>Single-Rule Learner</td><td><strong>92%</strong></td><td>One decision rule drops accuracy relative to full trees/ensembles.</td></tr>
+<tr><td><code>bayes &rarr; NaiveBayes</code></td><td>Probabilistic Bayes</td><td><strong>94%</strong></td><td>Statistical classifier; 5&ndash;7 students confirmed typing <code>NB</code>.</td></tr>
+<tr><td><code>lazy &rarr; IBk</code> (<code>k=1</code>)</td><td>Instance-Based k-NN</td><td><strong>95%</strong></td><td>Strong accuracy, but stores instances with no parametric hypothesis.</td></tr>
+<tr><td><code>meta &rarr; AdaBoost</code></td><td>Boosting Ensemble</td><td><strong>95%</strong></td><td>Competitive meta-classifier hovering just below the 96% cap.</td></tr>
+<tr><td><code>trees &rarr; J48</code></td><td>Pruned C4.5 Tree</td><td><strong>96%</strong> (<code>144/150</code>)</td><td>Pruned tree with <code>5</code> leaves; inspectable via <code>Visualize tree</code>.</td></tr>
+<tr><td><code>meta &rarr; MultiClassClassifier</code></td><td>Meta Wrapper</td><td><strong>96%</strong></td><td>Confirms ~96% upper performance bound across standard WEKA runs on Iris.</td></tr>
+</tbody>
+</table></div>
+</div></article>
+</div></section>
+
+<!-- CHAPTER B -->
+<section class="part hx2" id="part-b" style="--st:#D0814F"><div class="band"><div class="wrap band-in"><div aria-hidden="true" class="pl">B</div><div><div class="pr">Layer 2 of 8 &middot; 00:23:19 &ndash; 00:30:41 &middot; 7 min 22 s &middot; core depth 23.3 &ndash; 30.7 m</div><h2>Unlabelled Iris Clustering: K-Means, EM &amp; Trees</h2><p>Removing the Iris class column in Preprocess to force true unsupervised learning, comparing K=2 vs. K=3 SimpleKMeans partitions, Expectation-Maximization (5 auto-clusters), and Hierarchical dendrograms.</p></div></div></div><div class="wrap entries">
+<article class="e" data-e="1568" data-t="1399"><div class="ts">00:23:19 <span>to 00:26:08</span><span class="ref-slide">Ref: Preprocess &rarr; Remove Class</span></div><div class="rail"></div><div class="b"><h3>Stripping the <code>class</code> Label for True Unsupervised Clustering</h3>
+<p>Turning to the <strong><code>Cluster</code></strong> tab at <span class="tm">00:23:19</span>, Dr. Bulut decides to cluster Iris strictly without supervision: even though humans know the <em>Setosa/Versicolor/Virginica</em> labels, clustering should discover structure purely from measurements. Jumping back to <strong><code>Preprocess</code></strong> (<span class="tm">00:24:18</span>&ndash;<span class="tm">00:25:54</span>), he selects the <code>class</code> attribute and clicks <strong><code>Remove</code></strong>, leaving <code>4</code> numeric attributes across <code>150</code> unlabelled flowers. Only 4 out of 82 students type <code>done</code> in chat to confirm they followed the step.</p>
+</div></article>
+<article class="e" data-e="1741" data-t="1568"><div class="ts">00:26:08 <span>to 00:29:01</span><span class="ref-slide">Ref: Cluster &middot; SimpleKMeans</span></div><div class="rail"></div><div class="b"><h3><code>SimpleKMeans</code> Cluster Counts (<code>K=2</code> vs. <code>K=3</code>) &amp; Visual Assignments</h3>
+<p>Opening <strong><code>SimpleKMeans</code></strong> on the unlabelled 4-feature table, Dr. Bulut first runs <strong><code>numClusters = 2</code></strong> (<span class="tm">00:26:54</span>), splitting the <code>150</code> flowers into <strong><code>100</code> and <code>50</code> instances</strong>, then right-clicks <strong><code>Visualize cluster assignments</code></strong> to display an orange-versus-blue 2D scatter plot along chosen feature axes.</p>
+<p>Changing parameter <code>K</code> from <code>2</code> to <strong><code>3</code></strong> (<span class="tm">00:28:10</span>) re-partitions the instances into counts of <strong><code>61</code>, <code>50</code>, and <code>39</code></strong>, rendered visually as orange, blue, and green clusters &mdash; illustrating how K-Means relies entirely on the user-specified \(K\) parameter to slice the feature space.</p>
+</div></article>
+<article class="e" data-e="1841" data-t="1741"><div class="ts">00:29:01 <span>to 00:30:41</span><span class="ref-slide">Ref: EM &amp; HierarchicalClusterer</span></div><div class="rail"></div><div class="b"><h3>Automatic <code>EM</code> Clustering (5 Clusters) &amp; <code>HierarchicalClusterer</code> Dendrograms</h3>
+<p>Testing two contrasting unsupervised engines next (<span class="tm">00:29:01</span>&ndash;<span class="tm">00:30:41</span>), Dr. Bulut demonstrates how algorithm family dictates cluster granularity and visual interpretation:</p>
+<div class="x cmp">
+<div class="col">
+<h4><code>SimpleKMeans</code></h4>
+<ul class="rows">
+<li><span class="tm">Control</span><span>Requires user-chosen \(K\) ahead of time (<code>K=2</code> &rarr; 100/50; <code>K=3</code> &rarr; 61/50/39).</span></li>
+<li><span class="tm">Visual</span><span>Right-click &rarr; <code>Visualize cluster assignments</code> shows color-coded 2D projections.</span></li>
+</ul>
+</div>
+<div class="col">
+<h4><code>EM</code> (Expectation-Maximization)</h4>
+<ul class="rows">
+<li><span class="tm">Discovery</span><span>Automatically estimates cluster count directly from distribution statistics: chose <strong>5 clusters</strong> on unlabelled Iris.</span></li>
+<li><span class="tm">Visual</span><span>Rendered five distinct point groups (turquoise, dark gray, orange, green, etc.).</span></li>
+</ul>
+</div>
+<div class="col">
+<h4><code>HierarchicalClusterer</code></h4>
+<ul class="rows">
+<li><span class="tm">Structure</span><span>Builds nested bottom-up merges without fixing a flat partition count upfront.</span></li>
+<li><span class="tm">Visual</span><span>Right-click &rarr; <strong><code>Visualize tree</code></strong> opens the full branching dendrogram tree.</span></li>
+</ul>
+</div>
+</div>
+</div></article>
+</div></section>
+
+<!-- CHAPTER C -->
+<section class="part hx3" id="part-c" style="--st:#E0B04A"><div class="band"><div class="wrap band-in"><div aria-hidden="true" class="pl">C</div><div><div class="pr">Layer 3 of 8 &middot; 00:30:41 &ndash; 00:42:25 &middot; 11 min 44 s &middot; core depth 30.7 &ndash; 42.4 m</div><h2>Breast Cancer Dataset &amp; Apriori Association Rules</h2><p>Loading the 286-patient hospital breast cancer dataset, running Apriori in WEKA's Associate tab, dissecting 3-antecedent clinical rules, and translating association mining to retail shelf redesign.</p></div></div></div><div class="wrap entries">
+<article class="e" data-e="2152" data-t="1841"><div class="ts">00:30:41 <span>to 00:35:52</span><span class="ref-slide">Ref: breast-cancer.arff (286 rows)</span></div><div class="rail"></div><div class="b"><h3>Loading <code>breast-cancer.arff</code> &amp; The Domino Effect of Medical Attributes</h3>
+<p>Moving to WEKA&rsquo;s <strong><code>Associate</code></strong> tab (<span class="tm">00:30:41</span>), Dr. Bulut reloads a nominal medical file suited to frequent itemset mining: <strong><code>breast-cancer.arff</code></strong> (after another quick remote reconnect at <span class="tm">00:32:15</span>). Collected ethically from hospital patients with permission (<span class="tm">00:35:17</span>), it records <strong><code>286</code> patients across <code>10</code> attributes</strong>: <code>age</code>, <code>menopause</code>, <code>tumor-size</code>, <code>inv-nodes</code>, <code>node-caps</code>, <code>deg-malig</code>, <code>breast</code>, <code>breast-quad</code>, <code>irradiat</code>, and <code>Class</code>.</p>
+<p>Using a <strong>domino chain</strong> metaphor (<span class="tm">00:34:15</span>), he explains why association rules matter even outside computer science: tumor size, patient age, and menopause may interact sequentially or jointly &mdash; non-physicians do not guess medical causality, so algorithms extract statistical co-occurrences for clinicians to evaluate.</p>
+</div></article>
+<article class="e" data-e="2405" data-t="2152"><div class="ts">00:35:52 <span>to 00:40:05</span><span class="ref-slide">Ref: Associate &middot; Apriori</span></div><div class="rail"></div><div class="b"><h3>Running <code>Apriori</code> (15 Rules) &amp; Dissecting Multi-Antecedent Clinical Rules</h3>
+<p>Running <strong><code>Apriori</code></strong> (<span class="tm">00:35:52</span>, switching <code>numRules</code> from default <code>10</code> up to <code>15</code>), Dr. Bulut copies the generated rules into Notepad to inspect Rule #1 and Rule #5 line by line:</p>
+<div class="x-math">\[(\text{inv-nodes} = \text{0--2}) \;\wedge\; (\text{irradiat} = \text{no}) \;\wedge\; (\text{Class} = \text{no-recurrence-events}) \;\Longrightarrow\; (\text{node-caps} = \text{no}) \quad \left[\frac{145}{148}\right]\]</div>
+<p>Pointing to the counts <strong><code>148</code> &rarr; <code>145</code></strong> out of <code>286</code> patients (<span class="tm">00:37:14</span>&ndash;<span class="tm">00:38:08</span>), he highlights the <strong>3-into-1</strong> pattern (\(A \wedge B \wedge C \to D\)): three clinical conditions together co-occur strongly with <code>node-caps = no</code> (nearly matching in 145 of 148 qualifying records, alongside Rule #5 reaching <code>93</code> cases involving menopause). While medical doctors interpret the biological validity of these patterns, data scientists deliver the exact statistical evidence.</p>
+</div></article>
+<article class="e" data-e="2545" data-t="2405"><div class="ts">00:40:05 <span>to 00:42:25</span><span class="ref-slide">Ref: Retail Shelf Redesign</span></div><div class="rail"></div><div class="b"><h3>From Oncology to Retail: <code>Diapers &and; Milk &rarr; Apples</code> Shelf Redesign</h3>
+<p>Translating the exact same <code>Apriori</code> output structure back into retail market-basket strategy (<span class="tm">00:40:05</span>&ndash;<span class="tm">00:41:57</span>), Dr. Bulut maps multi-antecedent rules onto shopping aisles: if <strong><code>Diapers</code> and <code>Milk</code></strong> appear together across <code>167</code> transactions that also buy <strong><code>Apples</code></strong> (parents preparing healthy baby apple juice!), a store manager should intentionally place apples right beside diapers and milk to boost cross-selling profitability.</p>
+<p>Even with clinical data we do not interpret medically ourselves, <mark>&ldquo;we are redesigning the market shelves by these given association rules&rdquo;</mark> &mdash; showing how identical quantitative outputs support real decisions in both hospitals and supermarkets.</p>
+</div></article>
+</div></section>
+
+<!-- CHAPTER D -->
+<section class="part hx4" id="part-d" style="--st:#3FB5A5"><div class="band"><div class="wrap band-in"><div aria-hidden="true" class="pl">D</div><div><div class="pr">Layer 4 of 8 &middot; 00:42:25 &ndash; 01:14:09 &middot; 31 min 44 s &middot; core depth 42.4 &ndash; 74.2 m</div><h2>Feature Selection, Benchmarking Term, Visualize &amp; Break</h2><p>Ranking breast-cancer predictors via InfoGain (deg-malig vs. age), opening raw ARFF comments, defining the Benchmarking exam term, proving noise removal keeps J48 at 75%, viewing 10&times;10 plots, and break.</p></div></div></div><div class="wrap entries">
+<article class="e" data-e="2744" data-t="2545"><div class="ts">00:42:25 <span>to 00:45:44</span><span class="ref-slide">Ref: Select Attributes &middot; InfoGain</span></div><div class="rail"></div><div class="b"><h3><code>InfoGainAttributeEval</code>: Data Names <code>deg-malig</code> #1 &amp; Demotes <code>age</code></h3>
+<p>Clicking the <strong><code>Select attributes</code></strong> tab at <span class="tm">00:42:31</span>, Dr. Bulut selects <strong><code>InfoGainAttributeEval</code></strong> &mdash; explaining Information Gain as the inverse/reduction of Entropy &mdash; paired with its ranker search and clicks <strong>Start</strong>.</p>
+<p>Inspecting the ranked attribute list (<span class="tm">00:43:50</span>&ndash;<span class="tm">00:45:23</span>), <strong><code>deg-malig</code></strong> (degree of malignancy) emerges as the single strongest predictor of breast cancer recurrence, whereas <strong><code>age</code></strong> and <strong><code>menopause</code></strong> sink near the bottom of statistical importance &mdash; insights computed purely from data without medical specialization.</p>
+</div></article>
+<article class="e" data-e="3082" data-t="2744"><div class="ts">00:45:44 <span>to 00:51:22</span><span class="ref-slide">Ref: ARFF Header &middot; Exam Term</span></div><div class="rail"></div><div class="b"><h3>Opening Raw <code>breast-cancer.arff</code> &amp; The <em>Benchmarking Dataset</em> Concept</h3>
+<p>Opening <code>breast-cancer.arff</code> directly in a text editor (<span class="tm">00:45:44</span>), Dr. Bulut shows students how real datasets look on disk: rows of comma-separated patient attributes ending in a class label, preceded by <strong><code>%</code> comment headers</strong> listing citation details from the Institute of Oncology in Ljubljana (donated during the former <strong>Yugoslavia</strong> era, ~40 years ago). After another brief remote-PC reconnection (<span class="tm">00:47:37</span>&ndash;<span class="tm">00:48:10</span>), he pauses directly on a keyword inside the header:</p>
+<div class="notice-callout">
+<div class="callout-head">
+<span class="notice-badge">NOTICE &middot; EXAM TERM ALERT: BENCHMARKING DATASET</span>
+<span class="callout-time">00:48:24 &ndash; 00:50:17 &middot; Technical Terminology</span>
+</div>
+<p><mark>&ldquo;In the exam, I can ask this technical term: <strong>benchmark / benchmarking dataset</strong> (Turkish: <em>k&#305;yaslamal&#305; veri seti</em>).&rdquo;</mark> A benchmarking dataset is publicly shared and freely downloadable so researchers everywhere can run different algorithms on the exact same data and fairly compare whose classifier performs best.</p>
+</div>
+</div></article>
+<article class="e" data-e="3500" data-t="3082"><div class="ts">00:51:22 <span>to 00:58:20</span><span class="ref-slide">Ref: Cfs, PCA &amp; J48 75% Proof</span></div><div class="rail"></div><div class="b"><h3>Comparing Selectors, Sample-Size Law &amp; Live <code>J48</code> Pruning Proof (<code>75%</code>)</h3>
+<p>Testing additional selectors back in Explorer &mdash; <strong><code>CfsSubsetEval</code></strong>, <strong><code>PCA</code></strong> (Principal Component Analysis), <strong><code>GainRatio</code></strong>, and <strong><code>ClassifierAttributeEval</code></strong> (<span class="tm">00:51:25</span>&ndash;<span class="tm">00:56:25</span>) &mdash; consistently confirms that clinical features like <code>deg-malig</code> and <code>irradiat</code> carry signal while <strong><code>age</code></strong> behaves as noise alongside hypothetical irrelevant traits like height or hair color. He emphasizes two vital data-engineering principles:</p>
+<div class="x pairs">
+<div class="pair"><span class="tm">00:53:25</span><b>Sample-Size Reliability Law (&ldquo;Write it down!&rdquo;)</b><span>&ldquo;The more instances there are, the more reliable results we get.&rdquo; Small 286-row slices are merely preliminary blueprints.</span></div>
+<div class="pair"><span class="tm">00:53:59</span><b>Cohort &amp; Temporal Shift Warning</b><span>A 40-year-old Central European hospital sample reflects distinct diets, lifestyles, and genetics compared with Asian or African cohorts.</span></div>
+</div>
+<p>At <span class="tm">00:56:43</span>, Dr. Bulut proves feature selection live: removing <code>age</code> in <code>Preprocess</code> and running <strong><code>trees &rarr; J48</code></strong> scores <strong><code>75%</code></strong> accuracy &mdash; identical to the <strong><code>75%</code></strong> accuracy when keeping <code>age</code>! Stripping irrelevant attributes simplifies and purifies datasets with zero predictive loss.</p>
+</div></article>
+<article class="e" data-e="3783" data-t="3500"><div class="ts">00:58:20 <span>to 01:03:03</span><span class="ref-slide">Ref: Visualize Tab &middot; 10&times;10 Grid</span></div><div class="rail"></div><div class="b"><h3>WEKA <code>Visualize</code> Tab: <code>10&times;10</code> Matrix &amp; GUI vs. Python Coding</h3>
+<p>Clicking the <strong><code>Visualize</code></strong> tab (<span class="tm">00:58:20</span>), WEKA renders a <strong><code>10&times;10</code> grid</strong> of 2D scatter plots across every pair of breast-cancer features (prompting a quick laugh when rapid clicking spawns dozens of pop-up plot windows!). Because humans inhabit <code>3 + 1</code> (3D spatial plus time) dimensions and cannot mentally visualize 4D or 10D geometry, WEKA&rsquo;s GUI automates exploratory pairwise 2D plots in one click &mdash; whereas Python or TensorFlow requires writing custom plotting code.</p>
+</div></article>
+<article class="e" data-e="4449" data-t="3783"><div class="ts">01:03:03 <span>to 01:14:09</span><span class="ref-slide">Ref: 10-Min Intermission</span></div><div class="rail"></div><div class="b"><h3>Ten-Minute Break (Stream Left Unpaused)</h3>
+<p>Negotiating between five and ten minutes with the class (<span class="tm">01:03:03</span>&ndash;<span class="tm">01:03:53</span>), Dr. Bulut calls a <strong>10-minute intermission</strong> and leaves the virtual stream unpaused, explicitly warning students not to disconnect from the session lest the platform block them from re-entering before Hour 2.</p>
+</div></article>
+</div></section>
+
+<!-- CHAPTER E -->
+<section class="part hx5" id="part-e" style="--st:#6F9ADB"><div class="band"><div class="wrap band-in"><div aria-hidden="true" class="pl">E</div><div><div class="pr">Layer 5 of 8 &middot; 01:14:09 &ndash; 01:31:34 &middot; 17 min 25 s &middot; core depth 74.2 &ndash; 91.6 m</div><h2>UCI ML Repository, Kaggle &amp; Tabular vs. Temporal Data</h2><p>Reconnecting after the break to tour UCI ML Repository benchmark datasets (Wisconsin Breast Cancer, Zoo, Turkish Rice), Kaggle code+CSV bundles, and the static Tabular vs. Temporal time-series divide.</p></div></div></div><div class="wrap entries">
+<article class="e" data-e="5033" data-t="4449"><div class="ts">01:14:09 <span>to 01:23:53</span><span class="ref-slide">Ref: UCI ML Repository</span></div><div class="rail"></div><div class="b"><h3>Touring the UCI Machine Learning Repository (Interview Staple)</h3>
+<p>Returning at <span class="tm">01:14:09</span> after asking his son to approve the remote connection (<em>&ldquo;Mustafa tekrar ba&#287;lar m&#305;s&#305;n&rdquo;</em>), Dr. Bulut opens the <strong>UCI Machine Learning Repository</strong> (UC Irvine) &mdash; pointing to canonical benchmarks including <em>Iris</em>, <em>Heart Disease</em>, <em>Wine Quality</em>, <em>Bank Marketing</em>, <em>Student Performance</em>, and <strong>Breast Cancer Wisconsin (Diagnostic)</strong>.</p>
+<p>Inspecting Breast Cancer Wisconsin live (<span class="tm">01:15:54</span>&ndash;<span class="tm">01:18:57</span>), he highlights <strong><code>569</code> instances</strong>, <strong><code>30</code> features</strong>, a tiny <strong><code>50 KB</code></strong> footprint, and roughly <strong><code>1 million</code> downloads</strong>; opens its downloaded archive to show anonymized patient IDs (no national <em>TC Kimlik Numaras&#305;</em>!), donor metadata, and the raw <code>.data</code> file extension. Filtering UCI datasets up to <strong>63 million instances</strong> (<span class="tm">01:19:33</span>) and searching student Kenan&rsquo;s prompt <code>animal</code> &rarr; <strong><code>Zoo</code></strong> alongside rice datasets donated by Turkish scientists (<span class="tm">01:22:17</span>&ndash;<span class="tm">01:23:15</span>), he reminds students that data-engineering interviewers routinely ask where reliable public benchmark datasets live.</p>
+</div></article>
+<article class="e" data-e="5270" data-t="5033"><div class="ts">01:23:53 <span>to 01:27:50</span><span class="ref-slide">Ref: Kaggle Datasets &amp; Code</span></div><div class="rail"></div><div class="b"><h3>Touring Kaggle: Bundled Notebooks, Image Sets &amp; <code>CSV</code> Files</h3>
+<p>Switching to <strong>Kaggle</strong> (<code>K-A-G-G-L-E</code>, <span class="tm">01:23:53</span>), Dr. Bulut searches classification datasets including an animal-image collection donated by <strong>Furkan Kazan</strong> and the top-voted <strong>Breast Cancer CSV</strong> dataset. Beyond hosting downloadable files, Kaggle shines for bundling reproducible community <strong>Python notebooks/code and discussion threads</strong> alongside Excel-friendly <strong><code>.csv</code></strong> tables ready for immediate loading.</p>
+</div></article>
+<article class="e" data-e="5494" data-t="5270"><div class="ts">01:27:50 <span>to 01:31:34</span><span class="ref-slide">Ref: Tabular vs. Temporal</span></div><div class="rail"></div><div class="b"><h3>&ldquo;Write It Down!&rdquo;: Tabular (Static) vs. Temporal (Time-Series) Data</h3>
+<p>Calling for note-taking at <span class="tm">01:28:22</span> (and explicitly correcting himself from <em>&ldquo;statistical&rdquo;</em> to <strong>&ldquo;static&rdquo;</strong> at <span class="tm">01:30:49</span>), Dr. Bulut contrasts the two structural families of quantitative datasets:</p>
+<div class="x cmp">
+<div class="col">
+<h4>Tabular Data (Static Snapshot)</h4>
+<ul class="rows">
+<li><span class="tm">Definition</span><span>Fixed rows and columns of <strong>static</strong> real numbers, floats, and categories recorded without a running clock.</span></li>
+<li><span class="tm">Course Formats</span><span>Typical <code>.arff</code>, <code>.data</code>, and <code>.csv</code> tables used throughout our WEKA and UCI/Kaggle labs.</span></li>
+</ul>
+</div>
+<div class="col">
+<h4>Temporal Data (Time-Series)</h4>
+<ul class="rows">
+<li><span class="tm">Definition</span><span>Periodic measurements indexed sequentially over timestamps &mdash; such as tumor size tracked in months (e.g. 2 &rarr; 3 &rarr; 2.5 &rarr; 7).</span></li>
+<li><span class="tm">Medical Signals</span><span>24-hour <strong>Holter</strong> blood-pressure/cardiac monitors, <strong>EEG</strong> brainwaves, and <strong>ECG/EKG</strong> signal traces.</span></li>
+</ul>
+</div>
+</div>
+</div></article>
+</div></section>
+
+<!-- CHAPTER F -->
+<section class="part hx6" id="part-f" style="--st:#A98BD6"><div class="band"><div class="wrap band-in"><div aria-hidden="true" class="pl">F</div><div><div class="pr">Layer 6 of 8 &middot; 01:31:34 &ndash; 01:40:35 &middot; 9 min 01 s &middot; core depth 91.6 &ndash; 100.6 m</div><h2>AI/ML Libraries Ecosystem &amp; The LEGO Paradigm</h2><p>Surveying TensorFlow, Keras, Amazon Rekognition, YOLO, OpenCV on Raspberry Pi drones, scikit-learn, Pandas/NumPy, Spark, and Apache Mahout (&ldquo;elephant rider&rdquo;), plus the LEGO-brick mindset.</p></div></div></div><div class="wrap entries">
+<article class="e" data-e="5806" data-t="5494"><div class="ts">01:31:34 <span>to 01:36:46</span><span class="ref-slide">Ref: ML/AI Tooling Tour</span></div><div class="rail"></div><div class="b"><h3>From Python &amp; Embedded Vision (OpenCV) to Big Data (<code>Mahout</code>)</h3>
+<p>Bridging from raw <code>.arff</code>/<code>.csv</code> datasets into software engineering (<span class="tm">01:31:34</span>&ndash;<span class="tm">01:36:46</span>), Dr. Bulut walks through the real-world ML/AI and big-data toolchain students encounter after WEKA:</p>
+<div class="x tw"><table>
+<thead><tr><th>Library / Platform</th><th>Domain &amp; Runtime</th><th>Notable Classroom Note (<span class="tm">01:31:34 &ndash; 01:36:31</span>)</th></tr></thead>
+<tbody>
+<tr><td><strong>TensorFlow / Keras / PyTorch</strong></td><td>Deep Learning Frameworks</td><td>Dominant Python APIs for building neural networks and computer-vision pipelines.</td></tr>
+<tr><td><strong>Amazon Rekognition</strong></td><td>Cloud Vision Service</td><td>Emphasized its signature spelling with a <strong><code>K</code></strong> rather than <code>C</code> for cloud research tasks.</td></tr>
+<tr><td><strong>YOLO</strong></td><td>Real-Time Object Detection</td><td>Mentioned alongside deep-learning vision detectors.</td></tr>
+<tr><td><strong>OpenCV</strong></td><td>Embedded &amp; C/C++ Vision</td><td>Over <strong>30 years</strong> famous; low energy and C-speed make it ideal for small computers like a <strong>Raspberry Pi taped onto a UAV drone</strong>!</td></tr>
+<tr><td><strong>scikit-learn &middot; Pandas &middot; NumPy</strong></td><td>Standard Python ML Stack</td><td>Core classical ML, tabular DataFrame manipulation, and numerical array engines.</td></tr>
+<tr><td><strong>Apache Spark &amp; Mahout</strong></td><td>Big Data ML</td><td>Spark &amp; Hadoop&rsquo;s <strong>Mahout</strong> &mdash; explaining <em>Mahout</em> means <em>fil s&uuml;r&uuml;c&uuml;s&uuml;</em> (&ldquo;elephant rider&rdquo;), driving the big-data elephant!</td></tr>
+</tbody>
+</table></div>
+</div></article>
+<article class="e" data-e="6035" data-t="5806"><div class="ts">01:36:46 <span>to 01:40:35</span><span class="ref-slide">Ref: The LEGO Paradigm</span></div><div class="rail"></div><div class="b"><h3>Applied Engineering as a <em>LEGO Game</em></h3>
+<p>Reassuring future developers at <span class="tm">01:36:46</span>, Dr. Bulut frames modern data science as a <strong>LEGO game</strong>: engineers rarely write k-NN or C4.5 solvers from scratch. Instead, your value lies in assembling pre-built library bricks cleanly &mdash; configuring the right hyperparameters, reading Precision, Recall, F1, and Information Gain outputs critically, and choosing the right model architecture for a car, house, or clinical decision tool.</p>
+</div></article>
+</div></section>
+
+<!-- CHAPTER G -->
+<section class="part hx7" id="part-g" style="--st:#8FBF7A"><div class="band"><div class="wrap band-in"><div aria-hidden="true" class="pl">G</div><div><div class="pr">Layer 7 of 8 &middot; 01:40:35 &ndash; 01:56:25 &middot; 15 min 50 s &middot; core depth 100.6 &ndash; 116.4 m</div><h2>The Last Lecture Deck: Polls 1&ndash;3, Perceptrons &amp; AI Taxonomy</h2><p>Running Polls 1–3 via Poll Everywhere, condensing biological neurons into Perceptron math (weights + bias ön yargı), previewing MLPs/CNN, mapping the AI/ML/DL/DM Venn diagram, and excluding ANNs from the Final.</p></div></div></div><div class="wrap entries">
+<article class="e" data-e="6376" data-t="6035"><div class="ts">01:40:35 <span>to 01:46:16</span><span class="ref-slide">Ref: The_Last_Lecture.pptx S01&ndash;S06</span></div><div class="rail"></div><div class="b"><h3>Opening <code>The_Last_Lecture.pptx</code> &amp; Live Polls #1&ndash;#3</h3>
+<p>Realizing at <span class="tm">01:40:53</span> that limited scheduled time remains (thinking ~13 minutes remain, though discussion continues nearly 29 minutes &mdash; noting he will be on campus throughout final exam week to meet students in person), Dr. Bulut shares <strong><code>The_Last_Lecture.pptx</code></strong> (Slides 1&ndash;6) and activates live polls at <code>pollev.com/farukbulut725</code>:</p>
+<div class="x tw"><table>
+<thead><tr><th>Poll # (Slide)</th><th>Timecode</th><th>Question Prompt</th><th>Verified Winning Answer &amp; Rationale</th></tr></thead>
+<tbody>
+<tr><td><strong>Poll 1</strong> (<code>S04</code>)</td><td><span class="tm">01:43:44</span></td><td>Which task is classification?</td><td><strong>C: Predict spam vs. non-spam</strong> (discrete label prediction vs. house price regression).</td></tr>
+<tr><td><strong>Poll 2</strong> (<code>S05</code>)</td><td><span class="tm">01:44:13</span></td><td>What is a False Positive (FP)?</td><td><strong>B: Actual negative, predicted positive</strong> (a false alarm triggered incorrectly).</td></tr>
+<tr><td><strong>Poll 3</strong> (<code>S06</code>)</td><td><span class="tm">01:45:16</span></td><td>Why prune a decision tree?</td><td><strong>C: Reduce overfitting</strong> (removes brittle memorization branches for global generalization).</td></tr>
+</tbody>
+</table></div>
+</div></article>
+<article class="e" data-e="6670" data-t="6376"><div class="ts">01:46:16 <span>to 01:51:10</span><span class="ref-slide">Ref: S07&ndash;S18 &middot; Perceptron</span></div><div class="rail"></div><div class="b"><h3>Biological Neurons to Mathematical Perceptrons &amp; <em>&Ouml;n Yarg&#305;</em> Bias</h3>
+<p>Skipping Polls 4&ndash;9 and worked gradient slides (<code>S13&ndash;S29</code>, e.g. \(z = 1(0.4) + 0.5(0.6) - 0.1 = 0.6\), Step/Sigmoid/Tanh/ReLU activations, and Backpropagation) for time, Dr. Bulut condenses Slides 8&ndash;10 at <span class="tm">01:47:49</span>&ndash;<span class="tm">01:50:46</span>: biological brain neurons communicate electrochemically across <strong>axons and dendrites</strong>. An artificial <strong>Perceptron</strong> mimics this signal gate mathematically by multiplying inputs \(x_i\) by learnable weights \(w_i\), adding a threshold-shifting <strong>bias \(b\)</strong> (translated as <em>&ouml;n yarg&#305;</em>), and passing the sum through an activation filter \(f(z)\):</p>
+<div class="x-math">\[z = \sum_{i=1}^{n} w_i x_i + b, \qquad y = f(z) \quad (\text{fires only if } z \text{ clears threshold})\]</div>
+</div></article>
+<article class="e" data-e="6985" data-t="6670"><div class="ts">01:51:10 <span>to 01:56:25</span><span class="ref-slide">Ref: S19&ndash;S30 &middot; MLP, Venn &amp; Exclusion</span></div><div class="rail"></div><div class="b"><h3>Multi-Layer Perceptrons, AI/ML/DL Venn Circles &amp; Exam Exclusion</h3>
+<p>Pointing to the orange inputs, blue/yellow hidden perceptrons, and red output decision node of a <strong>Multi-Layer Perceptron (MLP)</strong> (<span class="tm">01:51:10</span>), he explains how layered transformations act as automated decision support (predicting tumor risk or purchase decisions) and serve as the conceptual foundation for <strong>Convolutional Neural Networks (CNN)</strong> and next semester&rsquo;s <strong>Deep Learning</strong> courses. Mapping the nested Venn diagram at <span class="tm">01:54:31</span> (\(\text{Deep Learning} \subset \text{Machine Learning} \subset \text{Artificial Intelligence}\), overlapping with Data Mining), he also clarifies that <strong>NLP</strong> denotes <em>Natural Language Processing</em> (not pop-psychology <em>Neuro-Linguistic Programming</em>), alongside Computer Vision. Crucially, he issues an explicit Final Exam exclusion at <span class="tm">01:54:10</span> (reconfirmed at <span class="tm">01:59:41</span>):</p>
+<div class="notice-callout">
+<div class="callout-head">
+<span class="notice-badge">NOTICE &middot; TOPIC EXCLUSION RULING</span>
+<span class="callout-time">01:54:10 &amp; 01:59:41 &middot; Final Exam Scope Boundary</span>
+</div>
+<p><mark><strong>Deep Learning, Perceptrons, Multi-Layer Perceptrons (MLPs), Activation Functions, and Artificial Neural Networks (ANNs) are EXCLUDED from the Final Exam</strong></mark> because time only permitted a high-level conceptual preview rather than deep derivation and training exercises.</p>
+</div>
+</div></article>
+</div></section>
+
+<!-- CHAPTER H -->
+<section class="part hx8" id="part-h" style="--st:#D9607A"><div class="band"><div class="wrap band-in"><div aria-hidden="true" class="pl">H</div><div><div class="pr">Layer 8 of 8 &middot; 01:56:25 &ndash; 02:09:50 &middot; 13 min 25 s &middot; core depth 116.4 &ndash; 129.8 m</div><h2>Midterm Praise, Final Exam Blueprint &amp; Closing Polls</h2><p>Praising high 90–95+ midterm scores, answering student Q&amp;A to lock in the 60% Final Exam rules, running Polls 10–12 (WEKA, Bootstrap &amp; term checklist), and closing out SEN 431.</p></div></div></div><div class="wrap entries">
+<article class="e" data-e="7120" data-t="6985"><div class="ts">01:56:25 <span>to 01:58:40</span><span class="ref-slide">Ref: Semester Review &amp; Midterm Praise</span></div><div class="rail"></div><div class="b"><h3>13-Week Reflection &amp; High Midterm Praise (<code>90&ndash;95+</code>)</h3>
+<p>Reflecting across 12&ndash;13 recorded online weeks (<span class="tm">01:56:25</span>), Dr. Bulut praises the accessibility of permanent video archives and uploaded handouts compared with unrecorded face-to-face labs. Turning to the recently graded Midterm Exam scripts (<span class="tm">01:57:55</span>&ndash;<span class="tm">01:58:34</span>), he calls the papers <strong>&ldquo;marvelous&rdquo;</strong> &mdash; highlighting multiple students earning <strong><code>90&ndash;95+</code> and full marks</strong>.</p>
+</div></article>
+<article class="e" data-e="7471" data-t="7120"><div class="ts">01:58:40 <span>to 02:04:31</span><span class="ref-slide">Ref: Final Exam Q&amp;A Rules</span></div><div class="rail"></div><div class="b"><h3>Complete Final Exam Blueprint: Format, Timing &amp; Calculator Policy</h3>
+<p>Opening the floor to student questions (<span class="tm">01:58:40</span>&ndash;<span class="tm">02:04:24</span>), including Haley&rsquo;s question on question style and follow-ups on time and calculators, Dr. Bulut confirms every logistical rule governing the 60%-weighted Final Exam:</p>
+<div class="notice-callout">
+<div class="callout-head">
+<span class="notice-badge">NOTICE &middot; OFFICIAL FINAL EXAM BLUEPRINT</span>
+<span class="callout-time">01:58:40 &ndash; 02:04:24 &middot; Cumulative Assessment Rules</span>
+</div>
+<p><strong>Cumulative Scope (60% Weight):</strong> Covers the <strong>ENTIRE SEMESTER</strong> (including pre-midterm fundamentals and conceptual/output <strong>WEKA</strong> questions), with ANN/MLP/DL excluded. <strong>Question Type:</strong> Strictly <strong>open-ended explanations and manual step-by-step calculations</strong> (&ldquo;show it and explain why&rdquo;) &mdash; no MCQs and no fill-in-the-blanks. <strong>Timing &amp; Tools:</strong> Aiming for <strong>75&ndash;80 minutes</strong> (students requested 90 min); <strong>no calculator needed</strong> because numeric inputs will be arranged for clean hand division and multiplication; <strong>sample warm-up questions</strong> will follow.</p>
+</div>
+</div></article>
+<article class="e" data-e="7790" data-t="7471"><div class="ts">02:04:31 <span>to 02:09:50</span><span class="ref-slide">Ref: S31&ndash;S39 &middot; Polls 10&ndash;12 &amp; Close</span></div><div class="rail"></div><div class="b"><h3>Closing Polls #10&ndash;#12 (WEKA, Bootstrap &amp; Semester Audit)</h3>
+<p>Running three parting Poll Everywhere checks from Slides 32&ndash;38 (<span class="tm">02:05:24</span>&ndash;<span class="tm">02:09:50</span>), Dr. Bulut reviews the toolchain one last time, jokes over Bootstrap&rsquo;s literal Turkish translation, and reads off the semester&rsquo;s covered curriculum checklist (handling a poll accidentally locked to single-select at <span class="tm">02:08:50</span>) before signing off for the term:</p>
+<div class="x tw"><table>
+<thead><tr><th>Poll # (Slide)</th><th>Timecode</th><th>Question / Audit Focus</th><th>Verified Response &amp; Final Check</th></tr></thead>
+<tbody>
+<tr><td><strong>Poll 10</strong> (<code>S32</code>)</td><td><span class="tm">02:05:24</span></td><td>Which statement about WEKA is correct?</td><td><strong>B: Java-based, University of Waikato, supports ARFF</strong> (both GUI Explorer and Java API).</td></tr>
+<tr><td><strong>Poll 11</strong> (<code>S35</code>)</td><td><span class="tm">02:06:26</span></td><td>Which is NOT an AI/ML/DM tool?</td><td><strong>H: Bootstrap</strong> (front-end CSS framework &mdash; literally joked as Turkish <em>ayakkab&#305; kay&#305;&#351;&#305;</em>!).</td></tr>
+<tr><td><strong>Poll 12</strong> (<code>S38</code>)</td><td><span class="tm">02:07:50</span></td><td>Which Data Mining topics did you learn?</td><td><strong>Covered:</strong> Data Prep, Classification, Regression, Clustering, Decision Trees, Confusion Matrix, Model Eval, Feature Selection, WEKA, Overfitting. <strong>Excluded:</strong> Neural Networks &amp; Activation Functions.</td></tr>
+</tbody>
+</table></div>
+</div></article>
+</div></section>
+
+<!-- CURATED LAB RESOURCES -->
+<section class="ref wrap" id="video-lab"><span id="recommended-lab"></span>
+<h2 class="plain">Curated Video &amp; Exploration Lab</h2>
+<p class="lede">Official benchmark repositories, Waikato WEKA guides explored live in Hour 1&ndash;2, and optional deep-learning visualizations from <code>The_Last_Lecture.pptx</code> (note: ANN/MLP topics remain excluded from the Final Exam).</p>
+<div class="lab-cards">
+<div class="lab-card featured">
+<div class="lab-badge">UC Irvine &middot; Primary Repository</div>
+<h3>UCI Machine Learning Repository</h3>
+<p>Open archive toured live at <span class="tm">01:15:18</span> hosting Breast Cancer Wisconsin (569 rows), Fisher&rsquo;s Iris, Zoo, and Turkish Rice benchmark datasets.</p>
+<a class="lab-link" href="https://archive.ics.uci.edu/" rel="noopener" target="_blank">Browse UCI Datasets &rarr;</a>
+</div>
+<div class="lab-card featured">
+<div class="lab-badge">Kaggle &middot; Datasets &amp; Code</div>
+<h3>Kaggle Public Datasets &amp; Notebooks</h3>
+<p>Community platform shown at <span class="tm">01:23:53</span> pairing Excel-ready <code>.csv</code> files with reproducible Python notebooks and peer discussions.</p>
+<a class="lab-link" href="https://www.kaggle.com/datasets" rel="noopener" target="_blank">Explore Kaggle &rarr;</a>
+</div>
+<div class="lab-card">
+<div class="lab-badge">University of Waikato &middot; Wiki</div>
+<h3>WEKA Explorer Documentation Wiki</h3>
+<p>Official Waikato reference for Explorer modules covered in Lecture 11: <code>J48</code>, <code>IBk</code>, <code>SimpleKMeans</code>, <code>EM</code>, <code>Apriori</code>, and <code>InfoGainAttributeEval</code>.</p>
+<a class="lab-link" href="https://waikato.github.io/weka-wiki/" rel="noopener" target="_blank">Read WEKA Wiki &rarr;</a>
+</div>
+<div class="lab-card">
+<div class="lab-badge">WEKA Docs &middot; Optional ANN Reference</div>
+<h3>WEKA <code>MultilayerPerceptron</code> API</h3>
+<p>Technical documentation from the Week 10/11 curriculum guide explaining the <code>functions &rarr; MultilayerPerceptron</code> menu shown during the lab.</p>
+<a class="lab-link" href="https://weka.sourceforge.io/doc.dev/weka/classifiers/functions/MultilayerPerceptron.html" rel="noopener" target="_blank">Inspect WEKA MLP Docs &rarr;</a>
+</div>
+<div class="lab-card">
+<div class="lab-badge">3Blue1Brown &middot; Optional Preview</div>
+<h3>But What Is a Neural Network?</h3>
+<p>Visual intuition for weighted sums, biases, and hidden layers covering Slides 8&ndash;19 of <code>The_Last_Lecture.pptx</code> (optional beyond-final preview).</p>
+<a class="lab-link" href="https://www.youtube.com/watch?v=aircAruvnKk" rel="noopener" target="_blank">Watch on YouTube &rarr;</a>
+</div>
+<div class="lab-card">
+<div class="lab-badge">StatQuest &middot; Optional Preview</div>
+<h3>Neural Networks Part 1: Inside the Black Box</h3>
+<p>Step-by-step walkthrough of activation curves and hidden-layer transformations referenced in Dr. Bulut&rsquo;s neural-network overview.</p>
+<a class="lab-link" href="https://www.youtube.com/watch?v=CqOfi41LfDw" rel="noopener" target="_blank">Watch on YouTube &rarr;</a>
+</div>
+</div>
+</section>
+
+<!-- GLOSSARY SECTION -->
+<section class="ref wrap" id="terms">
+<h2 class="plain">Terms, in order of appearance</h2>
+<p class="lede">Twenty key practical controls, dataset concepts, and exam rules stamped chronologically across Lecture 11 (<code>08.12.26.srt</code>).</p>
+<div class="terms">
+<div class="term"><b><code>ReplaceMissingValues</code></b><span class="tm">00:06:50</span><span>Unsupervised WEKA attribute filter imputing deleted or empty cells automatically inside Preprocess.</span></div>
+<div class="term"><b><code>Normalize</code> <code>[0, 1]</code></b><span class="tm">00:07:29</span><span>Rescales disparate feature domains (such as <code>4.3&ndash;7.9</code> sepal vs. <code>1.0&ndash;6.9</code> petal) onto bounded <code>[0, 1]</code>.</span></div>
+<div class="term"><b>No-Free-Lunch Lab Principle</b><span class="tm">00:19:08</span><span>No single classifier wins across every dataset; empirical testing chooses the learner fitted to data meta-features.</span></div>
+<div class="term"><b>MCC &amp; F-Measure</b><span class="tm">00:17:16</span><span>WEKA evaluation metrics where harmonic F-Measure balances Precision/Recall and MCC closer to <code>1</code> marks stronger fit.</span></div>
+<div class="term"><b>Remove Class Attribute</b><span class="tm">00:24:47</span><span>Deleting the supervised label column in Preprocess before switching into true unsupervised clustering.</span></div>
+<div class="term"><b>EM Clustering</b><span class="tm">00:29:01</span><span>Expectation-Maximization density clusterer in WEKA that inferred <strong>5 clusters</strong> automatically on unlabelled Iris.</span></div>
+<div class="term"><b><code>HierarchicalClusterer</code> Tree</b><span class="tm">00:30:01</span><span>Nested bottom-up clustering visualized as a branching dendrogram via right-click <code>Visualize tree</code>.</span></div>
+<div class="term"><b><code>breast-cancer.arff</code> (286 rows)</b><span class="tm">00:35:17</span><span>Hospital oncology dataset of 286 patients across 10 clinical attributes mined via Apriori and J48.</span></div>
+<div class="term"><b>Apriori Association Rules</b><span class="tm">00:35:52</span><span>Multi-antecedent co-occurrence rules (\(A \wedge B \wedge C \to D\)) useful for medical inspection and retail shelf redesign.</span></div>
+<div class="term"><b><code>InfoGainAttributeEval</code></b><span class="tm">00:42:39</span><span>Feature-selection evaluator ranking attributes by entropy reduction (picking <code>deg-malig</code> #1 and demoting <code>age</code>).</span></div>
+<div class="term"><b>Benchmarking Dataset</b><span class="tm">00:48:24</span><span>Public reference dataset (<em>k&#305;yaslamal&#305; veri seti</em>) enabling reproducible, head-to-head comparison across algorithms.</span></div>
+<div class="term"><b><code>CfsSubsetEval</code> &amp; Noise Purge</b><span class="tm">00:51:25</span><span>Feature subset selection proving that removing irrelevant <code>age</code> leaves J48 Iris/oncology accuracy at <code>75%</code>.</span></div>
+<div class="term"><b>Sample-Size Reliability Law</b><span class="tm">00:53:25</span><span>&ldquo;The more instances there are, the more reliable results we get&rdquo; &mdash; noting age/population shifts in 40-year-old cohorts.</span></div>
+<div class="term"><b><code>Visualize</code> <code>10&times;10</code> Matrix</b><span class="tm">00:58:20</span><span>WEKA grid of pairwise 2D scatter plots projecting multi-dimensional features into human-readable slices.</span></div>
+<div class="term"><b>UCI ML Repository</b><span class="tm">01:15:18</span><span>UC Irvine open dataset archive hosting anonymized benchmarks up to 63M rows (e.g. Wisconsin Breast Cancer 50 KB).</span></div>
+<div class="term"><b>Tabular vs. Temporal Data</b><span class="tm">01:27:50</span><span><strong>Static</strong> numeric snapshots (ARFF/CSV tables) versus time-indexed <strong>time-series</strong> signals (Holter, EEG, ECG/EKG).</span></div>
+<div class="term"><b>OpenCV on Embedded UAVs</b><span class="tm">01:32:31</span><span>30-year-old C/C++ vision library favored for low energy and speed on Raspberry Pi computers mounted on drones.</span></div>
+<div class="term"><b>Apache Mahout</b><span class="tm">01:36:13</span><span>Hadoop big-data ML engine whose name literally means &ldquo;elephant rider&rdquo; (<em>fil s&uuml;r&uuml;c&uuml;s&uuml;</em>).</span></div>
+<div class="term"><b>Perceptron &amp; Bias (<em>&Ouml;n Yarg&#305;</em>)</b><span class="tm">01:47:49</span><span>Artificial neuron unit computing activation \(f(\sum w_i x_i + b)\) (excluded alongside ANNs/DL from the Final Exam).</span></div>
+<div class="term"><b>AI / ML / DL Venn &amp; NLP</b><span class="tm">01:54:31</span><span>Hierarchical overlap (\(\text{DL} \subset \text{ML} \subset \text{AI}\)) intersecting Data Mining; NLP = <em>Natural Language Processing</em>.</span></div>
+</div>
+</section>
+
+<!-- TRANSCRIPT CLEAN-UP -->
+<section class="ref wrap" id="errata">
+<h2 class="plain">Transcript clean-up</h2>
+<p class="lede">Eighteen auditory, WEKA UI, library-name, and bilingual Turkish&ndash;English transcription corrections from <code>08.12.26.srt</code>.</p>
+<div class="x tw"><table>
+<thead><tr><th>Timecode</th><th>Raw Transcript Phrasing</th><th>Rigorous Academic / UI Term</th><th>Contextual Significance</th></tr></thead>
+<tbody>
+<tr><td>00:01:54 &amp; 02:06:15</td><td>&ldquo;VECA / veka / beka&rdquo;</td><td><strong>WEKA (Waikato Environment for Knowledge Analysis)</strong></td><td>Whisper phonetically spelled the workbench with V/B throughout Hour 1 and Poll #10.</td></tr>
+<tr><td>00:13:20 &amp; 00:15:23</td><td>&ldquo;trees, J40A is the decision tree&rdquo;</td><td><strong><code>trees &rarr; J48</code> (C4.5 Decision Tree)</strong></td><td>Spoken &ldquo;forty-eight&rdquo; consistently transcribed as &ldquo;40A&rdquo; in WEKA classifier demos.</td></tr>
+<tr><td>00:44:13</td><td>&ldquo;Degmalic is the worst one&rdquo;</td><td><strong><code>deg-malig</code> (Degree of Malignancy)</strong></td><td><code>breast-cancer.arff</code> attribute ranked #1 by <code>InfoGainAttributeEval</code> merged into one word.</td></tr>
+<tr><td>00:45:51</td><td>&ldquo;found Biobrist ARFF&rdquo;</td><td><strong><code>breast-cancer.arff</code></strong></td><td>ASR garbled file navigation when opening the raw oncology ARFF source in Notepad.</td></tr>
+<tr><td>00:51:30</td><td>&ldquo;CF subclass eval&rdquo;</td><td><strong><code>CfsSubsetEval</code></strong></td><td>Correlation-based Feature Selection evaluator misheard as &ldquo;CF subclass&rdquo;.</td></tr>
+<tr><td>00:36:46 &amp; 00:56:21</td><td>&ldquo;irritant / iridant, iridiat&rdquo;</td><td><strong><code>irradiat</code> (Radiation Therapy History)</strong></td><td>Binary clinical attribute inside <code>breast-cancer.arff</code> Apriori rules and attribute eval.</td></tr>
+<tr><td>00:56:28 &amp; 00:57:20</td><td>&ldquo;H has the less importance... H has been added&rdquo;</td><td><strong><code>age</code> Attribute</strong></td><td>Spoken &ldquo;Age&rdquo; repeatedly transcribed as letter &ldquo;H&rdquo; during the J48 removal proof.</td></tr>
+<tr><td>01:15:18</td><td>&ldquo;Irwin, machine learning repository&rdquo;</td><td><strong>UC Irvine (UCI) Machine Learning Repository</strong></td><td>Whisper rendered university name &ldquo;Irvine&rdquo; as &ldquo;Irwin&rdquo;.</td></tr>
+<tr><td>01:19:26 &amp; 01:19:59</td><td>&ldquo;sweetwill datasets / sweetwill for python&rdquo;</td><td><strong>Suitable</strong></td><td>Acoustic homophone turning &ldquo;suitable&rdquo; into &ldquo;sweetwill&rdquo;.</td></tr>
+<tr><td>01:17:31 &amp; 01:17:52</td><td>&ldquo;in rare... not related with TC-Kemlik numerasi&rdquo;</td><td><strong><code>.rar</code> Archive &amp; <em>T.C. Kimlik Numaras&#305;</em></strong></td><td>Compressed download format (RAR) and Turkish national ID number for data anonymization.</td></tr>
+<tr><td>01:29:13 &amp; 01:30:49</td><td>&ldquo;halter device... statistic numbers &rarr; static&rdquo;</td><td><strong>Holter Monitor &amp; Static Tabular Data</strong></td><td>24-hour cardiac monitor (&ldquo;halter&rdquo;), plus Dr. Bulut self-correcting &ldquo;statistic&rdquo; to <em>static</em>.</td></tr>
+<tr><td>01:31:58</td><td>&ldquo;amazon cognition is written with K&rdquo;</td><td><strong>Amazon Rekognition</strong></td><td>Speech-to-text missed the cloud computer-vision brand spelling (<code>Rekognition</code> with a K).</td></tr>
+<tr><td>01:35:04 &amp; 01:35:28</td><td>&ldquo;pi torch... non-pi standard one&rdquo;</td><td><strong>PyTorch &amp; NumPy</strong></td><td>Leading Python tensor &amp; numerical array libraries (&ldquo;NumPy&rdquo; &rarr; &ldquo;non-pi&rdquo;).</td></tr>
+<tr><td>01:43:23 &amp; 02:05:24</td><td>&ldquo;probably everywhere / whole everywhere&rdquo;</td><td><strong>Poll Everywhere (<code>pollev.com/farukbulut725</code>)</strong></td><td>Interactive classroom quiz tool split phonetically across Polls 1&ndash;3 and 10&ndash;12.</td></tr>
+<tr><td>01:58:19</td><td>&ldquo;full marks 195 or 90 about 90&rdquo;</td><td><strong><code>95</code> or <code>90</code>+ (out of 100)</strong></td><td>Joined hesitation (&ldquo;...one, 95&rdquo;) merged into &ldquo;195&rdquo; while praising top midterm scores.</td></tr>
+<tr><td>02:01:47 &amp; 02:03:18</td><td>&ldquo;ho jam could we use calculator&rdquo;</td><td><strong><em>Hocam</em> (&ldquo;My Teacher / Professor&rdquo;)</strong></td><td>Respectful Turkish student address split into two English words during Exam Q&amp;A.</td></tr>
+<tr><td>02:07:11</td><td>&ldquo;ayakkabu... boot ayakkabu strip&rdquo;</td><td><strong><em>Ayakkab&#305; Kay&#305;&#351;&#305;</em> (Bootstrap Joke)</strong></td><td>Playful literal translation of UI framework <em>Bootstrap</em> in Poll #11 commentary.</td></tr>
+<tr><td>02:09:35</td><td>&ldquo;neural networks... situation functions&rdquo;</td><td><strong>Activation Functions (Step, Sigmoid, Tanh, ReLU)</strong></td><td>ASR misheard &ldquo;activation functions&rdquo; as &ldquo;situation functions&rdquo; during the final excluded-topics check.</td></tr>
+</tbody>
+</table></div>
+</section>
+</main>
+
+<site-nav></site-nav>
+
+<footer class="deck-foot wrap">
+<p class="foot-credit">created by an IAU student</p>
+</footer>
+
+<!-- Application Scripts -->
+<script src="assets/js/main.js" defer></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "\\[", right: "\\]", display: true},
+        {left: "\\(", right: "\\)", display: false}
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+</body>
+</html>

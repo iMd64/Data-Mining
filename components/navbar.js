@@ -182,6 +182,46 @@
         { href: '#terms', marker: '&sect;', label: 'Key Terms' },
         { href: '#errata', marker: '&para;', label: 'Speech Errata' }
       ]
+    },
+    {
+      week: 10,
+      badge: 'W10',
+      title: 'Hands-On WEKA Lab &amp; Live Polls',
+      meta: '117.3 m &middot; 01:57:19',
+      colors: ['#A9825A', '#D0814F', '#E0B04A', '#3FB5A5', '#6F9ADB', '#A98BD6', '#8FBF7A', '#D9607A'],
+      sublist: [
+        { href: '#part-a', marker: 'A', label: 'IT Policy Visit, Unsupervised Recap &amp; Poll 1' },
+        { href: '#part-b', marker: 'B', label: 'Centroid Math Poll 2, Density &amp; DBSCAN Poll 3' },
+        { href: '#part-c', marker: 'C', label: 'Market Basket Math, Formats &amp; WEKA Classifier Map' },
+        { href: '#part-d', marker: 'D', label: 'Remote Home PC Lab &amp; Weather Preprocess Filters' },
+        { href: '#part-e', marker: 'E', label: 'Play Tennis Classify: ZeroR, IBk &amp; Matrix' },
+        { href: '#part-f', marker: 'F', label: 'Fisher Iris Lab: Normalize, IBk, J48 Tree &amp; OneR' },
+        { href: '#part-g', marker: 'G', label: 'WEKA Cluster Tab: SimpleKMeans &amp; Visuals' },
+        { href: '#part-h', marker: 'H', label: 'Calendar Shock, Cumulative Final &amp; Grades' },
+        { href: '#video-lab', marker: '&#9654;', label: 'Curated Video Lab' },
+        { href: '#terms', marker: '&sect;', label: 'Key Terms' },
+        { href: '#errata', marker: '&para;', label: 'Speech Errata' }
+      ]
+    },
+    {
+      week: 11,
+      badge: 'W11',
+      title: 'The Last Lecture: WEKA Lab, UCI &amp; Final Prep',
+      meta: '129.8 m &middot; 02:09:50',
+      colors: ['#A9825A', '#D0814F', '#E0B04A', '#3FB5A5', '#6F9ADB', '#A98BD6', '#8FBF7A', '#D9607A'],
+      sublist: [
+        { href: '#part-a', marker: 'A', label: 'Iris Preprocess &amp; 7-Classifier Benchmark' },
+        { href: '#part-b', marker: 'B', label: 'Unlabelled Iris Clustering: K-Means, EM &amp; Trees' },
+        { href: '#part-c', marker: 'C', label: 'Breast Cancer Dataset &amp; Apriori Rules' },
+        { href: '#part-d', marker: 'D', label: 'Feature Selection, Benchmark Term &amp; Visualize' },
+        { href: '#part-e', marker: 'E', label: 'UCI ML Repository, Kaggle &amp; Tabular vs. Temporal' },
+        { href: '#part-f', marker: 'F', label: 'AI/ML Libraries Ecosystem &amp; LEGO Paradigm' },
+        { href: '#part-g', marker: 'G', label: 'The Last Lecture: Polls 1&ndash;3, Perceptron &amp; Venn' },
+        { href: '#part-h', marker: 'H', label: 'Midterm Praise, Final Exam Blueprint &amp; Polls 10&ndash;12' },
+        { href: '#video-lab', marker: '&#9654;', label: 'Curated Video Lab' },
+        { href: '#terms', marker: '&sect;', label: 'Key Terms' },
+        { href: '#errata', marker: '&para;', label: 'Speech Errata' }
+      ]
     }];
 
   class SiteNav extends HTMLElement {
@@ -271,17 +311,17 @@
         '  <div class="sb-telemetry">\n' +
         '    <div class="sb-tele-col">\n' +
         '      <span class="sb-tele-lbl">CORE DRILLED</span>\n' +
-        '      <span class="sb-tele-val">1015.1 m</span>\n' +
+        '      <span class="sb-tele-val">1262.2 m</span>\n' +
         '    </div>\n' +
         '    <div class="sb-tele-col">\n' +
         '      <span class="sb-tele-lbl">STRATA INDEXED</span>\n' +
-        '      <span class="sb-tele-val">69 Layers</span>\n' +
+        '      <span class="sb-tele-val">85 Layers</span>\n' +
         '    </div>\n' +
         '  </div>\n\n' +
         '  <nav class="sb-scroll" aria-label="Course Lecture Archive">\n' +
         '    <div class="sb-nav-lbl">\n' +
         '      <span>LECTURE ARCHIVE</span>\n' +
-        '      <span>9 / 14 WKS</span>\n' +
+        '      <span>11 / 14 WKS</span>\n' +
         '    </div>\n' +
         '    <ul class="sb-list">\n' +
         itemsHtml + '\n' +
